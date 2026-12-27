@@ -34,57 +34,33 @@
       "version": "1.0.0"
     },
     {
-      "id": "books.mangakatana",
+      "id": "books.mkv5",
       "engine": "pages",
-      "name": "MangaKatana",
-      "kind": "manga",
-      "source": "https://mangakatana.com",
-      "version": "1.0.0"
-    },
-    {
-      "id": "books.mktest1",
-      "engine": "pages",
-      "name": "MK Test 1",
-      "kind": "manga",
-      "source": "https://mangakatana.com",
-      "version": "1.0.0"
-    },
-    {
-      "id": "books.mktest2",
-      "engine": "pages",
-      "name": "MK Test 2",
+      "name": "MK V5",
       "kind": "manga",
       "source": "https://poseidon-scans.net",
       "version": "1.0.0"
     },
     {
-      "id": "books.mkv1",
+      "id": "books.mkv6",
       "engine": "pages",
-      "name": "MK V1",
+      "name": "MK V6",
       "kind": "manga",
       "source": "https://poseidon-scans.net",
       "version": "1.0.0"
     },
     {
-      "id": "books.mkv2",
+      "id": "books.mkv7",
       "engine": "pages",
-      "name": "MK V2",
+      "name": "MK V7",
       "kind": "manga",
       "source": "https://poseidon-scans.net",
       "version": "1.0.0"
     },
     {
-      "id": "books.mkv3",
+      "id": "books.mkv8",
       "engine": "pages",
-      "name": "MK V3",
-      "kind": "manga",
-      "source": "https://poseidon-scans.net",
-      "version": "1.0.0"
-    },
-    {
-      "id": "books.mkv4",
-      "engine": "pages",
-      "name": "MK V4",
+      "name": "MK V8",
       "kind": "manga",
       "source": "https://poseidon-scans.net",
       "version": "1.0.0"
@@ -136,81 +112,48 @@
       "size": 9938
     },
     {
-      "id": "books.mangakatana",
-      "name": "MangaKatana",
+      "id": "books.mkv5",
+      "name": "MK V5",
       "kind": "manga",
       "format": "Manga chapters",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/books.mangakatana.json",
-      "sha256": "5b54c033de356ca1a02c65a69a8d6caff06fd43e91de73598bed5b229a7ae834",
-      "size": 35268
+      "file": "./sources/books.mkv5.json",
+      "sha256": "1eab156e4b08dabaf429901d4cc1e895dd7f5fe58452d6df8808bc361d0b1c1b",
+      "size": 27836
     },
     {
-      "id": "books.mktest1",
-      "name": "MK Test 1",
+      "id": "books.mkv6",
+      "name": "MK V6",
       "kind": "manga",
       "format": "Manga chapters",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/books.mktest1.json",
-      "sha256": "be7e9b64dc06b4f7e16ffa06c4724b464641f6d86e9067c2dfa6c84cea37f01f",
-      "size": 35262
+      "file": "./sources/books.mkv6.json",
+      "sha256": "f439d57bca16de13b47ecfd3cad5e550ac266aa3c09b1dcbb1cf3a504f8691ad",
+      "size": 24033
     },
     {
-      "id": "books.mktest2",
-      "name": "MK Test 2",
+      "id": "books.mkv7",
+      "name": "MK V7",
       "kind": "manga",
       "format": "Manga chapters",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/books.mktest2.json",
-      "sha256": "0caf609a786e0b2cc495b3f1b3dc49aa8e549da3f368c43f46b1a25045a53d5a",
-      "size": 35274
+      "file": "./sources/books.mkv7.json",
+      "sha256": "0fad217335d48195fc1cbfac21f6499c1c43634baa941042846a4dd66b5a2e0f",
+      "size": 30593
     },
     {
-      "id": "books.mkv1",
-      "name": "MK V1",
+      "id": "books.mkv8",
+      "name": "MK V8",
       "kind": "manga",
       "format": "Manga chapters",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/books.mkv1.json",
-      "sha256": "588dbb82de2bcaa34394f74f5fd83eaffcd67b783655395851772a95f74c9498",
-      "size": 35217
-    },
-    {
-      "id": "books.mkv2",
-      "name": "MK V2",
-      "kind": "manga",
-      "format": "Manga chapters",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "./sources/books.mkv2.json",
-      "sha256": "0b21bcf4a9f5c15e204d294be6c3f00690a1d0b079e41442ed56e28af85f84d3",
-      "size": 35240
-    },
-    {
-      "id": "books.mkv3",
-      "name": "MK V3",
-      "kind": "manga",
-      "format": "Manga chapters",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "./sources/books.mkv3.json",
-      "sha256": "049382c0f39789de6acdcd029b0034df4435cec6a478d130ad7f13a8c2b6db7a",
-      "size": 35430
-    },
-    {
-      "id": "books.mkv4",
-      "name": "MK V4",
-      "kind": "manga",
-      "format": "Manga chapters",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "./sources/books.mkv4.json",
-      "sha256": "9181c72e7cf121ee271dac10e63edbcd40782696dea75998c96be1300d3e8aaa",
-      "size": 11599
+      "file": "./sources/books.mkv8.json",
+      "sha256": "dba56df87fd63e4956fc8817fb84ffaee69a0fca111524409a3756c09b8784f8",
+      "size": 12201
     }
   ],
   "preferences": {

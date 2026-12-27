@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "books.mkv1",
-  "name": "MK V1",
+  "id": "books.mkv7",
+  "name": "MK V7",
   "version": "2.0.0",
   "kind": "manga",
   "format": "Manga chapters",
@@ -48,19 +48,19 @@
     "unitListed": true
   },
   "patterns": {
-    "seriesKey": "^[a-z0-9][a-z0-9.-]{0,159}$",
-    "chapterKey": "^(?:(?:v\\d{1,4})?c\\d{1,7}(?:\\.\\d{1,5})?(?:-[a-z0-9-]{1,32})?|fc)$",
-    "chapterNumber": "^(?:v\\d+)?c(\\d+(?:\\.\\d+)?)",
+    "seriesKey": "^[a-z0-9][a-z0-9-]{0,159}$",
+    "chapterKey": "^[a-z0-9]{20,40}$",
+    "chapterNumber": "^[0-9]{1,6}(?:\\.[0-9]{1,3})?$",
     "one": "^1$",
     "feedPathOk": "^/(?:new-manga|latest)$",
     "pagePartOk": "^(?:/page/[0-9]{1,3})?$",
     "searchPath": "^/(?:page/[0-9]{1,3})?\\?search=",
     "badAddress": "[\\\\\\s\\u0000-\\u001f\\u007f]|^[\\s\\S]{2049}",
-    "siteAddress": "^https://mangakatana\\.com/[^#]*$",
-    "mediaAddress": "^https://(?:[a-z0-9.-]+\\.)?mangakatana\\.com/[^#]*$",
-    "seriesAddress": "^https://mangakatana\\.com/manga/([a-z0-9][a-z0-9.-]{0,159})/?(?:\\?[^#]*)?$",
+    "siteAddress": "^https://poseidon-scans\\.net/[^#]*$",
+    "mediaAddress": "^https://(?:[a-z0-9.-]+\\.)?poseidon-scans\\.net/[^#]*$",
+    "seriesAddress": "^https://poseidon-scans\\.net/api/covers/([a-z0-9][a-z0-9-]{0,159})$",
     "coverAddress": {
-      "re": "^https://(?:[a-z0-9.-]+\\.)?mangakatana\\.com/imgs/cover/[^?#]*[^/?#]\\.(?:jpe?g|png|webp|avif|gif)(?:\\?[^#]*)?$",
+      "re": "^https://(?:[a-z0-9.-]+\\.)?poseidon-scans\\.net/api/covers/[^?#]*[^/?#]$",
       "flags": "i"
     },
     "emptySegment": "^https://[^/?#]+/[^?#]*//",
@@ -121,6 +121,11 @@
     "tokenPath": {
       "re": "^/token/",
       "flags": "i"
+    },
+    "imageLink": "originalUrl\\\\?\":\\\\?\"(/api/chapters/[a-z0-9-]{1,160}/[a-z0-9]{20,40}/[a-f0-9-]{36})",
+    "pagePath": {
+      "re": "^https://poseidon-scans\\.net/api/chapters/[a-z0-9-]{1,160}/[a-z0-9]{20,40}/[a-f0-9-]{36}$",
+      "flags": "i"
     }
   },
   "tables": {
@@ -130,8 +135,9 @@
     }
   },
   "messages": {
-    "noUnits": "{name} n'a pas renvoye de liste de chapitres.",
-    "noPages": "{name} n'a pas renvoye de pages lisibles."
+    "wrongEdition": "Wrong book or edition.",
+    "noUnits": "{name} returned no complete title and chapter list.",
+    "noPages": "{name} returned no readable page list."
   },
   "operations": {
     "browse": {
@@ -1214,293 +1220,75 @@
     "pages": {
       "steps": [
         {
-          "do": "require",
-          "that": [
-            {
-              "equals": [
-                "$unit.language",
-                "en"
-              ]
-            }
-          ],
-          "message": "wrongEdition"
-        },
-        {
           "do": "request",
           "as": "body",
           "origin": "site",
-          "path": "/manga/{title.locator}/{unit.locator}",
+          "path": "/serie/{title.locator}/chapter/{unit.number}",
           "headers": "page",
           "expect": "html",
           "mime": [
-            "text/html",
-            "application/xhtml+xml"
+            "text/html"
           ],
           "maxBytes": 4194304
         },
         {
-          "do": "set",
-          "as": "scripted",
-          "value": {
-            "pipe": [
-              "$body",
-              [
-                "keep-if",
-                "scriptList"
-              ]
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "literal",
-          "value": {
-            "select": {
-              "from": {
-                "select": {
-                  "from": "$scripted",
-                  "between": [
-                    "thzq",
-                    "]"
-                  ]
-                }
-              },
-              "between": [
-                "[",
-                "]"
-              ]
-            }
-          }
-        },
-        {
-          "do": "set",
-          "as": "listText",
-          "value": {
-            "pipe": [
-              "$literal",
-              "trim"
-            ]
-          }
-        },
-        {
-          "do": "select",
-          "as": "parts",
-          "from": "$literal",
-          "split": ",",
-          "when": "$listText"
-        },
-        {
-          "do": "rows",
-          "from": "$parts",
-          "as": "quoted",
-          "when": "$listText",
-          "value": {
-            "first": [
-              {
-                "pipe": [
-                  "$row",
-                  [
-                    "group",
-                    "listItem",
-                    1
-                  ]
-                ]
-              },
-              {
-                "pipe": [
-                  "$row",
-                  [
-                    "group",
-                    "listItem",
-                    2
-                  ]
-                ]
-              }
-            ]
-          },
-          "where": [
+          "do": "require",
+          "that": [
             {
-              "any": [
-                {
-                  "nonEmpty": {
-                    "pipe": [
-                      "$row",
-                      "trim"
-                    ]
-                  }
-                },
-                {
-                  "gte": [
-                    "$index1",
-                    {
-                      "pipe": [
-                        "$parts",
-                        "length"
-                      ]
-                    }
-                  ],
-                  "not": true
-                },
-                {
-                  "equals": [
-                    "$index",
-                    0
-                  ]
-                }
+              "contains": [
+                "$body",
+                "initialData"
               ]
-            }
-          ],
-          "require": [
-            {
-              "nonEmpty": "$out.value"
-            }
-          ],
-          "onBadRow": "fail",
-          "message": "noPages"
-        },
-        {
-          "do": "select",
-          "as": "holder",
-          "from": "$body",
-          "element": "div#imgs",
-          "unless": "$listText"
-        },
-        {
-          "do": "select",
-          "as": "tags",
-          "from": "$holder",
-          "matchAll": "imageTag",
-          "unless": "$listText"
-        },
-        {
-          "do": "rows",
-          "from": "$tags",
-          "as": "tagged",
-          "unless": "$listText",
-          "value": {
-            "first": [
-              {
-                "select": {
-                  "from": "$row.0",
-                  "attr": "data-src"
-                }
-              },
-              {
-                "select": {
-                  "from": "$row.0",
-                  "attr": "src"
-                }
-              }
-            ]
-          },
-          "where": [
-            {
-              "nonEmpty": "$out.value"
             }
           ]
         },
         {
-          "do": "set",
-          "as": "sources",
-          "value": {
-            "first": [
-              "$quoted",
-              "$tagged"
-            ]
-          }
+          "do": "select",
+          "as": "images",
+          "from": "$body",
+          "matchAll": "imageLink"
         },
         {
           "do": "require",
           "that": [
             {
-              "nonEmpty": "$sources"
+              "nonEmpty": "$images"
             },
             {
               "lte": [
                 {
                   "pipe": [
-                    "$sources",
+                    "$images",
                     "length"
                   ]
                 },
-                500
+                400
               ]
             }
-          ],
-          "message": "noPages"
+          ]
         },
         {
           "do": "rows",
-          "from": "$sources",
+          "from": "$images",
           "as": "urls",
           "value": {
-            "pipe": [
-              "$row",
-              "trim",
-              [
-                "replace",
-                "&amp;",
-                "&"
-              ],
-              [
-                "drop-if",
-                "badAddress"
-              ],
-              [
-                "url-resolve",
-                "site"
-              ],
-              [
-                "keep-if",
-                "mediaAddress"
-              ]
-            ]
+            "template": "https://poseidon-scans.net{row.1}"
           },
           "require": [
             {
-              "nonEmpty": "$out.value"
-            },
-            {
               "matches": [
-                {
-                  "pipe": [
-                    "$out.value",
-                    "url-path"
-                  ]
-                },
-                "blockedPath"
-              ],
-              "not": true
+                "$out.value",
+                "pagePath"
+              ]
             },
             {
-              "any": [
-                {
-                  "matches": [
-                    {
-                      "pipe": [
-                        "$out.value",
-                        "url-path"
-                      ]
-                    },
-                    "imageFile"
-                  ]
-                },
-                {
-                  "matches": [
-                    {
-                      "pipe": [
-                        "$out.value",
-                        "url-path"
-                      ]
-                    },
-                    "tokenPath"
-                  ]
-                }
+              "startsWith": [
+                "$out.value",
+                "https://poseidon-scans.net/api/chapters/"
               ]
             }
           ],
-          "onBadRow": "fail",
-          "message": "noPages"
+          "onBadRow": "fail"
         }
       ],
       "emit": {

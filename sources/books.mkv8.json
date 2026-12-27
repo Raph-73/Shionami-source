@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "books.mkv4",
-  "name": "MK V4",
+  "id": "books.mkv8",
+  "name": "MK V8",
   "version": "2.0.0",
   "kind": "manga",
   "format": "Manga chapters",
@@ -156,9 +156,6 @@
           "path": "/api/search?q=&page={page}",
           "headers": "page",
           "expect": "json",
-          "mime": [
-            "application/json"
-          ],
           "maxBytes": 2097152
         },
         {
@@ -186,7 +183,15 @@
             },
             "description": "Scan FR",
             "poster": {
-              "template": "https://poseidon-scans.net/api/covers/{row.slug}"
+              "pipe": [
+                {
+                  "template": "{origin.site}/api/covers/{row.slug}"
+                },
+                [
+                  "keep-if",
+                  "coverAddress"
+                ]
+              ]
             }
           },
           "where": [
@@ -232,9 +237,6 @@
           "path": "/api/search?q={query}&page={page}",
           "headers": "page",
           "expect": "json",
-          "mime": [
-            "application/json"
-          ],
           "maxBytes": 2097152
         },
         {
@@ -262,7 +264,15 @@
             },
             "description": "Scan FR",
             "poster": {
-              "template": "https://poseidon-scans.net/api/covers/{row.slug}"
+              "pipe": [
+                {
+                  "template": "{origin.site}/api/covers/{row.slug}"
+                },
+                [
+                  "keep-if",
+                  "coverAddress"
+                ]
+              ]
             }
           },
           "where": [
@@ -301,9 +311,6 @@
           "path": "/api/manga/{title.locator}/1",
           "headers": "page",
           "expect": "json",
-          "mime": [
-            "application/json"
-          ],
           "maxBytes": 2097152
         },
         {
@@ -392,12 +399,22 @@
             ]
           },
           "poster": {
-            "template": "https://poseidon-scans.net/api/covers/{title.locator}"
+            "pipe": [
+              {
+                "template": "{origin.site}/api/covers/{title.locator}"
+              },
+              [
+                "keep-if",
+                "coverAddress"
+              ]
+            ]
           },
           "description": "Scan FR",
-          "genres": [
-            "Manga"
-          ],
+          "genres": {
+            "list": [
+              "Manga"
+            ]
+          },
           "credit": "$name",
           "format": "manga",
           "catalogueId": "$title.catalogueId"
@@ -460,9 +477,21 @@
           "from": "$images",
           "as": "urls",
           "value": {
-            "template": "https://poseidon-scans.net{row.1}"
+            "pipe": [
+              {
+                "template": "{origin.site}{row.1}"
+              },
+              "trim",
+              [
+                "keep-if",
+                "pagePath"
+              ]
+            ]
           },
           "require": [
+            {
+              "nonEmpty": "$out.value"
+            },
             {
               "matches": [
                 "$out.value",
@@ -472,7 +501,9 @@
             {
               "startsWith": [
                 "$out.value",
-                "https://poseidon-scans.net/api/chapters/"
+                {
+                  "template": "{origin.site}/api/chapters/"
+                }
               ]
             }
           ],
