@@ -1,0 +1,489 @@
+{
+  "schema": "shionami/source-1",
+  "id": "books.mkv4",
+  "name": "MK V4",
+  "version": "2.0.0",
+  "kind": "manga",
+  "format": "Manga chapters",
+  "site": "https://poseidon-scans.net",
+  "origins": {
+    "site": "https://poseidon-scans.net"
+  },
+  "mediaHosts": [
+    "poseidon-scans.net",
+    "*.poseidon-scans.net"
+  ],
+  "limits": {
+    "timeoutMs": 12000,
+    "maxBytes": 4194304,
+    "concurrent": 2,
+    "whenBusy": "fail",
+    "spacingMs": 1000,
+    "cooldownMs": 15000,
+    "cooldownOn": [
+      403,
+      429,
+      "empty"
+    ],
+    "redirects": "none",
+    "read": "stream"
+  },
+  "headers": {
+    "page": {
+      "Accept": "text/html,application/xhtml+xml",
+      "Referer": "{origin.site}/"
+    },
+    "image": {
+      "Accept": "image/avif,image/webp,image/*,*/*",
+      "Referer": "{origin.site}/"
+    }
+  },
+  "feeds": [
+    "popular",
+    "latest"
+  ],
+  "locators": {
+    "title": "seriesKey",
+    "unit": "chapterKey",
+    "unitListed": true
+  },
+  "patterns": {
+    "seriesKey": "^[a-z0-9][a-z0-9-]{0,159}$",
+    "chapterKey": "^[a-z0-9]{20,40}$",
+    "chapterNumber": "^[0-9]{1,6}(?:\\.[0-9]{1,3})?$",
+    "one": "^1$",
+    "feedPathOk": "^/(?:new-manga|latest)$",
+    "pagePartOk": "^(?:/page/[0-9]{1,3})?$",
+    "searchPath": "^/(?:page/[0-9]{1,3})?\\?search=",
+    "badAddress": "[\\\\\\s\\u0000-\\u001f\\u007f]|^[\\s\\S]{2049}",
+    "siteAddress": "^https://poseidon-scans\\.net/[^#]*$",
+    "mediaAddress": "^https://(?:[a-z0-9.-]+\\.)?poseidon-scans\\.net/[^#]*$",
+    "seriesAddress": "^https://poseidon-scans\\.net/api/covers/([a-z0-9][a-z0-9-]{0,159})$",
+    "coverAddress": {
+      "re": "^https://(?:[a-z0-9.-]+\\.)?poseidon-scans\\.net/api/covers/[^?#]*[^/?#]$",
+      "flags": "i"
+    },
+    "emptySegment": "^https://[^/?#]+/[^?#]*//",
+    "heading": {
+      "re": "<h3\\b([^>]{0,1024})>\\s*<a\\b([^>]{0,2048})>([\\s\\S]*?)</a>",
+      "flags": "i"
+    },
+    "titleToken": "(?:^|\\s)title(?:\\s|$)",
+    "lastCover": {
+      "re": "[\\s\\S]*(<img\\b[^>]{0,2048}imgs/cover/[^>]{0,2048}>)",
+      "flags": "i"
+    },
+    "topHeading": {
+      "re": "<h1\\b[^>]*>([\\s\\S]*?)</h1>",
+      "flags": "i"
+    },
+    "coverBlock": {
+      "re": "<div\\b[^>]*class=[\"'][^\"']*\\bcover\\b[^\"']*[\"'][^>]*>\\s*(<img\\b[^>]*>)",
+      "flags": "i"
+    },
+    "chapterRow": {
+      "re": "<div\\b[^>]*class=[\"'][^\"']*\\bchapter\\b[^\"']*[\"'][^>]*>\\s*<a\\b([^>]{0,2048})>([\\s\\S]*?)</a>",
+      "flags": "i"
+    },
+    "summary": {
+      "re": "<div\\b[^>]*class=[\"']summary[\"'][^>]*>([\\s\\S]*?)</div>",
+      "flags": "i"
+    },
+    "summaryText": {
+      "re": "^(?:Description\\s*)?([\\s\\S]*)$",
+      "flags": "i"
+    },
+    "metaList": {
+      "re": "<div\\b[^>]*class=[\"'][^\"']*\\bd-meta\\b[^\"']*[\"'][^>]*>\\s*<ul\\b[^>]*>([\\s\\S]*?)</ul>",
+      "flags": "i"
+    },
+    "anchor": {
+      "re": "<a\\b([^>]{0,2048})>([\\s\\S]*?)</a>",
+      "flags": "i"
+    },
+    "scriptList": {
+      "re": "\\b(?:var|let|const)\\s+thzq\\s*=\\s*\\[[^\\]]*\\]\\s*;",
+      "flags": "i"
+    },
+    "listItem": "^\\s*(?:\"([^\"'\\\\\\n\\r]+)\"|'([^\"'\\\\\\n\\r]+)')\\s*$",
+    "imageTag": {
+      "re": "<img\\b[^>]*>",
+      "flags": "i"
+    },
+    "blockedPath": {
+      "re": "^/(?:static/img|imgs/cover)/",
+      "flags": "i"
+    },
+    "imageFile": {
+      "re": "\\.(?:jpe?g|png|webp|avif|gif)$",
+      "flags": "i"
+    },
+    "tokenPath": {
+      "re": "^/token/",
+      "flags": "i"
+    },
+    "imageLink": "originalUrl\\\\?\":\\\\?\"(/api/chapters/[a-z0-9-]{1,160}/[a-z0-9]{20,40}/[a-f0-9-]{36})",
+    "pagePath": {
+      "re": "^https://poseidon-scans\\.net/api/chapters/[a-z0-9-]{1,160}/[a-z0-9]{20,40}/[a-f0-9-]{36}$",
+      "flags": "i"
+    }
+  },
+  "tables": {
+    "feedPath": {
+      "latest": "/latest",
+      "*": "/new-manga"
+    }
+  },
+  "messages": {
+    "wrongEdition": "Wrong book or edition.",
+    "noUnits": "{name} returned no complete title and chapter list.",
+    "noPages": "{name} returned no readable page list."
+  },
+  "operations": {
+    "browse": {
+      "pageLimit": {
+        "max": 500,
+        "beyond": "fail"
+      },
+      "query": {
+        "max": 120
+      },
+      "steps": [
+        {
+          "do": "request",
+          "as": "data",
+          "origin": "site",
+          "path": "/api/search?q=&page={page}",
+          "headers": "page",
+          "expect": "json",
+          "mime": [
+            "application/json"
+          ],
+          "maxBytes": 2097152
+        },
+        {
+          "do": "select",
+          "as": "listed",
+          "from": "$data",
+          "rows": "/mangas"
+        },
+        {
+          "do": "rows",
+          "from": "$listed",
+          "as": "titles",
+          "fields": {
+            "locator": "$row.slug",
+            "title": {
+              "pipe": [
+                "$row.title",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  250
+                ]
+              ]
+            },
+            "description": "Scan FR",
+            "poster": {
+              "template": "https://poseidon-scans.net/api/covers/{row.slug}"
+            }
+          },
+          "where": [
+            {
+              "nonEmpty": "$row.slug"
+            },
+            {
+              "matches": [
+                "$row.slug",
+                "seriesKey"
+              ]
+            },
+            {
+              "nonEmpty": "$row.title"
+            },
+            {
+              "matches": [
+                "$out.poster",
+                "coverAddress"
+              ]
+            }
+          ],
+          "unique": "locator"
+        }
+      ],
+      "emit": {
+        "cards": "$titles"
+      }
+    },
+    "search": {
+      "pageLimit": {
+        "max": 100,
+        "beyond": "fail"
+      },
+      "query": {
+        "max": 120
+      },
+      "steps": [
+        {
+          "do": "request",
+          "as": "data",
+          "origin": "site",
+          "path": "/api/search?q={query}&page={page}",
+          "headers": "page",
+          "expect": "json",
+          "mime": [
+            "application/json"
+          ],
+          "maxBytes": 2097152
+        },
+        {
+          "do": "select",
+          "as": "listed",
+          "from": "$data",
+          "rows": "/mangas"
+        },
+        {
+          "do": "rows",
+          "from": "$listed",
+          "as": "titles",
+          "fields": {
+            "locator": "$row.slug",
+            "title": {
+              "pipe": [
+                "$row.title",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  250
+                ]
+              ]
+            },
+            "description": "Scan FR",
+            "poster": {
+              "template": "https://poseidon-scans.net/api/covers/{row.slug}"
+            }
+          },
+          "where": [
+            {
+              "nonEmpty": "$row.slug"
+            },
+            {
+              "matches": [
+                "$row.slug",
+                "seriesKey"
+              ]
+            },
+            {
+              "nonEmpty": "$row.title"
+            },
+            {
+              "matches": [
+                "$out.poster",
+                "coverAddress"
+              ]
+            }
+          ],
+          "unique": "locator"
+        }
+      ],
+      "emit": {
+        "cards": "$titles"
+      }
+    },
+    "details": {
+      "steps": [
+        {
+          "do": "request",
+          "as": "data",
+          "origin": "site",
+          "path": "/api/manga/{title.locator}/1",
+          "headers": "page",
+          "expect": "json",
+          "mime": [
+            "application/json"
+          ],
+          "maxBytes": 2097152
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "equals": [
+                "$data.success",
+                true
+              ]
+            },
+            {
+              "nonEmpty": "$data.data.chapterList"
+            }
+          ]
+        },
+        {
+          "do": "select",
+          "as": "manga",
+          "from": "$data",
+          "rows": "/data/mangaData"
+        },
+        {
+          "do": "rows",
+          "from": "$data.data.chapterList",
+          "as": "units",
+          "fields": {
+            "locator": "$row.id",
+            "number": {
+              "pipe": [
+                "$row.number",
+                "number"
+              ]
+            },
+            "title": {
+              "pipe": [
+                {
+                  "template": "Chapitre {row.number}"
+                },
+                "trim",
+                [
+                  "slice",
+                  0,
+                  120
+                ]
+              ]
+            },
+            "language": "fr",
+            "offline": false
+          },
+          "where": [
+            {
+              "nonEmpty": "$row.id"
+            },
+            {
+              "matches": [
+                "$row.id",
+                "chapterKey"
+              ]
+            },
+            {
+              "nonEmpty": "$out.number"
+            }
+          ],
+          "unique": "locator",
+          "sort": [
+            {
+              "by": "number",
+              "numeric": true
+            }
+          ]
+        }
+      ],
+      "emit": {
+        "base": "fresh",
+        "title": {
+          "title": {
+            "pipe": [
+              "$manga.title",
+              "trim",
+              [
+                "slice",
+                0,
+                200
+              ]
+            ]
+          },
+          "poster": {
+            "template": "https://poseidon-scans.net/api/covers/{title.locator}"
+          },
+          "description": "Scan FR",
+          "genres": [
+            "Manga"
+          ],
+          "credit": "$name",
+          "format": "manga",
+          "catalogueId": "$title.catalogueId"
+        },
+        "units": "$units"
+      }
+    },
+    "pages": {
+      "steps": [
+        {
+          "do": "request",
+          "as": "body",
+          "origin": "site",
+          "path": "/serie/{title.locator}/chapter/{unit.number}",
+          "headers": "page",
+          "expect": "html",
+          "mime": [
+            "text/html"
+          ],
+          "maxBytes": 4194304
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "contains": [
+                "$body",
+                "initialData"
+              ]
+            }
+          ]
+        },
+        {
+          "do": "select",
+          "as": "images",
+          "from": "$body",
+          "matchAll": "imageLink"
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$images"
+            },
+            {
+              "lte": [
+                {
+                  "pipe": [
+                    "$images",
+                    "length"
+                  ]
+                },
+                400
+              ]
+            }
+          ]
+        },
+        {
+          "do": "rows",
+          "from": "$images",
+          "as": "urls",
+          "value": {
+            "template": "https://poseidon-scans.net{row.1}"
+          },
+          "require": [
+            {
+              "matches": [
+                "$out.value",
+                "pagePath"
+              ]
+            },
+            {
+              "startsWith": [
+                "$out.value",
+                "https://poseidon-scans.net/api/chapters/"
+              ]
+            }
+          ],
+          "onBadRow": "fail"
+        }
+      ],
+      "emit": {
+        "pages": "$urls",
+        "headers": "image",
+        "offline": false
+      }
+    }
+  }
+}

@@ -56,6 +56,38 @@
       "kind": "manga",
       "source": "https://poseidon-scans.net",
       "version": "1.0.0"
+    },
+    {
+      "id": "books.mkv1",
+      "engine": "pages",
+      "name": "MK V1",
+      "kind": "manga",
+      "source": "https://poseidon-scans.net",
+      "version": "1.0.0"
+    },
+    {
+      "id": "books.mkv2",
+      "engine": "pages",
+      "name": "MK V2",
+      "kind": "manga",
+      "source": "https://poseidon-scans.net",
+      "version": "1.0.0"
+    },
+    {
+      "id": "books.mkv3",
+      "engine": "pages",
+      "name": "MK V3",
+      "kind": "manga",
+      "source": "https://poseidon-scans.net",
+      "version": "1.0.0"
+    },
+    {
+      "id": "books.mkv4",
+      "engine": "pages",
+      "name": "MK V4",
+      "kind": "manga",
+      "source": "https://poseidon-scans.net",
+      "version": "1.0.0"
     }
   ],
   "sources": [
@@ -135,6 +167,50 @@
       "file": "./sources/books.mktest2.json",
       "sha256": "0caf609a786e0b2cc495b3f1b3dc49aa8e549da3f368c43f46b1a25045a53d5a",
       "size": 35274
+    },
+    {
+      "id": "books.mkv1",
+      "name": "MK V1",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/books.mkv1.json",
+      "sha256": "588dbb82de2bcaa34394f74f5fd83eaffcd67b783655395851772a95f74c9498",
+      "size": 35217
+    },
+    {
+      "id": "books.mkv2",
+      "name": "MK V2",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/books.mkv2.json",
+      "sha256": "0b21bcf4a9f5c15e204d294be6c3f00690a1d0b079e41442ed56e28af85f84d3",
+      "size": 35240
+    },
+    {
+      "id": "books.mkv3",
+      "name": "MK V3",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/books.mkv3.json",
+      "sha256": "049382c0f39789de6acdcd029b0034df4435cec6a478d130ad7f13a8c2b6db7a",
+      "size": 35430
+    },
+    {
+      "id": "books.mkv4",
+      "name": "MK V4",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/books.mkv4.json",
+      "sha256": "9181c72e7cf121ee271dac10e63edbcd40782696dea75998c96be1300d3e8aaa",
+      "size": 11599
     }
   ],
   "preferences": {
