@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "repositoryId": "shionami-source",
+  "name": "Shionami Source",
+  "enabled": true,
+  "publishedAtMs": 1798365351176,
+  "bundle": {
+    "version": 1,
+    "minAppVersion": "8.0.0",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Shionami-source/main/bundles/Shionami-Source-Bundle-1.zip",
+    "packagePath": "/Raph-73/Shionami-source/main/bundles/Shionami-Source-Bundle-1.zip",
+    "sha256": "bdd0914abcf087d2b2ec7514694f1e7dfb01296a0eaea948c8e17232db60ff89",
+    "signature": ""
+  },
+  "modules": [
+    {
+      "moduleId": "franime-v1",
+      "moduleFamilyId": "franime_v1",
+      "moduleIdentity": "SP-VID-9001-FRANIME",
+      "moduleIdentityNumber": 9001,
+      "contentType": "video",
+      "version": "1.0.0-beta.11",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Shionami-source/main/packages/Franime-1.0.0-beta.11.zip",
+      "packagePath": "/Raph-73/Shionami-source/main/packages/Franime-1.0.0-beta.11.zip",
+      "sha256": "00dd44586e488d9a60f7afe1909d519fca66514ac9e49f24ed02943016610c8a",
+      "publishedAtMs": 1798365351176,
+      "changelog": [
+        "1.0.0-beta.11 : catalogue FRAnime (VOSTFR / VF), recherche, fiches, saisons et episodes ; lecteurs sibnet, vidmoly, uqload et autres resolus en HLS."
+      ],
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French (VOSTFR / VF) Anime",
+        "recommended": false,
+        "language": "French (VOSTFR / VF)",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://franime.fr/logos/android-chrome-512x512.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "mugiwara-v1",
+      "moduleFamilyId": "mugiwara_v1",
+      "moduleIdentity": "SP-VID-9005-MUGIWARA",
+      "moduleIdentityNumber": 9005,
+      "contentType": "video",
+      "version": "1.0.0-beta.14",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Shionami-source/main/packages/Mugiwara-1.0.0-beta.14.zip",
+      "packagePath": "/Raph-73/Shionami-source/main/packages/Mugiwara-1.0.0-beta.14.zip",
+      "sha256": "55e447ca120ebfae3176a318f7134cc3d53b64f50164b5c749e031a09932e601",
+      "publishedAtMs": 1798365351176,
+      "changelog": [
+        "1.0.0-beta.14 : catalogue Mugiwara-no Streaming (VOSTFR / VF), recherche, fiches, saisons, episodes, films et decouverte ; lecteurs ansembed, voembed et uqload resolus en HLS."
+      ],
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French anime catalogue (VOSTFR / VF)",
+        "recommended": false,
+        "language": "French (VOSTFR / VF)",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://www.mugiwara-no-streaming.com/icone-512.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "poseidon-scans-v1",
+      "moduleFamilyId": "poseidon_scans_v1",
+      "moduleIdentity": "SP-IMG-9009-POSEIDON-SCAN",
+      "moduleIdentityNumber": 9009,
+      "contentType": "image",
+      "version": "1.0.0-beta.2",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Shionami-source/main/packages/PoseidonScan-1.0.0-beta.2.zip",
+      "packagePath": "/Raph-73/Shionami-source/main/packages/PoseidonScan-1.0.0-beta.2.zip",
+      "sha256": "0c20867e2a4b389f7770d9ace36156cdd2a57fae7bd2b4fbcc186aab393411df",
+      "publishedAtMs": 1798365351176,
+      "changelog": [
+        "1.0.0-beta.2 : catalogue, recherche, fiches, chapitres gratuits et images directes depuis poseidon-scans.net ; chapitres premium verrouilles exclus."
+      ],
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga, manhwa & scans",
+        "recommended": false,
+        "language": "French",
+        "iconUrl": "https://poseidon-scans.net/logo-square.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "sushiscan-v1",
+      "moduleFamilyId": "sushiscan_v1",
+      "moduleIdentity": "SP-IMG-9011-SUSHISCAN",
+      "moduleIdentityNumber": 9011,
+      "contentType": "image",
+      "version": "1.0.0-beta.5",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Shionami-source/main/packages/SushiScan-1.0.0-beta.5.zip",
+      "packagePath": "/Raph-73/Shionami-source/main/packages/SushiScan-1.0.0-beta.5.zip",
+      "sha256": "e10ae80366526df1dde332aeed0a52114e697b3670ed39117b2d61d9a82363dc",
+      "publishedAtMs": 1798365351176,
+      "changelog": [
+        "1.0.0-beta.5 : catalogue, recherche, fiches, chapitres complets et images de lecture depuis sushiscan.net ; page de controle Cloudflare signalee sans contournement."
+      ],
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga, manhwa & scans",
+        "recommended": false,
+        "language": "French",
+        "iconUrl": "https://raw.githubusercontent.com/Raph-73/Shionami-source/main/modules/sushi-scan/icon.png"
+      },
+      "signature": ""
+    }
+  ],
+  "signature": ""
+}

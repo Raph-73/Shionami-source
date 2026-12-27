@@ -1,0 +1,51 @@
+{
+  "id": "franime-v1",
+  "name": "Franime",
+  "contentType": "video",
+  "contractVersion": 4,
+  "moduleVersion": "1.0.0-beta.11",
+  "description": "French anime catalogue (franime.fr API) with VOSTFR (vo/sub) and VF (dub) episodes resolved via sibnet, vidmoly, uqload, dailymotion, vk and sendvid embeds, with HLS quality ladders and enriched episode titles. vidmoly is the default player when available, then sibnet, and every resolved player is exposed in the Quality picker. Titles are always English or French (never romaji or Japanese). Home hero slots, grid cards and detail pages all use the original portrait poster; no card sends a `backdrop` (the app paints it across the full-screen header, where a 4:1 cover reads as a narrow zoomed slice), and the wide Kitsu cover is only exposed as `banner`. Home rows use 550x780 Kitsu posters; search verifies hits through a worker pool with negative caching so it answers inside the app budget.",
+  "moduleFamilyId": "franime_v1",
+  "moduleIdentity": "SP-VID-9001-FRANIME",
+  "moduleIdentityNumber": 9001,
+  "releaseTrack": "beta",
+  "moduleStatus": "trial",
+  "presentation": {
+    "category": "Anime",
+    "purpose": "French (VOSTFR / VF) Anime",
+    "recommended": false,
+    "language": "French (VOSTFR / VF)",
+    "languages": [
+      "sub",
+      "dub"
+    ],
+    "iconUrl": "https://franime.fr/logos/android-chrome-512x512.png"
+  },
+  "config": {
+    "capabilities": {
+      "discovery_v1": true
+    },
+    "presentation": {
+      "category": "Anime",
+      "purpose": "French (VOSTFR / VF) Anime",
+      "recommended": false,
+      "language": "French (VOSTFR / VF)",
+      "iconUrl": "https://franime.fr/logos/android-chrome-512x512.png"
+    },
+    "runtime": {
+      "entry": "index.js",
+      "mode": "local"
+    },
+    "caps": {
+      "homeMaxResults": 40,
+      "maxResponseBytes": 2097152,
+      "timeoutMs": 30000,
+      "maxConcurrentRequests": 8
+    },
+    "baseUrl": "https://franime.fr",
+    "streamHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+      "Referer": "https://franime.fr/"
+    }
+  }
+}

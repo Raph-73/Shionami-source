@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "repositoryId": "shionami-source",
+  "name": "Shionami Source",
+  "enabled": true,
+  "bundleVersion": 1,
+  "bundleFile": "bundles/Shionami-Source-Bundle-1.zip",
+  "minAppVersion": "8.0.0",
+  "modules": [
+    {
+      "file": "packages/Franime-1.0.0-beta.11.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French (VOSTFR / VF) Anime",
+        "recommended": false,
+        "language": "French (VOSTFR / VF)",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://franime.fr/logos/android-chrome-512x512.png"
+      },
+      "changelog": [
+        "1.0.0-beta.11 : catalogue FRAnime (VOSTFR / VF), recherche, fiches, saisons et episodes ; lecteurs sibnet, vidmoly, uqload et autres resolus en HLS."
+      ]
+    },
+    {
+      "file": "packages/Mugiwara-1.0.0-beta.14.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French anime catalogue (VOSTFR / VF)",
+        "recommended": false,
+        "language": "French (VOSTFR / VF)",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://www.mugiwara-no-streaming.com/icone-512.png"
+      },
+      "changelog": [
+        "1.0.0-beta.14 : catalogue Mugiwara-no Streaming (VOSTFR / VF), recherche, fiches, saisons, episodes, films et decouverte ; lecteurs ansembed, voembed et uqload resolus en HLS."
+      ]
+    },
+    {
+      "file": "packages/PoseidonScan-1.0.0-beta.2.zip",
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga, manhwa & scans",
+        "recommended": false,
+        "language": "French",
+        "iconUrl": "https://poseidon-scans.net/logo-square.png"
+      },
+      "changelog": [
+        "1.0.0-beta.2 : catalogue, recherche, fiches, chapitres gratuits et images directes depuis poseidon-scans.net ; chapitres premium verrouilles exclus."
+      ]
+    },
+    {
+      "file": "packages/SushiScan-1.0.0-beta.5.zip",
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga, manhwa & scans",
+        "recommended": false,
+        "language": "French",
+        "iconUrl": "https://raw.githubusercontent.com/Raph-73/Shionami-source/main/modules/sushi-scan/icon.png"
+      },
+      "changelog": [
+        "1.0.0-beta.5 : catalogue, recherche, fiches, chapitres complets et images de lecture depuis sushiscan.net ; page de controle Cloudflare signalee sans contournement."
+      ]
+    }
+  ],
+  "retiredPackages": []
+}
