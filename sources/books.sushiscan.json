@@ -1,0 +1,465 @@
+{
+  "schema": "shionami/source-1",
+  "id": "books.sushiscan",
+  "name": "Sushi Scan",
+  "version": "2.0.0",
+  "kind": "manga",
+  "format": "Manga chapters",
+  "site": "https://sushiscan.net",
+  "origins": {
+    "site": "https://sushiscan.net",
+    "img": "https://sushiscan.net"
+  },
+  "mediaHosts": [
+    "sushiscan.net",
+    "*.sushiscan.net",
+    "i0.wp.com",
+    "*.wp.com"
+  ],
+  "limits": {
+    "timeoutMs": 20000,
+    "maxBytes": 4000000,
+    "concurrent": 2,
+    "redirects": "none",
+    "cooldownOn": [
+      403,
+      429,
+      "empty"
+    ],
+    "cooldownMs": 15000
+  },
+  "headers": {
+    "page": {
+      "Accept": "text/html,application/xhtml+xml",
+      "Referer": "{origin.site}/"
+    },
+    "image": {
+      "Accept": "image/avif,image/webp,image/*,*/*",
+      "Referer": "{origin.site}/"
+    }
+  },
+  "feeds": [
+    "popular",
+    "latest"
+  ],
+  "locators": {
+    "title": "seriesKey",
+    "unit": "chapterKey",
+    "unitListed": true
+  },
+  "patterns": {
+    "seriesKey": "^[a-z0-9][a-z0-9-]{0,159}$",
+    "chapterKey": "^[a-z0-9][a-z0-9-]{0,159}-(?:chapitre|volume)-[0-9]{1,5}(?:\\.[0-9]{1,2})?$",
+    "chapterNum": "([0-9]{1,5}(?:\\.[0-9]{1,2})?)",
+    "cardLink": {
+      "re": "<a href=\"(https://sushiscan\\.net/catalogue/[a-z0-9-]+/)\" title=\"([^\"]+)\">\\s*<div class=\"limit\">[\\s\\S]*?<img src=\"([^\"]+)\"",
+      "flags": "i"
+    },
+    "seriesLink": "^https://sushiscan\\.net/catalogue/([a-z0-9-]+)/$",
+    "chapterLink": {
+      "re": "<a href=\"(https://sushiscan\\.net/([a-z0-9][a-z0-9-]{0,159}-(?:chapitre|volume)-[0-9]{1,5}(?:\\.[0-9]{1,2})?)/?)\">\\s*<span class=\"chapternum\">\\s*([^<]+)</span>",
+      "flags": "i"
+    },
+    "readerBlock": "ts_reader\\.run\\((\\{[\\s\\S]*?\\})\\);</script>",
+    "readerImage": {
+      "re": "\"(https://(?:[a-z0-9-]+\\.)*(?:sushiscan\\.net|wp\\.com)/[^\"]+\\.(?:webp|jpe?g|png))\"",
+      "flags": "i"
+    },
+    "pagePath": {
+      "re": "^https://(?:[a-z0-9-]+\\.)*(?:sushiscan\\.net|wp\\.com)/[^#]+\\.(?:webp|jpe?g|png)$",
+      "flags": "i"
+    }
+  },
+  "tables": {
+    "feedOrder": {
+      "popular": "popular",
+      "*": "update"
+    }
+  },
+  "messages": {
+    "noUnits": "{name} n'a pas renvoye de liste de chapitres.",
+    "noPages": "{name} n'a pas renvoye de pages lisibles."
+  },
+  "operations": {
+    "browse": {
+      "pageLimit": {
+        "max": 100,
+        "beyond": "empty"
+      },
+      "steps": [
+        {
+          "do": "set",
+          "as": "order",
+          "value": {
+            "pipe": [
+              "$feed",
+              [
+                "lookup",
+                "feedOrder"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "request",
+          "as": "body",
+          "origin": "site",
+          "path": "/catalogue/?order={order}&page={page}",
+          "headers": "page",
+          "expect": "html"
+        },
+        {
+          "do": "select",
+          "as": "links",
+          "from": "$body",
+          "matchAll": "cardLink"
+        },
+        {
+          "do": "rows",
+          "from": "$links",
+          "as": "titles",
+          "fields": {
+            "locator": {
+              "pipe": [
+                "$row.1",
+                [
+                  "group",
+                  "seriesLink",
+                  1
+                ]
+              ]
+            },
+            "title": {
+              "pipe": [
+                "$row.2",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  250
+                ],
+                [
+                  "replace",
+                  "&amp;",
+                  "&"
+                ],
+                [
+                  "replace",
+                  "&#039;",
+                  "'"
+                ]
+              ]
+            },
+            "description": "Scan FR",
+            "poster": {
+              "pipe": [
+                "$row.3",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  400
+                ]
+              ]
+            }
+          },
+          "where": [
+            {
+              "nonEmpty": "$out.locator"
+            },
+            {
+              "matches": [
+                "$out.locator",
+                "seriesKey"
+              ]
+            },
+            {
+              "nonEmpty": "$row.2"
+            },
+            {
+              "nonEmpty": "$out.poster"
+            }
+          ],
+          "unique": {
+            "by": "locator",
+            "keep": "first"
+          }
+        }
+      ],
+      "emit": {
+        "cards": "$titles"
+      }
+    },
+    "search": {
+      "pageLimit": {
+        "max": 50,
+        "beyond": "empty"
+      },
+      "query": {
+        "max": 120
+      },
+      "steps": [
+        {
+          "do": "request",
+          "as": "body",
+          "origin": "site",
+          "path": "/?s={query}",
+          "headers": "page",
+          "expect": "html"
+        },
+        {
+          "do": "select",
+          "as": "links",
+          "from": "$body",
+          "matchAll": "cardLink"
+        },
+        {
+          "do": "rows",
+          "from": "$links",
+          "as": "titles",
+          "fields": {
+            "locator": {
+              "pipe": [
+                "$row.1",
+                [
+                  "group",
+                  "seriesLink",
+                  1
+                ]
+              ]
+            },
+            "title": {
+              "pipe": [
+                "$row.2",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  250
+                ],
+                [
+                  "replace",
+                  "&amp;",
+                  "&"
+                ],
+                [
+                  "replace",
+                  "&#039;",
+                  "'"
+                ]
+              ]
+            },
+            "description": "Scan FR",
+            "poster": {
+              "pipe": [
+                "$row.3",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  400
+                ]
+              ]
+            }
+          },
+          "where": [
+            {
+              "nonEmpty": "$out.locator"
+            },
+            {
+              "matches": [
+                "$out.locator",
+                "seriesKey"
+              ]
+            },
+            {
+              "nonEmpty": "$row.2"
+            },
+            {
+              "nonEmpty": "$out.poster"
+            }
+          ],
+          "unique": {
+            "by": "locator",
+            "keep": "first"
+          }
+        }
+      ],
+      "emit": {
+        "cards": "$titles"
+      }
+    },
+    "details": {
+      "steps": [
+        {
+          "do": "request",
+          "as": "body",
+          "origin": "site",
+          "path": "/catalogue/{title.locator}/",
+          "headers": "page",
+          "expect": "html"
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "contains": [
+                "$body",
+                "chapterlist"
+              ]
+            }
+          ]
+        },
+        {
+          "do": "select",
+          "as": "links",
+          "from": "$body",
+          "matchAll": "chapterLink"
+        },
+        {
+          "do": "rows",
+          "from": "$links",
+          "as": "units",
+          "fields": {
+            "locator": "$row.2",
+            "number": {
+              "pipe": [
+                "$row.3",
+                "trim",
+                [
+                  "group",
+                  "chapterNum",
+                  1
+                ]
+              ]
+            },
+            "title": {
+              "pipe": [
+                "$row.3",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  120
+                ]
+              ]
+            }
+          },
+          "where": [
+            {
+              "nonEmpty": "$row.2"
+            },
+            {
+              "matches": [
+                "$out.locator",
+                "chapterKey"
+              ]
+            },
+            {
+              "nonEmpty": "$out.number"
+            }
+          ],
+          "unique": {
+            "by": "locator",
+            "keep": "last"
+          },
+          "sort": [
+            {
+              "by": "number",
+              "numeric": true
+            }
+          ]
+        }
+      ],
+      "emit": {
+        "units": "$units"
+      }
+    },
+    "pages": {
+      "steps": [
+        {
+          "do": "request",
+          "as": "body",
+          "origin": "site",
+          "path": "/{unit.locator}/",
+          "headers": "page",
+          "expect": "html"
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "contains": [
+                "$body",
+                "ts_reader.run("
+              ]
+            }
+          ]
+        },
+        {
+          "do": "select",
+          "as": "block",
+          "from": "$body",
+          "match": "readerBlock"
+        },
+        {
+          "do": "set",
+          "as": "flat",
+          "value": {
+            "pipe": [
+              "$block.1",
+              [
+                "replace",
+                "\\/",
+                "/"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "select",
+          "as": "images",
+          "from": "$flat",
+          "matchAll": "readerImage"
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$images"
+            },
+            {
+              "lte": [
+                {
+                  "pipe": [
+                    "$images",
+                    "length"
+                  ]
+                },
+                400
+              ]
+            }
+          ]
+        },
+        {
+          "do": "rows",
+          "from": "$images",
+          "as": "urls",
+          "value": "$row.1",
+          "require": [
+            {
+              "matches": [
+                "$out.value",
+                "pagePath"
+              ]
+            }
+          ],
+          "onBadRow": "fail"
+        }
+      ],
+      "emit": {
+        "pages": "$urls"
+      }
+    }
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "schema": "shionami/source-1",
+  "id": "books.poseidon-scans",
+  "name": "Poseidon Scans",
+  "version": "2.0.0",
+  "kind": "manga",
+  "format": "Manga chapters",
+  "site": "https://poseidon-scans.net",
+  "origins": {
+    "site": "https://poseidon-scans.net",
+    "img": "https://poseidon-scans.net"
+  },
+  "mediaHosts": [
+    "poseidon-scans.net",
+    "*.poseidon-scans.net"
+  ],
+  "limits": {
+    "timeoutMs": 20000,
+    "maxBytes": 4000000,
+    "concurrent": 2,
+    "redirects": "none",
+    "cooldownOn": [
+      403,
+      429,
+      "empty"
+    ],
+    "cooldownMs": 15000
+  },
+  "headers": {
+    "api": {
+      "Referer": "{origin.site}/",
+      "Accept": "application/json"
+    },
+    "image": {
+      "Referer": "{origin.site}/",
+      "Accept": "image/avif,image/webp,image/*,*/*"
+    }
+  },
+  "locators": {
+    "title": "seriesKey",
+    "unit": "chapterKey",
+    "unitListed": true
+  },
+  "patterns": {
+    "seriesKey": "^[a-z0-9][a-z0-9-]{0,159}$",
+    "chapterKey": "^[a-z0-9]{20,40}$",
+    "chapterNumber": "^[0-9]{1,6}(?:\\.[0-9]{1,3})?$",
+    "imageLink": "\"originalUrl\":\"(/api/chapters/[a-z0-9-]{1,160}/[a-z0-9]{20,40}/[a-f0-9-]{36})\"",
+    "pagePath": {
+      "re": "^https://poseidon-scans\\.net/api/chapters/[a-z0-9-]{1,160}/[a-z0-9]{20,40}/[a-f0-9-]{36}$",
+      "flags": "i"
+    }
+  },
+  "messages": {
+    "noUnits": "{name} n'a pas renvoye de liste de chapitres.",
+    "noPages": "{name} n'a pas renvoye de pages lisibles."
+  },
+  "operations": {
+    "browse": {
+      "pageLimit": {
+        "max": 500,
+        "beyond": "empty"
+      },
+      "steps": [
+        {
+          "do": "request",
+          "as": "data",
+          "origin": "site",
+          "path": "/api/search?q=&page={page}",
+          "headers": "api",
+          "expect": "json"
+        },
+        {
+          "do": "select",
+          "as": "listed",
+          "from": "$data",
+          "rows": "/mangas"
+        },
+        {
+          "do": "rows",
+          "from": "$listed",
+          "as": "titles",
+          "fields": {
+            "locator": "$row.slug",
+            "title": {
+              "pipe": [
+                "$row.title",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  250
+                ]
+              ]
+            },
+            "description": "Scan FR",
+            "poster": {
+              "template": "{origin.img}/api/covers/{row.slug}"
+            }
+          },
+          "where": [
+            {
+              "nonEmpty": "$row.slug"
+            },
+            {
+              "matches": [
+                "$row.slug",
+                "seriesKey"
+              ]
+            },
+            {
+              "nonEmpty": "$row.title"
+            }
+          ],
+          "unique": {
+            "by": "locator",
+            "keep": "first"
+          }
+        }
+      ],
+      "emit": {
+        "cards": "$titles"
+      }
+    },
+    "search": {
+      "pageLimit": {
+        "max": 100,
+        "beyond": "empty"
+      },
+      "query": {
+        "max": 120
+      },
+      "steps": [
+        {
+          "do": "request",
+          "as": "data",
+          "origin": "site",
+          "path": "/api/search?q={query}&page={page}",
+          "headers": "api",
+          "expect": "json"
+        },
+        {
+          "do": "select",
+          "as": "listed",
+          "from": "$data",
+          "rows": "/mangas"
+        },
+        {
+          "do": "rows",
+          "from": "$listed",
+          "as": "titles",
+          "fields": {
+            "locator": "$row.slug",
+            "title": {
+              "pipe": [
+                "$row.title",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  250
+                ]
+              ]
+            },
+            "description": "Scan FR",
+            "poster": {
+              "template": "{origin.img}/api/covers/{row.slug}"
+            }
+          },
+          "where": [
+            {
+              "nonEmpty": "$row.slug"
+            },
+            {
+              "matches": [
+                "$row.slug",
+                "seriesKey"
+              ]
+            },
+            {
+              "nonEmpty": "$row.title"
+            }
+          ],
+          "unique": {
+            "by": "locator",
+            "keep": "first"
+          }
+        }
+      ],
+      "emit": {
+        "cards": "$titles"
+      }
+    },
+    "details": {
+      "steps": [
+        {
+          "do": "request",
+          "as": "data",
+          "origin": "site",
+          "path": "/api/manga/{title.locator}/1",
+          "headers": "api",
+          "expect": "json"
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "equals": [
+                "$data.success",
+                true
+              ]
+            },
+            {
+              "nonEmpty": "$data.data.chapterList"
+            }
+          ]
+        },
+        {
+          "do": "rows",
+          "from": "$data.data.chapterList",
+          "as": "units",
+          "fields": {
+            "locator": "$row.id",
+            "number": {
+              "pipe": [
+                "$row.number",
+                "number"
+              ]
+            },
+            "title": {
+              "pipe": [
+                {
+                  "template": "Chapitre {row.number}"
+                },
+                "trim",
+                [
+                  "slice",
+                  0,
+                  120
+                ]
+              ]
+            }
+          },
+          "where": [
+            {
+              "nonEmpty": "$row.id"
+            },
+            {
+              "matches": [
+                "$row.id",
+                "chapterKey"
+              ]
+            },
+            {
+              "nonEmpty": "$out.number"
+            }
+          ],
+          "unique": {
+            "by": "locator",
+            "keep": "last"
+          },
+          "sort": [
+            {
+              "by": "number",
+              "numeric": true
+            }
+          ]
+        }
+      ],
+      "emit": {
+        "units": "$units"
+      }
+    },
+    "pages": {
+      "steps": [
+        {
+          "do": "request",
+          "as": "body",
+          "origin": "site",
+          "path": "/serie/{title.locator}/chapter/{unit.number}",
+          "expect": "html"
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "contains": [
+                "$body",
+                "initialData"
+              ]
+            }
+          ]
+        },
+        {
+          "do": "set",
+          "as": "flat",
+          "value": {
+            "pipe": [
+              "$body",
+              [
+                "replace",
+                "\\\"",
+                "\""
+              ],
+              [
+                "replace",
+                "\\\\",
+                "\\"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "select",
+          "as": "images",
+          "from": "$flat",
+          "matchAll": "imageLink"
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$images"
+            },
+            {
+              "lte": [
+                {
+                  "pipe": [
+                    "$images",
+                    "length"
+                  ]
+                },
+                400
+              ]
+            }
+          ]
+        },
+        {
+          "do": "rows",
+          "from": "$images",
+          "as": "urls",
+          "value": {
+            "template": "{origin.img}{row.1}"
+          },
+          "require": [
+            {
+              "matches": [
+                "$out.value",
+                "pagePath"
+              ]
+            }
+          ],
+          "onBadRow": "fail"
+        }
+      ],
+      "emit": {
+        "pages": "$urls"
+      }
+    }
+  }
+}

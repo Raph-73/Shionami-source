@@ -1,0 +1,49 @@
+{
+  "schema": "shionami/connections-1",
+  "connections": [
+    {
+      "id": "books.poseidon-scans",
+      "engine": "pages",
+      "name": "Poseidon Scans",
+      "kind": "manga",
+      "source": "https://poseidon-scans.net",
+      "version": "1.0.0"
+    },
+    {
+      "id": "books.sushiscan",
+      "engine": "pages",
+      "name": "Sushi Scan",
+      "kind": "manga",
+      "source": "https://sushiscan.net",
+      "version": "1.0.0"
+    }
+  ],
+  "sources": [
+    {
+      "id": "books.poseidon-scans",
+      "name": "Poseidon Scans",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "../sources/books.poseidon-scans.json",
+      "sha256": "ac6c12216a18f5a7943d7db37edb350c360bee2a8b9e98a9c77332eac1b299fd",
+      "size": 7872
+    },
+    {
+      "id": "books.sushiscan",
+      "name": "Sushi Scan",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "../sources/books.sushiscan.json",
+      "sha256": "ed8ecc7249e5913bd82b9322797b71d26a077e41e306b21ba3dac226c6a28bad",
+      "size": 10234
+    }
+  ],
+  "preferences": {
+    "file": "../preferences.json",
+    "sha256": "6a0bd5e975d1ab1fdaf8251a79c725ba1216e83e2bb05bea741f27cc807d6a41"
+  }
+}
