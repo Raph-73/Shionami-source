@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "books.sushiscan",
-  "name": "Sushi Scan",
+  "id": "books.sushisu1",
+  "name": "Sushi A",
   "version": "2.0.0",
   "kind": "manga",
   "format": "Manga chapters",
@@ -407,28 +407,33 @@
         "base": "fresh",
         "title": {
           "title": {
-            "pipe": [
+            "first": [
               {
-                "select": {
-                  "from": "$body",
-                  "match": "titleTag",
-                  "group": 1
-                }
+                "pipe": [
+                  {
+                    "select": {
+                      "from": "$body",
+                      "match": "titleTag",
+                      "group": 1
+                    }
+                  },
+                  "strip-tags",
+                  [
+                    "html-unescape",
+                    "amp",
+                    "quot",
+                    "nbsp"
+                  ],
+                  "collapse-space",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    180
+                  ]
+                ]
               },
-              "strip-tags",
-              [
-                "html-unescape",
-                "amp",
-                "quot",
-                "nbsp"
-              ],
-              "collapse-space",
-              "trim",
-              [
-                "slice",
-                0,
-                180
-              ]
+              "$title.title"
             ]
           },
           "poster": {

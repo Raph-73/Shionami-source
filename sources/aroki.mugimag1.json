@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwara",
-  "name": "Mugiwara",
+  "id": "aroki.mugimag1",
+  "name": "Mugiwara A",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -81,13 +81,17 @@
         {
           "do": "set",
           "as": "nav",
-          "value": "/api/search",
+          "value": {
+            "template": "/api/search"
+          },
           "when": "$query"
         },
         {
           "do": "set",
           "as": "nav",
-          "value": "/api/recently-added",
+          "value": {
+            "template": "/api/recently-added"
+          },
           "unless": "$query"
         },
         {
@@ -440,11 +444,7 @@
                 },
                 {
                   "lte": [
-                    {
-                      "pipe": [
-                        "$out.number"
-                      ]
-                    },
+                    "$out.number",
                     "$epLimit"
                   ]
                 }

@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franime",
-  "name": "Franime",
+  "id": "aroki.franimfr1",
+  "name": "Franime A",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -288,11 +288,7 @@
             },
             {
               "lte": [
-                {
-                  "pipe": [
-                    "$out.number"
-                  ]
-                },
+                "$out.number",
                 2000
               ]
             }
