@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "books.mkv6",
-  "name": "MK V6",
+  "id": "books.mkv10",
+  "name": "MK V10",
   "version": "2.0.0",
   "kind": "manga",
   "format": "Manga chapters",
@@ -631,31 +631,7 @@
           "origin": "site",
           "path": "/api/manga/{title.locator}/1",
           "headers": "page",
-          "expect": "json",
-          "mime": [
-            "application/json"
-          ],
-          "maxBytes": 2097152
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "equals": [
-                "$data.success",
-                true
-              ]
-            },
-            {
-              "nonEmpty": "$data.data.chapterList"
-            }
-          ]
-        },
-        {
-          "do": "select",
-          "as": "manga",
-          "from": "$data",
-          "rows": "/data/mangaData"
+          "expect": "json"
         },
         {
           "do": "rows",
@@ -713,7 +689,7 @@
         "title": {
           "title": {
             "pipe": [
-              "$manga.title",
+              "$data.data.mangaData.title",
               "trim",
               [
                 "slice",
@@ -723,12 +699,27 @@
             ]
           },
           "poster": {
-            "template": "https://poseidon-scans.net/api/covers/{title.locator}"
+            "first": [
+              {
+                "pipe": [
+                  {
+                    "template": "{origin.site}/api/covers/{title.locator}"
+                  },
+                  [
+                    "keep-if",
+                    "coverAddress"
+                  ]
+                ]
+              },
+              "$title.poster"
+            ]
           },
           "description": "Scan FR",
-          "genres": [
-            "Manga"
-          ],
+          "genres": {
+            "list": [
+              "Manga"
+            ]
+          },
           "credit": "$name",
           "format": "manga",
           "catalogueId": "$title.catalogueId"
