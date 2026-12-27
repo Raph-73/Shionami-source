@@ -40,6 +40,22 @@
       "kind": "manga",
       "source": "https://mangakatana.com",
       "version": "1.0.0"
+    },
+    {
+      "id": "books.mktest1",
+      "engine": "pages",
+      "name": "MK Test 1",
+      "kind": "manga",
+      "source": "https://mangakatana.com",
+      "version": "1.0.0"
+    },
+    {
+      "id": "books.mktest2",
+      "engine": "pages",
+      "name": "MK Test 2",
+      "kind": "manga",
+      "source": "https://poseidon-scans.net",
+      "version": "1.0.0"
     }
   ],
   "sources": [
@@ -97,6 +113,28 @@
       "file": "../sources/books.mangakatana.json",
       "sha256": "5b54c033de356ca1a02c65a69a8d6caff06fd43e91de73598bed5b229a7ae834",
       "size": 35268
+    },
+    {
+      "id": "books.mktest1",
+      "name": "MK Test 1",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "../sources/books.mktest1.json",
+      "sha256": "be7e9b64dc06b4f7e16ffa06c4724b464641f6d86e9067c2dfa6c84cea37f01f",
+      "size": 35262
+    },
+    {
+      "id": "books.mktest2",
+      "name": "MK Test 2",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "../sources/books.mktest2.json",
+      "sha256": "0caf609a786e0b2cc495b3f1b3dc49aa8e549da3f368c43f46b1a25045a53d5a",
+      "size": 35274
     }
   ],
   "preferences": {
