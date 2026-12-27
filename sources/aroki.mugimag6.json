@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugimag3",
-  "name": "Mugiwara C",
+  "id": "aroki.mugimag6",
+  "name": "Mugiwara F",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -33,6 +33,11 @@
     {
       "suffix": "",
       "kind": "anime"
+    },
+    {
+      "suffix": ".movies",
+      "kind": "movie",
+      "name": "{name} Films"
     }
   ],
   "locators": {
@@ -614,35 +619,22 @@
           }
         }
       }
-    },
-    "resolve": {
-      "steps": [
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$loc.n"
-            }
-          ],
-          "message": "notOffered"
-        },
-        {
-          "do": "set",
-          "as": "urls",
-          "value": {
-            "pipe": [
-              {
-                "list": []
-              }
-            ]
-          }
-        }
-      ],
-      "emit": {
-        "urls": "$urls",
-        "hls": false,
-        "headers": "play"
-      }
     }
+  },
+  "strategy": {
+    "variants": [
+      {
+        "key": "sub",
+        "label": "VOSTFR",
+        "count": "$subCount",
+        "default": "all"
+      },
+      {
+        "key": "dub",
+        "label": "VF",
+        "count": "$dubCount",
+        "default": 0
+      }
+    ]
   }
 }

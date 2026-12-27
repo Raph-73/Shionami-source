@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr1",
-  "name": "Franime A",
+  "id": "aroki.franimfr4",
+  "name": "Franime D",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -36,6 +36,11 @@
     {
       "suffix": "",
       "kind": "anime"
+    },
+    {
+      "suffix": ".movies",
+      "kind": "movie",
+      "name": "{name} Films"
     }
   ],
   "locators": {
@@ -418,35 +423,6 @@
             ]
           }
         }
-      }
-    },
-    "resolve": {
-      "steps": [
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$loc.n"
-            }
-          ],
-          "message": "notOffered"
-        },
-        {
-          "do": "set",
-          "as": "urls",
-          "value": {
-            "pipe": [
-              {
-                "list": []
-              }
-            ]
-          }
-        }
-      ],
-      "emit": {
-        "urls": "$urls",
-        "hls": false,
-        "headers": "play"
       }
     }
   },

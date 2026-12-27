@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "books.sushisu1",
-  "name": "Sushi A",
+  "id": "books.sushiscan",
+  "name": "Sushi Scan",
   "version": "2.0.0",
   "kind": "manga",
   "format": "Manga chapters",
@@ -11,9 +11,7 @@
   },
   "mediaHosts": [
     "sushiscan.net",
-    "*.sushiscan.net",
-    "i0.wp.com",
-    "*.wp.com"
+    "*.sushiscan.net"
   ],
   "limits": {
     "timeoutMs": 12000,
@@ -56,7 +54,7 @@
     "one": "^1$",
     "badAddress": "[\\\\\\s\\u0000-\\u001f\\u007f]|^[\\s\\S]{2049}",
     "siteAddress": "^https://sushiscan\\.net/[^#]*$",
-    "mediaAddress": "^https://(?:[a-z0-9.-]+\\.)?sushiscan\\.net/[^#]*$",
+    "mediaAddress": "^https://(?:[a-z0-9-]+\\.)?sushiscan\\.net/[^#]*$",
     "seriesAddress": "^https://sushiscan\\.net/catalogue/([a-z0-9][a-z0-9-]{0,159})/$",
     "coverAddress": {
       "re": "^https://(?:[a-z0-9.-]+\\.)?sushiscan\\.net/wp-content/uploads/[^?#]*[^/?#]\\.(?:jpe?g|png|webp|avif|gif)(?:\\?[^#]*)?$",
@@ -89,11 +87,10 @@
       "flags": "i"
     },
     "readerImage": {
-      "re": "\"(https:\\\\/\\\\/(?:[a-z0-9-]+\\.)*(?:sushiscan\\.net|wp\\.com)\\\\/[^\"]+?\\.(?:webp|jpe?g|png))\"",
-      "flags": "i"
+      "re": "\"https:\\/\\/(?:[a-z0-9-]+\\.)?sushiscan\\.net\\/[^\"]+?\\.(?:webp|jpe?g|png)\""
     },
     "pagePath": {
-      "re": "^https://(?:[a-z0-9-]+\\.)*(?:sushiscan\\.net|wp\\.com)/[^#]+\\.(?:webp|jpe?g|png)$",
+      "re": "^https://(?:[a-z0-9-]+\\.)?sushiscan\\.net/[^#]+\\.(?:webp|jpe?g|png)$",
       "flags": "i"
     }
   },
@@ -407,33 +404,28 @@
         "base": "fresh",
         "title": {
           "title": {
-            "first": [
+            "pipe": [
               {
-                "pipe": [
-                  {
-                    "select": {
-                      "from": "$body",
-                      "match": "titleTag",
-                      "group": 1
-                    }
-                  },
-                  "strip-tags",
-                  [
-                    "html-unescape",
-                    "amp",
-                    "quot",
-                    "nbsp"
-                  ],
-                  "collapse-space",
-                  "trim",
-                  [
-                    "slice",
-                    0,
-                    180
-                  ]
-                ]
+                "select": {
+                  "from": "$body",
+                  "match": "titleTag",
+                  "group": 1
+                }
               },
-              "$title.title"
+              "strip-tags",
+              [
+                "html-unescape",
+                "amp",
+                "quot",
+                "nbsp"
+              ],
+              "collapse-space",
+              "trim",
+              [
+                "slice",
+                0,
+                180
+              ]
             ]
           },
           "poster": {

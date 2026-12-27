@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugimag4",
-  "name": "Mugiwara D",
+  "id": "aroki.mugimag7",
+  "name": "Mugiwara G",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -10,7 +10,7 @@
     "img": "https://static.mugiwara-no-streaming.com"
   },
   "mediaHosts": [
-    "static.mugiwara-no-streaming.com",
+    "mugiwara-no-streaming.com",
     "*.mugiwara-no-streaming.com"
   ],
   "limits": {
@@ -33,6 +33,11 @@
     {
       "suffix": "",
       "kind": "anime"
+    },
+    {
+      "suffix": ".movies",
+      "kind": "movie",
+      "name": "{name} Films"
     }
   ],
   "locators": {

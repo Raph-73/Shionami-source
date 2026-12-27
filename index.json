@@ -10,81 +10,89 @@
       "version": "1.0.0"
     },
     {
-      "id": "books.sushisu1",
+      "id": "books.sushiscan",
       "engine": "pages",
-      "name": "Sushi A",
+      "name": "Sushi Scan",
       "kind": "manga",
       "source": "https://sushiscan.net",
       "version": "1.0.0"
     },
     {
-      "id": "books.sushisu2",
-      "engine": "pages",
-      "name": "Sushi B",
-      "kind": "manga",
-      "source": "https://sushiscan.net",
-      "version": "1.0.0"
-    },
-    {
-      "id": "books.sushisu3",
-      "engine": "pages",
-      "name": "Sushi C",
-      "kind": "manga",
-      "source": "https://sushiscan.net",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugimag1",
+      "id": "aroki.mugimag5",
       "engine": "series",
-      "name": "Mugiwara A",
+      "name": "Mugiwara E",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugimag2",
+      "id": "aroki.mugimag6",
       "engine": "series",
-      "name": "Mugiwara B",
+      "name": "Mugiwara F",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugimag3",
+      "id": "aroki.mugimag7",
       "engine": "series",
-      "name": "Mugiwara C",
+      "name": "Mugiwara G",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugimag4",
+      "id": "aroki.mugimag8",
       "engine": "series",
-      "name": "Mugiwara D",
+      "name": "Mugiwara H",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.franimfr1",
+      "id": "aroki.mugimag9",
       "engine": "series",
-      "name": "Franime A",
+      "name": "Mugiwara I",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aroki.franimfr4",
+      "engine": "series",
+      "name": "Franime D",
       "kind": "anime",
       "source": "https://kitsu.io",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.franimfr2",
+      "id": "aroki.franimfr5",
       "engine": "series",
-      "name": "Franime B",
+      "name": "Franime E",
       "kind": "anime",
       "source": "https://kitsu.io",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.franimfr3",
+      "id": "aroki.franimfr6",
       "engine": "series",
-      "name": "Franime C",
+      "name": "Franime F",
+      "kind": "anime",
+      "source": "https://kitsu.io",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aroki.franimfr7",
+      "engine": "series",
+      "name": "Franime G",
+      "kind": "anime",
+      "source": "https://kitsu.io",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aroki.franimfr8",
+      "engine": "series",
+      "name": "Franime H",
       "kind": "anime",
       "source": "https://kitsu.io",
       "version": "1.0.0"
@@ -103,114 +111,125 @@
       "size": 10887
     },
     {
-      "id": "books.sushisu1",
-      "name": "Sushi A",
+      "id": "books.sushiscan",
+      "name": "Sushi Scan",
       "kind": "manga",
       "format": "Manga chapters",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/books.sushisu1.json",
-      "sha256": "f82ba14db96c5621db5e869c7b52294bce3de7d58520ee36c0ecbf09ba932e0c",
-      "size": 14423
+      "file": "./sources/books.sushiscan.json",
+      "sha256": "aa56cbec1b60ae70216d21bd86124cfdb8dc511c01afb7022d7ab9d400b5bc05",
+      "size": 14148
     },
     {
-      "id": "books.sushisu2",
-      "name": "Sushi B",
-      "kind": "manga",
-      "format": "Manga chapters",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "./sources/books.sushisu2.json",
-      "sha256": "a47d9d1ea029a41dc450f14d111127bc85a8f800c2ee348baeab194d4305fcf9",
-      "size": 14335
-    },
-    {
-      "id": "books.sushisu3",
-      "name": "Sushi C",
-      "kind": "manga",
-      "format": "Manga chapters",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "./sources/books.sushisu3.json",
-      "sha256": "5b147d70e09c3f10ef26d4b4c843bcb78d61e3db0edcc93affed5fb21cf69882",
-      "size": 14144
-    },
-    {
-      "id": "aroki.mugimag1",
-      "name": "Mugiwara A",
+      "id": "aroki.mugimag5",
+      "name": "Mugiwara E",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag1.json",
-      "sha256": "50ae0f49b104b8bd5ee24b0c077e0b96d065b8ae82392aacf25c01286380ff00",
-      "size": 15163
+      "file": "./sources/aroki.mugimag5.json",
+      "sha256": "f075f1534a08902d9e65e3371de51ea9756996c96977f55d59d3fc40f81321a0",
+      "size": 14457
     },
     {
-      "id": "aroki.mugimag2",
-      "name": "Mugiwara B",
+      "id": "aroki.mugimag6",
+      "name": "Mugiwara F",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag2.json",
-      "sha256": "77e723f614ee35d099037d37ef4d63154375e00556f8f202c2fc9b653e0d6271",
-      "size": 14643
+      "file": "./sources/aroki.mugimag6.json",
+      "sha256": "b8de7df14026818c6620158ecf68acad172c4135f0c06d6137e7f5a9d08417d8",
+      "size": 14735
     },
     {
-      "id": "aroki.mugimag3",
-      "name": "Mugiwara C",
+      "id": "aroki.mugimag7",
+      "name": "Mugiwara G",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag3.json",
-      "sha256": "16f6cf92f33e9f68a27493fcf04b70ffed83123c0fb167a1ee99806c1f03b67b",
-      "size": 14885
+      "file": "./sources/aroki.mugimag7.json",
+      "sha256": "a2c4b824e3e287758e0d537dc1a6be19d293ce82d6e57f25f76bdd717b7dc1e0",
+      "size": 14450
     },
     {
-      "id": "aroki.mugimag4",
-      "name": "Mugiwara D",
+      "id": "aroki.mugimag8",
+      "name": "Mugiwara H",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag4.json",
-      "sha256": "40bdf996b52241dcd8004fe72438c41912599c8d1638547df87abd84f675ba70",
-      "size": 14365
+      "file": "./sources/aroki.mugimag8.json",
+      "sha256": "fe297216a67ec3e17e7085385b41672ccd92f6446e3dabaff4eaada1719943c5",
+      "size": 13890
     },
     {
-      "id": "aroki.franimfr1",
-      "name": "Franime A",
+      "id": "aroki.mugimag9",
+      "name": "Mugiwara I",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.franimfr1.json",
-      "sha256": "dd70cbf97d485c97b9541f4629dc9925272017a653702daaac3deffe5395fac8",
-      "size": 10440
+      "file": "./sources/aroki.mugimag9.json",
+      "sha256": "5edd9a2375c4d626bced5bc0b3086da0f920019b9a41a4a5d70bb7ffe4c24323",
+      "size": 15255
     },
     {
-      "id": "aroki.franimfr2",
-      "name": "Franime B",
+      "id": "aroki.franimfr4",
+      "name": "Franime D",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.franimfr2.json",
-      "sha256": "9afe93df42c5e3c65a4830dc0ec39df00b3d4918634230afe41597cea4aa1379",
-      "size": 9920
+      "file": "./sources/aroki.franimfr4.json",
+      "sha256": "acca6f232e25ac63b2c9519a0ea4acfbf61132d2fb3683bd8377135da54b9e83",
+      "size": 10012
     },
     {
-      "id": "aroki.franimfr3",
-      "name": "Franime C",
+      "id": "aroki.franimfr5",
+      "name": "Franime E",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.franimfr3.json",
-      "sha256": "5c72b486f60a6b8986f515dff4c2dfdf892db2f7d256ff558df6a4aa89d9e796",
-      "size": 10164
+      "file": "./sources/aroki.franimfr5.json",
+      "sha256": "c892c119cb85f9ac35ce1874b22ab29dca9b3c8465824b1cc70589804066c32f",
+      "size": 10064
+    },
+    {
+      "id": "aroki.franimfr6",
+      "name": "Franime F",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/aroki.franimfr6.json",
+      "sha256": "4e0878af26c999fc4d16c8e0e0d7e1ed0b2b0c851d0967a8e9320a1022cb1235",
+      "size": 10036
+    },
+    {
+      "id": "aroki.franimfr7",
+      "name": "Franime G",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/aroki.franimfr7.json",
+      "sha256": "1665d550c07a9a495c45ad07d8799424ed9a25341bf1c7f1513ecc329d89d9c5",
+      "size": 10064
+    },
+    {
+      "id": "aroki.franimfr8",
+      "name": "Franime H",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/aroki.franimfr8.json",
+      "sha256": "fdff6bc14705802c309cf27627f664f96782a50dd76f4ff47f6f58a525bb4adc",
+      "size": 10532
     }
   ],
   "preferences": {

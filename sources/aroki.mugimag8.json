@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugimag1",
-  "name": "Mugiwara A",
+  "id": "aroki.mugimag8",
+  "name": "Mugiwara H",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -33,6 +33,11 @@
     {
       "suffix": "",
       "kind": "anime"
+    },
+    {
+      "suffix": ".movies",
+      "kind": "movie",
+      "name": "{name} Films"
     }
   ],
   "locators": {
@@ -437,17 +442,9 @@
               "nonEmpty": "$out.number"
             },
             {
-              "any": [
-                {
-                  "nonEmpty": "$epLimit",
-                  "not": true
-                },
-                {
-                  "lte": [
-                    "$out.number",
-                    "$epLimit"
-                  ]
-                }
+              "lte": [
+                "$out.number",
+                2000
               ]
             }
           ]
@@ -465,23 +462,7 @@
           "do": "rows",
           "from": "$units",
           "as": "subRows",
-          "value": "$row.number",
-          "where": [
-            {
-              "any": [
-                {
-                  "nonEmpty": "$langStr",
-                  "not": true
-                },
-                {
-                  "matches": [
-                    "$langStr",
-                    "hasVostfr"
-                  ]
-                }
-              ]
-            }
-          ]
+          "value": "$row.number"
         },
         {
           "do": "rows",
@@ -614,51 +595,6 @@
           }
         }
       }
-    },
-    "resolve": {
-      "steps": [
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$loc.n"
-            }
-          ],
-          "message": "notOffered"
-        },
-        {
-          "do": "set",
-          "as": "urls",
-          "value": {
-            "pipe": [
-              {
-                "list": []
-              }
-            ]
-          }
-        }
-      ],
-      "emit": {
-        "urls": "$urls",
-        "hls": false,
-        "headers": "play"
-      }
     }
-  },
-  "strategy": {
-    "variants": [
-      {
-        "key": "sub",
-        "label": "VOSTFR",
-        "count": "$subCount",
-        "default": "all"
-      },
-      {
-        "key": "dub",
-        "label": "VF",
-        "count": "$dubCount",
-        "default": 0
-      }
-    ]
   }
 }

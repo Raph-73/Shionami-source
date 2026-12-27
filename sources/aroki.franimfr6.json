@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr3",
-  "name": "Franime C",
+  "id": "aroki.franimfr6",
+  "name": "Franime F",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -10,11 +10,10 @@
     "api": "https://api.franime.fr"
   },
   "mediaHosts": [
-    "media.kitsu.io",
+    "kitsu.io",
     "*.kitsu.io",
     "*.kitsu.app",
-    "*.franime.fr",
-    "api.franime.fr"
+    "*.franime.fr"
   ],
   "limits": {
     "timeoutMs": 12000,
@@ -36,6 +35,11 @@
     {
       "suffix": "",
       "kind": "anime"
+    },
+    {
+      "suffix": ".movies",
+      "kind": "movie",
+      "name": "{name} Films"
     }
   ],
   "locators": {
@@ -49,7 +53,7 @@
     "episodeKey": "^(?<audio>sub|dub):(?<n>(?:0|[1-9][0-9]{0,4})(?:\\.[0-9]{1,2})?)$",
     "episodeNumber": "^(?:0|[1-9][0-9]{0,4})(?:\\.[0-9]{1,2})?$",
     "art": {
-      "re": "^https://(?:[a-z0-9-]+\\.)*(?:kitsu\\.io|kitsu\\.app|franime\\.fr)/[^\\s\\\\]{1,2026}$",
+      "re": "^https://[a-z0-9-]+\\.(?:kitsu\\.io|kitsu\\.app|franime\\.fr)/[^\\s\\\\]{1,2026}$|^https://(?:kitsu\\.io|franime\\.fr)/[^\\s\\\\]{1,2026}$",
       "flags": "i"
     },
     "absolute": "^https://",
@@ -419,35 +423,22 @@
           }
         }
       }
-    },
-    "resolve": {
-      "steps": [
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$loc.n"
-            }
-          ],
-          "message": "notOffered"
-        },
-        {
-          "do": "set",
-          "as": "urls",
-          "value": {
-            "pipe": [
-              {
-                "list": []
-              }
-            ]
-          }
-        }
-      ],
-      "emit": {
-        "urls": "$urls",
-        "hls": false,
-        "headers": "play"
-      }
     }
+  },
+  "strategy": {
+    "variants": [
+      {
+        "key": "sub",
+        "label": "VOSTFR",
+        "count": "$voCount",
+        "default": "all"
+      },
+      {
+        "key": "dub",
+        "label": "VF",
+        "count": "$vfCount",
+        "default": 0
+      }
+    ]
   }
 }
