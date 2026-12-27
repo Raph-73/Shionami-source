@@ -28,6 +28,7 @@ Le fichier `registry/importable.json` fait la même chose, avec des chemins rela
 | Sushi Scan | https://sushiscan.net | `pages` | Manga complet : accueil, recherche, fiche, chapitres, pages |
 | Mugiwara | https://www.mugiwara-no-streaming.com | `series` | Accueil, recherche, fiche et liste des épisodes. Pas de lecture vidéo |
 | Franime | https://franime.fr | `series` | Accueil et recherche (via Kitsu). Fiche via `api.franime.fr`. Pas de lecture vidéo |
+| MangaKatana | https://mangakatana.com | `pages` | Copie de référence de kas021, non modifiée (test seulement) |
 
 ### Limites connues
 

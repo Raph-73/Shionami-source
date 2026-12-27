@@ -38,6 +38,14 @@
       "version": "1.0.0",
       "format": "Series & films",
       "media": "https://media.kitsu.io"
+    },
+    {
+      "id": "books.mangakatana",
+      "engine": "pages",
+      "name": "MangaKatana",
+      "kind": "manga",
+      "source": "https://mangakatana.com",
+      "version": "1.0.0"
     }
   ],
   "sources": [
@@ -84,6 +92,17 @@
       "file": "./sources/aroki.franime.json",
       "sha256": "f18842e042766bf163d5ed519f6282cebb5342f4949c615ba7e0be6d6f8c2b37",
       "size": 9938
+    },
+    {
+      "id": "books.mangakatana",
+      "name": "MangaKatana",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/books.mangakatana.json",
+      "sha256": "5b54c033de356ca1a02c65a69a8d6caff06fd43e91de73598bed5b229a7ae834",
+      "size": 35268
     }
   ],
   "preferences": {
