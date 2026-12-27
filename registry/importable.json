@@ -54,8 +54,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "../sources/books.sushiscan.json",
-      "sha256": "e202908547ae77bb7ef5b846ba17cb33c438ffc8cb626de62c5ca955672ae454",
-      "size": 14553
+      "sha256": "9c3effbaf9f01be2a11af32bef9d0e7620b5334f9bb6c2c97671e17a73764e6d",
+      "size": 14236
     },
     {
       "id": "aroki.mugiwara",
@@ -65,8 +65,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "../sources/aroki.mugiwara.json",
-      "sha256": "7c3fc0ab493de4b3c2ae6a917ffb87971bd8e10512169bd887ceab56e6f65466",
-      "size": 14847
+      "sha256": "140d143784c693fcb922b347775f3b8168d4978e595a03e75effba270ec8b0b6",
+      "size": 15189
     },
     {
       "id": "aroki.franime",
@@ -76,8 +76,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "../sources/aroki.franime.json",
-      "sha256": "d52d5ef4685a4e3ec577096954e41eb2251aabc014f8614d0cdb70f28a3c3de4",
-      "size": 10508
+      "sha256": "d56582e0a1024c45413d3d1e98e372353b44f6dabee7a4769ecaa2e6136561cc",
+      "size": 10524
     }
   ],
   "preferences": {

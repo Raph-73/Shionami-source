@@ -326,9 +326,7 @@
           "value": {
             "pipe": [
               "$voEps",
-              [
-                "length"
-              ]
+              "length"
             ]
           }
         },
@@ -338,9 +336,7 @@
           "value": {
             "pipe": [
               "$vfEps",
-              [
-                "length"
-              ]
+              "length"
             ]
           }
         }
@@ -419,6 +415,9 @@
                     120
                   ]
                 ]
+              },
+              {
+                "template": "Episode {row.number}"
               }
             ]
           }

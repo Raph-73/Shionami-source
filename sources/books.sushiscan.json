@@ -363,9 +363,7 @@
                   "chapterNumber",
                   1
                 ],
-                [
-                  "number"
-                ]
+                "number"
               ]
             },
             "title": {
@@ -409,32 +407,28 @@
         "base": "fresh",
         "title": {
           "title": {
-            "first": [
+            "pipe": [
               {
-                "pipe": [
-                  {
-                    "select": {
-                      "from": "$body",
-                      "match": "titleTag",
-                      "group": 1
-                    }
-                  },
-                  "strip-tags",
-                  [
-                    "html-unescape",
-                    "amp",
-                    "quot",
-                    "nbsp"
-                  ],
-                  "collapse-space",
-                  "trim",
-                  [
-                    "slice",
-                    0,
-                    180
-                  ]
-                ]
-              }
+                "select": {
+                  "from": "$body",
+                  "match": "titleTag",
+                  "group": 1
+                }
+              },
+              "strip-tags",
+              [
+                "html-unescape",
+                "amp",
+                "quot",
+                "nbsp"
+              ],
+              "collapse-space",
+              "trim",
+              [
+                "slice",
+                0,
+                180
+              ]
             ]
           },
           "poster": {
@@ -471,33 +465,30 @@
                     "emptySegment"
                   ]
                 ]
-              }
+              },
+              "$title.poster"
             ]
           },
           "description": {
-            "first": [
+            "pipe": [
               {
-                "pipe": [
-                  {
-                    "select": {
-                      "from": "$body",
-                      "match": "ogDesc",
-                      "group": 1
-                    }
-                  },
-                  "trim",
-                  [
-                    "replace",
-                    "&quot;",
-                    "\""
-                  ],
-                  [
-                    "replace",
-                    "&#039;",
-                    "'"
-                  ]
-                ]
-              }
+                "select": {
+                  "from": "$body",
+                  "match": "ogDesc",
+                  "group": 1
+                }
+              },
+              "trim",
+              [
+                "replace",
+                "&quot;",
+                "\""
+              ],
+              [
+                "replace",
+                "&#039;",
+                "'"
+              ]
             ]
           },
           "genres": {

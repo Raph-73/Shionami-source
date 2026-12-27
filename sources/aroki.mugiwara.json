@@ -79,25 +79,30 @@
       },
       "steps": [
         {
-          "do": "request",
-          "as": "data",
-          "origin": "site",
-          "path": "/api/recently-added",
-          "headers": "api",
-          "expect": "json",
+          "do": "set",
+          "as": "nav",
+          "value": "/api/search",
+          "when": "$query"
+        },
+        {
+          "do": "set",
+          "as": "nav",
+          "value": "/api/recently-added",
           "unless": "$query"
         },
         {
           "do": "request",
           "as": "data",
           "origin": "site",
-          "path": "/api/search",
+          "path": "{nav}",
           "query": {
-            "q": "{query}"
+            "q": {
+              "value": "{query}",
+              "when": "$query"
+            }
           },
           "headers": "api",
-          "expect": "json",
-          "when": "$query"
+          "expect": "json"
         },
         {
           "do": "select",
@@ -405,7 +410,22 @@
               ]
             },
             "title": {
-              "template": "Episode {index1}"
+              "first": [
+                {
+                  "pipe": [
+                    "$row.title",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      120
+                    ]
+                  ]
+                },
+                {
+                  "template": "Episode {index1}"
+                }
+              ]
             }
           },
           "where": [
@@ -483,9 +503,7 @@
           "value": {
             "pipe": [
               "$subRows",
-              [
-                "length"
-              ]
+              "length"
             ]
           }
         },
@@ -495,9 +513,7 @@
           "value": {
             "pipe": [
               "$dubRows",
-              [
-                "length"
-              ]
+              "length"
             ]
           }
         },
@@ -557,18 +573,14 @@
             ]
           },
           "description": {
-            "first": [
-              {
-                "pipe": [
-                  "$desc",
-                  "trim",
-                  [
-                    "slice",
-                    0,
-                    1200
-                  ]
-                ]
-              }
+            "pipe": [
+              "$desc",
+              "trim",
+              [
+                "slice",
+                0,
+                1200
+              ]
             ]
           },
           "genres": {
@@ -594,6 +606,9 @@
                     120
                   ]
                 ]
+              },
+              {
+                "template": "Episode {row.number}"
               }
             ]
           }
