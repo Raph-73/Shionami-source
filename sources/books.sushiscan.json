@@ -7,8 +7,7 @@
   "format": "Manga chapters",
   "site": "https://sushiscan.net",
   "origins": {
-    "site": "https://sushiscan.net",
-    "img": "https://sushiscan.net"
+    "site": "https://sushiscan.net"
   },
   "mediaHosts": [
     "sushiscan.net",
@@ -55,9 +54,6 @@
     "chapterKey": "^[a-z0-9][a-z0-9-]{0,159}-(?:chapitre|volume)-[0-9]{1,5}(?:\\.[0-9]{1,2})?$",
     "chapterNumber": "([0-9]{1,5}(?:\\.[0-9]{1,2})?)",
     "one": "^1$",
-    "feedPathOk": "^/catalogue/\\?order=(?:popular|update)&page=[0-9]{1,3}$",
-    "pagePartOk": "^[0-9]{1,3}$",
-    "searchPath": "^/\\?s=",
     "badAddress": "[\\\\\\s\\u0000-\\u001f\\u007f]|^[\\s\\S]{2049}",
     "siteAddress": "^https://sushiscan\\.net/[^#]*$",
     "mediaAddress": "^https://(?:[a-z0-9.-]+\\.)?sushiscan\\.net/[^#]*$",
@@ -92,9 +88,8 @@
       "re": "<a href=\"(https://sushiscan\\.net/([a-z0-9][a-z0-9-]{0,159}-(?:chapitre|volume)-[0-9]{1,5}(?:\\.[0-9]{1,2})?)/?)\">\\s*<span class=\"chapternum\">\\s*([^<]+)</span>",
       "flags": "i"
     },
-    "readerBlock": "ts_reader\\.run\\((\\{[\\s\\S]*?\\})\\);</script>",
     "readerImage": {
-      "re": "\"(https://(?:[a-z0-9-]+\\.)*(?:sushiscan\\.net|wp\\.com)/[^\"]+\\.(?:webp|jpe?g|png))\"",
+      "re": "\"(https:\\\\/\\\\/(?:[a-z0-9-]+\\.)*(?:sushiscan\\.net|wp\\.com)\\\\/[^\"]+?\\.(?:webp|jpe?g|png))\"",
       "flags": "i"
     },
     "pagePath": {
@@ -102,14 +97,7 @@
       "flags": "i"
     }
   },
-  "tables": {
-    "feedPath": {
-      "popular": "/catalogue/?order=popular&page=",
-      "*": "/catalogue/?order=update&page="
-    }
-  },
   "messages": {
-    "wrongEdition": "Mauvaise fiche.",
     "noUnits": "{name} n'a pas renvoye de liste de chapitres.",
     "noPages": "{name} n'a pas renvoye de pages lisibles."
   },
@@ -117,30 +105,17 @@
     "browse": {
       "pageLimit": {
         "max": 100,
-        "beyond": "empty"
+        "beyond": "fail"
       },
       "query": {
         "max": 120
       },
       "steps": [
         {
-          "do": "set",
-          "as": "feedPath",
-          "value": {
-            "pipe": [
-              "$feed",
-              [
-                "lookup",
-                "feedPath"
-              ]
-            ]
-          }
-        },
-        {
           "do": "request",
           "as": "body",
           "origin": "site",
-          "path": "{feedPath}{page}",
+          "path": "/catalogue/?order=popular&page={page}",
           "headers": "page",
           "expect": "html",
           "mime": [
@@ -153,8 +128,7 @@
           "do": "select",
           "as": "links",
           "from": "$body",
-          "matchAll": "cardLink",
-          "limit": 60
+          "matchAll": "cardLink"
         },
         {
           "do": "rows",
@@ -228,10 +202,7 @@
               ]
             }
           ],
-          "unique": {
-            "by": "locator",
-            "keep": "first"
-          }
+          "unique": "locator"
         }
       ],
       "emit": {
@@ -241,7 +212,7 @@
     "search": {
       "pageLimit": {
         "max": 50,
-        "beyond": "empty"
+        "beyond": "fail"
       },
       "query": {
         "max": 120
@@ -251,10 +222,7 @@
           "do": "request",
           "as": "body",
           "origin": "site",
-          "path": "/",
-          "query": {
-            "s": "{query}"
-          },
+          "path": "/?s={query}",
           "headers": "page",
           "expect": "html",
           "mime": [
@@ -267,8 +235,7 @@
           "do": "select",
           "as": "links",
           "from": "$body",
-          "matchAll": "cardLink",
-          "limit": 60
+          "matchAll": "cardLink"
         },
         {
           "do": "rows",
@@ -342,10 +309,7 @@
               ]
             }
           ],
-          "unique": {
-            "by": "locator",
-            "keep": "first"
-          }
+          "unique": "locator"
         }
       ],
       "emit": {
@@ -369,97 +333,12 @@
         },
         {
           "do": "require",
-          "message": "wrongEdition",
           "that": [
             {
               "contains": [
                 "$body",
                 "chapterlist"
               ]
-            }
-          ]
-        },
-        {
-          "do": "select",
-          "as": "top",
-          "from": "$body",
-          "match": "titleTag"
-        },
-        {
-          "do": "select",
-          "as": "og",
-          "from": "$body",
-          "match": "ogImage"
-        },
-        {
-          "do": "select",
-          "as": "ogd",
-          "from": "$body",
-          "match": "ogDesc"
-        },
-        {
-          "do": "set",
-          "as": "nameText",
-          "value": {
-            "pipe": [
-              "$top.1",
-              "strip-tags",
-              [
-                "html-unescape",
-                "amp",
-                "quot",
-                "nbsp"
-              ],
-              "collapse-space",
-              "trim",
-              [
-                "slice",
-                0,
-                180
-              ]
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "poster",
-          "value": {
-            "pipe": [
-              "$og.1",
-              "trim",
-              [
-                "replace",
-                "&amp;",
-                "&"
-              ],
-              [
-                "drop-if",
-                "badAddress"
-              ],
-              [
-                "url-resolve",
-                "site"
-              ],
-              [
-                "keep-if",
-                "coverAddress"
-              ],
-              [
-                "drop-if",
-                "emptySegment"
-              ]
-            ]
-          }
-        },
-        {
-          "do": "require",
-          "message": "wrongEdition",
-          "that": [
-            {
-              "nonEmpty": "$nameText"
-            },
-            {
-              "nonEmpty": "$poster"
             }
           ]
         },
@@ -517,10 +396,7 @@
               "nonEmpty": "$out.number"
             }
           ],
-          "unique": {
-            "by": "locator",
-            "keep": "last"
-          },
+          "unique": "locator",
           "sort": [
             {
               "by": "number",
@@ -532,11 +408,73 @@
       "emit": {
         "base": "fresh",
         "title": {
-          "title": "$nameText",
-          "poster": "$poster",
+          "title": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$body",
+                  "match": "titleTag",
+                  "group": 1
+                }
+              },
+              "strip-tags",
+              [
+                "html-unescape",
+                "amp",
+                "quot",
+                "nbsp"
+              ],
+              "collapse-space",
+              "trim",
+              [
+                "slice",
+                0,
+                180
+              ]
+            ]
+          },
+          "poster": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$body",
+                  "match": "ogImage",
+                  "group": 1
+                }
+              },
+              "trim",
+              [
+                "replace",
+                "&amp;",
+                "&"
+              ],
+              [
+                "drop-if",
+                "badAddress"
+              ],
+              [
+                "url-resolve",
+                "site"
+              ],
+              [
+                "keep-if",
+                "coverAddress"
+              ],
+              [
+                "drop-if",
+                "emptySegment"
+              ]
+            ]
+          },
           "description": {
             "pipe": [
-              "$ogd.1",
+              {
+                "select": {
+                  "from": "$body",
+                  "match": "ogDesc",
+                  "group": 1
+                }
+              },
               "trim",
               [
                 "replace",
@@ -577,7 +515,6 @@
         },
         {
           "do": "require",
-          "message": "noPages",
           "that": [
             {
               "contains": [
@@ -589,33 +526,12 @@
         },
         {
           "do": "select",
-          "as": "block",
-          "from": "$body",
-          "match": "readerBlock"
-        },
-        {
-          "do": "set",
-          "as": "flat",
-          "value": {
-            "pipe": [
-              "$block.1",
-              [
-                "replace",
-                "\\/",
-                "/"
-              ]
-            ]
-          }
-        },
-        {
-          "do": "select",
           "as": "images",
-          "from": "$flat",
+          "from": "$body",
           "matchAll": "readerImage"
         },
         {
           "do": "require",
-          "message": "noPages",
           "that": [
             {
               "nonEmpty": "$images"
@@ -637,7 +553,16 @@
           "do": "rows",
           "from": "$images",
           "as": "urls",
-          "value": "$row.1",
+          "value": {
+            "pipe": [
+              "$row.1",
+              [
+                "replace",
+                "\\/",
+                "/"
+              ]
+            ]
+          },
           "require": [
             {
               "matches": [

@@ -6,8 +6,8 @@
   "kind": "anime",
   "format": "Series & films",
   "origins": {
-    "site": "https://api.franime.fr",
-    "kitsu": "https://kitsu.io"
+    "site": "https://kitsu.io",
+    "api": "https://api.franime.fr"
   },
   "mediaHosts": [
     "media.kitsu.io",
@@ -18,34 +18,17 @@
   ],
   "limits": {
     "timeoutMs": 12000,
-    "maxBytes": 4194304,
-    "concurrent": 2,
-    "whenBusy": "fail",
-    "spacingMs": 1000,
-    "cooldownMs": 15000,
-    "cooldownOn": [
-      403,
-      429,
-      "empty"
-    ],
-    "redirects": "none",
-    "read": "stream"
+    "maxBytes": 8388608,
+    "concurrent": 2
   },
   "headers": {
     "api": {
       "Accept": "application/json",
-      "Origin": "{origin.site}",
-      "Referer": "{origin.site}/"
-    },
-    "kitsu": {
-      "Accept": "application/vnd.api+json"
-    },
-    "image": {
-      "Accept": "image/avif,image/webp,image/*,*/*",
-      "Referer": "{origin.site}/"
+      "Origin": "{origin.api}",
+      "Referer": "{origin.api}/"
     },
     "play": {
-      "Origin": "{origin.site}",
+      "Accept": "application/vnd.api+json",
       "Referer": "{origin.site}/"
     }
   },
@@ -74,9 +57,8 @@
     "epTitle": "^Episode [0-9]+$"
   },
   "messages": {
-    "wrongEdition": "Mauvaise fiche.",
     "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
-    "noPages": "{name} ne permet pas la lecture video dans ce format."
+    "notOffered": "La lecture video n'est pas disponible sur {name} dans ce format."
   },
   "operations": {
     "search": {
@@ -87,35 +69,32 @@
         {
           "do": "request",
           "as": "data",
-          "origin": "kitsu",
+          "origin": "site",
           "path": "/api/edge/anime",
           "query": {
-            "filter[text]": "{query}",
+            "filter[text]": {
+              "value": "{query}",
+              "when": "$query"
+            },
+            "sort": {
+              "value": "-userCount",
+              "unless": "$query"
+            },
             "page[limit]": "20"
           },
-          "headers": "kitsu",
+          "headers": "play",
           "expect": "json",
-          "when": "$query"
-        },
-        {
-          "do": "request",
-          "as": "data",
-          "origin": "kitsu",
-          "path": "/api/edge/anime",
-          "query": {
-            "sort": "-userCount",
-            "page[limit]": "20"
-          },
-          "headers": "kitsu",
-          "expect": "json",
-          "unless": "$query"
+          "mime": [
+            "application/vnd.api+json",
+            "application/json"
+          ],
+          "maxBytes": 4194304
         },
         {
           "do": "select",
           "as": "items",
           "from": "$data",
-          "rows": "/data",
-          "limit": 20
+          "rows": "/data"
         },
         {
           "do": "rows",
@@ -214,10 +193,7 @@
               "nonEmpty": "$out.title"
             }
           ],
-          "unique": {
-            "by": "locator",
-            "keep": "first"
-          }
+          "unique": "locator"
         }
       ],
       "emit": {
@@ -229,14 +205,17 @@
         {
           "do": "request",
           "as": "data",
-          "origin": "site",
+          "origin": "api",
           "path": "/api/anime-by-id/{title.locator}",
           "headers": "api",
-          "expect": "json"
+          "expect": "json",
+          "mime": [
+            "application/json"
+          ],
+          "maxBytes": 4194304
         },
         {
           "do": "require",
-          "message": "wrongEdition",
           "that": [
             {
               "nonEmpty": "$data.data"
@@ -260,12 +239,12 @@
         },
         {
           "do": "require",
-          "message": "noUnits",
           "that": [
             {
               "nonEmpty": "$eps"
             }
-          ]
+          ],
+          "message": "noUnits"
         },
         {
           "do": "rows",
@@ -340,50 +319,6 @@
               "nonEmpty": "$row.lang.vf.lecteurs"
             }
           ]
-        },
-        {
-          "do": "set",
-          "as": "subCount",
-          "value": {
-            "pipe": [
-              "$voEps",
-              [
-                "length"
-              ]
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "dubCount",
-          "value": {
-            "pipe": [
-              "$vfEps",
-              [
-                "length"
-              ]
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "desc",
-          "value": {
-            "first": [
-              {
-                "pipe": [
-                  "$data.data.description",
-                  "trim",
-                  [
-                    "slice",
-                    0,
-                    1200
-                  ]
-                ]
-              },
-              "Anime"
-            ]
-          }
         }
       ],
       "emit": {
@@ -408,7 +343,22 @@
           },
           "poster": "$title.poster",
           "backdrop": "$title.poster",
-          "description": "$desc",
+          "description": {
+            "first": [
+              {
+                "pipe": [
+                  "$data.data.description",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    1200
+                  ]
+                ]
+              },
+              "Anime"
+            ]
+          },
           "genres": {
             "pipe": [
               {
@@ -439,21 +389,28 @@
       "steps": [
         {
           "do": "require",
-          "message": "noPages",
           "that": [
             {
               "nonEmpty": "$loc.n"
             }
-          ]
+          ],
+          "message": "notOffered"
         }
       ],
       "emit": {
-        "urls": [],
+        "urls": {
+          "pipe": [
+            {
+              "list": []
+            }
+          ]
+        },
         "hls": false,
         "subtitles": [],
         "always": [
           "subtitles"
-        ]
+        ],
+        "headers": "play"
       }
     }
   },
@@ -462,13 +419,27 @@
       {
         "key": "sub",
         "label": "VOSTFR",
-        "count": "$subCount",
+        "count": {
+          "pipe": [
+            "$voEps",
+            [
+              "length"
+            ]
+          ]
+        },
         "default": "all"
       },
       {
         "key": "dub",
         "label": "VF",
-        "count": "$dubCount",
+        "count": {
+          "pipe": [
+            "$vfEps",
+            [
+              "length"
+            ]
+          ]
+        },
         "default": 0
       }
     ]

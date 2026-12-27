@@ -7,7 +7,8 @@
       "name": "Poseidon Scans",
       "kind": "manga",
       "source": "https://poseidon-scans.net",
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "format": "Manga chapters"
     },
     {
       "id": "books.sushiscan",
@@ -15,7 +16,8 @@
       "name": "Sushi Scan",
       "kind": "manga",
       "source": "https://sushiscan.net",
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "format": "Manga chapters"
     },
     {
       "id": "aroki.mugiwara",
@@ -24,26 +26,18 @@
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "version": "1.0.0",
-      "media": "https://static.mugiwara-no-streaming.com",
-      "hosts": [
-        "static.mugiwara-no-streaming.com",
-        "ansembed.net",
-        "*.ansembed.net"
-      ]
+      "format": "Series & films",
+      "media": "https://static.mugiwara-no-streaming.com"
     },
     {
       "id": "aroki.franime",
       "engine": "series",
       "name": "Franime",
       "kind": "anime",
-      "source": "https://api.franime.fr",
+      "source": "https://kitsu.io",
       "version": "1.0.0",
-      "media": "https://media.kitsu.io",
-      "hosts": [
-        "media.kitsu.io",
-        "*.kitsu.io",
-        "api.franime.fr"
-      ]
+      "format": "Series & films",
+      "media": "https://media.kitsu.io"
     }
   ],
   "sources": [
@@ -55,8 +49,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "./sources/books.poseidon-scans.json",
-      "sha256": "dcca66cf1314a2821cae27ced877c77608f02b0e0827d89df1ffbb03b892889c",
-      "size": 10516
+      "sha256": "9785e85318d0dcefbbcd45712731d7858921e0928178bcc00d83d6cdd3f50910",
+      "size": 9835
     },
     {
       "id": "books.sushiscan",
@@ -66,8 +60,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "./sources/books.sushiscan.json",
-      "sha256": "7a54d05dc9daa3c1be855fec9fa2100037b77d0f7382ddf4beaf5ab365cd1cb2",
-      "size": 15195
+      "sha256": "530e733b381c03643abae9bfc8c75eb75e657cf736dea70372c759544790028a",
+      "size": 13586
     },
     {
       "id": "aroki.mugiwara",
@@ -77,8 +71,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "./sources/aroki.mugiwara.json",
-      "sha256": "30784fabcfb4e4316efb620066a43531438e2bb3e7ef9bb6f20a40fbcb7e70a1",
-      "size": 23131
+      "sha256": "97c4b404dee2b3a281c5e1660ad1c14e5f21f4215cb1587df1970f3906982b2a",
+      "size": 13471
     },
     {
       "id": "aroki.franime",
@@ -88,12 +82,12 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "./sources/aroki.franime.json",
-      "sha256": "6adac7a2739bb19734cfffab76f0a676ef63dead199cc3834fbc97060b8d51c1",
-      "size": 10586
+      "sha256": "f18842e042766bf163d5ed519f6282cebb5342f4949c615ba7e0be6d6f8c2b37",
+      "size": 9938
     }
   ],
   "preferences": {
     "file": "./preferences.json",
-    "sha256": "d4bf6328d16815cbe0c710011ff6ef3627b227e7a5cac2f161b88fd7baf542a1"
+    "sha256": "6a0bd5e975d1ab1fdaf8251a79c725ba1216e83e2bb05bea741f27cc807d6a41"
   }
 }

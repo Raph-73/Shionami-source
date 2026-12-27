@@ -26,13 +26,13 @@ Le fichier `registry/importable.json` fait la même chose, avec des chemins rela
 |---|---|---|---|
 | Poseidon Scans | https://poseidon-scans.net | `pages` | Manga complet : accueil, recherche, fiche, chapitres, pages |
 | Sushi Scan | https://sushiscan.net | `pages` | Manga complet : accueil, recherche, fiche, chapitres, pages |
-| Mugiwara | https://www.mugiwara-no-streaming.com | `series` | Catalogue, recherche, fiches et listes d'épisodes. Lecture vidéo partielle |
-| Franime | https://franime.fr | `series` | Catalogue et recherche (via Kitsu). Pas de lecture vidéo |
+| Mugiwara | https://www.mugiwara-no-streaming.com | `series` | Accueil, recherche, fiche et liste des épisodes. Pas de lecture vidéo |
+| Franime | https://franime.fr | `series` | Accueil et recherche (via Kitsu). Fiche via `api.franime.fr`. Pas de lecture vidéo |
 
 ### Limites connues
 
-- **Mugiwara** : la fiche suit la saison la plus récente de la série. Les épisodes des saisons en diffusion ne sont pas lisibles. La lecture passe par le lecteur `ansembed` ; beaucoup de liens anciens sont morts. Les liens `uqload` ne sont pas gérés.
-- **Franime** : la recherche et l'affichage passent par Kitsu et `api.franime.fr`. La lecture vidéo demande un déchiffrement JavaScript (`watch2`) que le format Shionami n'accepte pas. Aucun flux n'est renvoyé.
+- **Mugiwara** : la fiche suit la saison la plus récente de la série. Les épisodes sont listés, mais la lecture vidéo n'est pas prise en charge : les lecteurs `ansembed` / `uqload` demandent du JavaScript.
+- **Franime** : la lecture vidéo demande un déchiffrement JavaScript (`watch2`) que le format Shionami n'accepte pas. Aucun flux n'est renvoyé.
 
 ## Structure
 
