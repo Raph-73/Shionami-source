@@ -319,6 +319,30 @@
               "nonEmpty": "$row.lang.vf.lecteurs"
             }
           ]
+        },
+        {
+          "do": "set",
+          "as": "voCount",
+          "value": {
+            "pipe": [
+              "$voEps",
+              [
+                "length"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "set",
+          "as": "vfCount",
+          "value": {
+            "pipe": [
+              "$vfEps",
+              [
+                "length"
+              ]
+            ]
+          }
         }
       ],
       "emit": {
@@ -342,7 +366,15 @@
             ]
           },
           "poster": "$title.poster",
-          "backdrop": "$title.poster",
+          "backdrop": {
+            "pipe": [
+              "$title.poster",
+              [
+                "keep-if",
+                "art"
+              ]
+            ]
+          },
           "description": {
             "first": [
               {
@@ -361,12 +393,7 @@
           },
           "genres": {
             "pipe": [
-              {
-                "first": [
-                  "$genres",
-                  []
-                ]
-              },
+              "$genres",
               [
                 "slice",
                 0,
@@ -374,14 +401,27 @@
               ]
             ]
           },
-          "year": 0,
           "catalogueId": "$title.catalogueId",
           "credit": "$name"
         },
         "units": {
           "from": "$units",
           "number": "$row.number",
-          "title": "$row.title"
+          "title": {
+            "first": [
+              {
+                "pipe": [
+                  "$row.title",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    120
+                  ]
+                ]
+              }
+            ]
+          }
         }
       }
     },
@@ -395,21 +435,22 @@
             }
           ],
           "message": "notOffered"
+        },
+        {
+          "do": "set",
+          "as": "urls",
+          "value": {
+            "pipe": [
+              {
+                "list": []
+              }
+            ]
+          }
         }
       ],
       "emit": {
-        "urls": {
-          "pipe": [
-            {
-              "list": []
-            }
-          ]
-        },
+        "urls": "$urls",
         "hls": false,
-        "subtitles": [],
-        "always": [
-          "subtitles"
-        ],
         "headers": "play"
       }
     }
@@ -419,27 +460,13 @@
       {
         "key": "sub",
         "label": "VOSTFR",
-        "count": {
-          "pipe": [
-            "$voEps",
-            [
-              "length"
-            ]
-          ]
-        },
+        "count": "$voCount",
         "default": "all"
       },
       {
         "key": "dub",
         "label": "VF",
-        "count": {
-          "pipe": [
-            "$vfEps",
-            [
-              "length"
-            ]
-          ]
-        },
+        "count": "$vfCount",
         "default": 0
       }
     ]

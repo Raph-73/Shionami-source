@@ -409,88 +409,102 @@
         "base": "fresh",
         "title": {
           "title": {
-            "pipe": [
+            "first": [
               {
-                "select": {
-                  "from": "$body",
-                  "match": "titleTag",
-                  "group": 1
-                }
-              },
-              "strip-tags",
-              [
-                "html-unescape",
-                "amp",
-                "quot",
-                "nbsp"
-              ],
-              "collapse-space",
-              "trim",
-              [
-                "slice",
-                0,
-                180
-              ]
+                "pipe": [
+                  {
+                    "select": {
+                      "from": "$body",
+                      "match": "titleTag",
+                      "group": 1
+                    }
+                  },
+                  "strip-tags",
+                  [
+                    "html-unescape",
+                    "amp",
+                    "quot",
+                    "nbsp"
+                  ],
+                  "collapse-space",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    180
+                  ]
+                ]
+              }
             ]
           },
           "poster": {
-            "pipe": [
+            "first": [
               {
-                "select": {
-                  "from": "$body",
-                  "match": "ogImage",
-                  "group": 1
-                }
-              },
-              "trim",
-              [
-                "replace",
-                "&amp;",
-                "&"
-              ],
-              [
-                "drop-if",
-                "badAddress"
-              ],
-              [
-                "url-resolve",
-                "site"
-              ],
-              [
-                "keep-if",
-                "coverAddress"
-              ],
-              [
-                "drop-if",
-                "emptySegment"
-              ]
+                "pipe": [
+                  {
+                    "select": {
+                      "from": "$body",
+                      "match": "ogImage",
+                      "group": 1
+                    }
+                  },
+                  "trim",
+                  [
+                    "replace",
+                    "&amp;",
+                    "&"
+                  ],
+                  [
+                    "drop-if",
+                    "badAddress"
+                  ],
+                  [
+                    "url-resolve",
+                    "site"
+                  ],
+                  [
+                    "keep-if",
+                    "coverAddress"
+                  ],
+                  [
+                    "drop-if",
+                    "emptySegment"
+                  ]
+                ]
+              }
             ]
           },
           "description": {
-            "pipe": [
+            "first": [
               {
-                "select": {
-                  "from": "$body",
-                  "match": "ogDesc",
-                  "group": 1
-                }
-              },
-              "trim",
-              [
-                "replace",
-                "&quot;",
-                "\""
-              ],
-              [
-                "replace",
-                "&#039;",
-                "'"
-              ]
+                "pipe": [
+                  {
+                    "select": {
+                      "from": "$body",
+                      "match": "ogDesc",
+                      "group": 1
+                    }
+                  },
+                  "trim",
+                  [
+                    "replace",
+                    "&quot;",
+                    "\""
+                  ],
+                  [
+                    "replace",
+                    "&#039;",
+                    "'"
+                  ]
+                ]
+              }
             ]
           },
-          "genres": [
-            "Manga"
-          ],
+          "genres": {
+            "list": [
+              "Manga"
+            ]
+          },
           "credit": "$name",
           "format": "manga",
           "catalogueId": "$title.catalogueId"
@@ -501,17 +515,33 @@
     "pages": {
       "steps": [
         {
+          "do": "set",
+          "as": "unitPart",
+          "value": {
+            "pipe": [
+              "$unit.locator",
+              [
+                "suffix",
+                ""
+              ]
+            ]
+          }
+        },
+        {
           "do": "request",
           "as": "body",
           "origin": "site",
-          "path": "/{unit.locator}/",
+          "path": "/{unitPart}/",
           "headers": "page",
           "expect": "html",
           "mime": [
             "text/html",
             "application/xhtml+xml"
           ],
-          "maxBytes": 4194304
+          "maxBytes": 4194304,
+          "check": {
+            "unitPart": "chapterKey"
+          }
         },
         {
           "do": "require",
@@ -560,6 +590,11 @@
                 "replace",
                 "\\/",
                 "/"
+              ],
+              "trim",
+              [
+                "keep-if",
+                "pagePath"
               ]
             ]
           },

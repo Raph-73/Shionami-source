@@ -6,7 +6,8 @@
   "kind": "anime",
   "format": "Series & films",
   "origins": {
-    "site": "https://www.mugiwara-no-streaming.com"
+    "site": "https://www.mugiwara-no-streaming.com",
+    "img": "https://static.mugiwara-no-streaming.com"
   },
   "mediaHosts": [
     "static.mugiwara-no-streaming.com",
@@ -64,7 +65,8 @@
     "synopsisEsc": "\\\\\"synopsis\\\\\":\\\\\"([^\\\\\"]{1,4000})",
     "epName": "^Episode [0-9]+$",
     "hasVostfr": "vostfr",
-    "hasVf": "\\\\\"vf\\\\\""
+    "hasVf": "\\\\\"vf\\\\\"",
+    "baseKey": "^[a-z0-9][a-z0-9-]{0,120}$"
   },
   "messages": {
     "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
@@ -184,7 +186,7 @@
                   ]
                 },
                 {
-                  "template": "https://static.mugiwara-no-streaming.com/Animes/{out.base}/{row.affiche}"
+                  "template": "{origin.img}/Animes/{out.base}/{row.affiche}"
                 }
               ]
             },
@@ -274,7 +276,10 @@
           "mime": [
             "text/html"
           ],
-          "maxBytes": 8388608
+          "maxBytes": 8388608,
+          "check": {
+            "base": "baseKey"
+          }
         },
         {
           "do": "select",
@@ -473,6 +478,30 @@
           ]
         },
         {
+          "do": "set",
+          "as": "subCount",
+          "value": {
+            "pipe": [
+              "$subRows",
+              [
+                "length"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "set",
+          "as": "dubCount",
+          "value": {
+            "pipe": [
+              "$dubRows",
+              [
+                "length"
+              ]
+            ]
+          }
+        },
+        {
           "do": "select",
           "as": "carte",
           "from": "$body",
@@ -493,33 +522,81 @@
           "locator": "$title.locator",
           "title": "$title.title",
           "poster": {
-            "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{simage}"
+            "first": [
+              {
+                "pipe": [
+                  {
+                    "template": "{origin.img}/Animes/{base}/{simage}"
+                  },
+                  [
+                    "keep-if",
+                    "art"
+                  ]
+                ]
+              },
+              {
+                "pipe": [
+                  "$title.poster",
+                  [
+                    "keep-if",
+                    "art"
+                  ]
+                ]
+              }
+            ]
           },
           "backdrop": {
-            "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{carte}"
-          },
-          "description": {
             "pipe": [
-              "$desc",
-              "trim",
+              {
+                "template": "{origin.img}/Animes/{base}/{carte}"
+              },
               [
-                "slice",
-                0,
-                1200
+                "keep-if",
+                "art"
               ]
             ]
           },
-          "genres": [
-            "Anime"
-          ],
-          "year": 0,
+          "description": {
+            "first": [
+              {
+                "pipe": [
+                  "$desc",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    1200
+                  ]
+                ]
+              }
+            ]
+          },
+          "genres": {
+            "list": [
+              "Anime"
+            ]
+          },
           "catalogueId": "$title.catalogueId",
           "credit": "$name"
         },
         "units": {
           "from": "$units",
           "number": "$row.number",
-          "title": "$row.title"
+          "title": {
+            "first": [
+              {
+                "pipe": [
+                  "$row.title",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    120
+                  ]
+                ]
+              }
+            ]
+          }
         }
       }
     },
@@ -533,21 +610,22 @@
             }
           ],
           "message": "notOffered"
+        },
+        {
+          "do": "set",
+          "as": "urls",
+          "value": {
+            "pipe": [
+              {
+                "list": []
+              }
+            ]
+          }
         }
       ],
       "emit": {
-        "urls": {
-          "pipe": [
-            {
-              "list": []
-            }
-          ]
-        },
+        "urls": "$urls",
         "hls": false,
-        "subtitles": [],
-        "always": [
-          "subtitles"
-        ],
         "headers": "play"
       }
     }
@@ -557,27 +635,13 @@
       {
         "key": "sub",
         "label": "VOSTFR",
-        "count": {
-          "pipe": [
-            "$subRows",
-            [
-              "length"
-            ]
-          ]
-        },
+        "count": "$subCount",
         "default": "all"
       },
       {
         "key": "dub",
         "label": "VF",
-        "count": {
-          "pipe": [
-            "$dubRows",
-            [
-              "length"
-            ]
-          ]
-        },
+        "count": "$dubCount",
         "default": 0
       }
     ]

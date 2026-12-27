@@ -32,38 +32,6 @@
       "kind": "anime",
       "source": "https://kitsu.io",
       "version": "1.0.0"
-    },
-    {
-      "id": "books.mkv9",
-      "engine": "pages",
-      "name": "MK V9",
-      "kind": "manga",
-      "source": "https://poseidon-scans.net",
-      "version": "1.0.0"
-    },
-    {
-      "id": "books.mkv10",
-      "engine": "pages",
-      "name": "MK V10",
-      "kind": "manga",
-      "source": "https://poseidon-scans.net",
-      "version": "1.0.0"
-    },
-    {
-      "id": "books.mkv11",
-      "engine": "pages",
-      "name": "MK V11",
-      "kind": "manga",
-      "source": "https://poseidon-scans.net",
-      "version": "1.0.0"
-    },
-    {
-      "id": "books.mkv12",
-      "engine": "pages",
-      "name": "MK V12",
-      "kind": "manga",
-      "source": "https://poseidon-scans.net",
-      "version": "1.0.0"
     }
   ],
   "sources": [
@@ -75,8 +43,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "../sources/books.poseidon-scans.json",
-      "sha256": "9785e85318d0dcefbbcd45712731d7858921e0928178bcc00d83d6cdd3f50910",
-      "size": 9835
+      "sha256": "086b25819a6eff2c31d17d38bd83b7411274ee018a796f1301412469d5d294db",
+      "size": 10887
     },
     {
       "id": "books.sushiscan",
@@ -86,8 +54,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "../sources/books.sushiscan.json",
-      "sha256": "530e733b381c03643abae9bfc8c75eb75e657cf736dea70372c759544790028a",
-      "size": 13586
+      "sha256": "e202908547ae77bb7ef5b846ba17cb33c438ffc8cb626de62c5ca955672ae454",
+      "size": 14553
     },
     {
       "id": "aroki.mugiwara",
@@ -97,8 +65,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "../sources/aroki.mugiwara.json",
-      "sha256": "97c4b404dee2b3a281c5e1660ad1c14e5f21f4215cb1587df1970f3906982b2a",
-      "size": 13471
+      "sha256": "7c3fc0ab493de4b3c2ae6a917ffb87971bd8e10512169bd887ceab56e6f65466",
+      "size": 14847
     },
     {
       "id": "aroki.franime",
@@ -108,52 +76,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "../sources/aroki.franime.json",
-      "sha256": "f18842e042766bf163d5ed519f6282cebb5342f4949c615ba7e0be6d6f8c2b37",
-      "size": 9938
-    },
-    {
-      "id": "books.mkv9",
-      "name": "MK V9",
-      "kind": "manga",
-      "format": "Manga chapters",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/books.mkv9.json",
-      "sha256": "7781cb9703167c626db77237eed7574eee1bf700c6fe2e1005a070df0cdf8f18",
-      "size": 24492
-    },
-    {
-      "id": "books.mkv10",
-      "name": "MK V10",
-      "kind": "manga",
-      "format": "Manga chapters",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/books.mkv10.json",
-      "sha256": "6fac4c977ab455aedec0a421bea0d50bcbf6cc6fc82b1ae884283e011d00fdca",
-      "size": 23859
-    },
-    {
-      "id": "books.mkv11",
-      "name": "MK V11",
-      "kind": "manga",
-      "format": "Manga chapters",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/books.mkv11.json",
-      "sha256": "295c8d91ba8d729cf650ee7b2c15ff2d51cd68baaf53f7ce424628944486d020",
-      "size": 31187
-    },
-    {
-      "id": "books.mkv12",
-      "name": "MK V12",
-      "kind": "manga",
-      "format": "Manga chapters",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/books.mkv12.json",
-      "sha256": "9c16e7f545acf6b58a088052f8e61de9718365c5aded2478a52033da1a6cf8d4",
-      "size": 30980
+      "sha256": "d52d5ef4685a4e3ec577096954e41eb2251aabc014f8614d0cdb70f28a3c3de4",
+      "size": 10508
     }
   ],
   "preferences": {
