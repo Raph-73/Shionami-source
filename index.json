@@ -16,6 +16,34 @@
       "kind": "manga",
       "source": "https://sushiscan.net",
       "version": "1.0.0"
+    },
+    {
+      "id": "aroki.mugiwara",
+      "engine": "series",
+      "name": "Mugiwara",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "version": "1.0.0",
+      "media": "https://static.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.ansembed.net"
+      ]
+    },
+    {
+      "id": "aroki.franime",
+      "engine": "series",
+      "name": "Franime",
+      "kind": "anime",
+      "source": "https://api.franime.fr",
+      "version": "1.0.0",
+      "media": "https://media.kitsu.io",
+      "hosts": [
+        "media.kitsu.io",
+        "*.kitsu.io",
+        "api.franime.fr"
+      ]
     }
   ],
   "sources": [
@@ -27,8 +55,8 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "./sources/books.poseidon-scans.json",
-      "sha256": "ac6c12216a18f5a7943d7db37edb350c360bee2a8b9e98a9c77332eac1b299fd",
-      "size": 7872
+      "sha256": "dcca66cf1314a2821cae27ced877c77608f02b0e0827d89df1ffbb03b892889c",
+      "size": 10516
     },
     {
       "id": "books.sushiscan",
@@ -38,12 +66,34 @@
       "version": "2.0.0",
       "channel": "stable",
       "file": "./sources/books.sushiscan.json",
-      "sha256": "ed8ecc7249e5913bd82b9322797b71d26a077e41e306b21ba3dac226c6a28bad",
-      "size": 10234
+      "sha256": "7a54d05dc9daa3c1be855fec9fa2100037b77d0f7382ddf4beaf5ab365cd1cb2",
+      "size": 15195
+    },
+    {
+      "id": "aroki.mugiwara",
+      "name": "Mugiwara",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/aroki.mugiwara.json",
+      "sha256": "30784fabcfb4e4316efb620066a43531438e2bb3e7ef9bb6f20a40fbcb7e70a1",
+      "size": 23131
+    },
+    {
+      "id": "aroki.franime",
+      "name": "Franime",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/aroki.franime.json",
+      "sha256": "6adac7a2739bb19734cfffab76f0a676ef63dead199cc3834fbc97060b8d51c1",
+      "size": 10586
     }
   ],
   "preferences": {
     "file": "./preferences.json",
-    "sha256": "6a0bd5e975d1ab1fdaf8251a79c725ba1216e83e2bb05bea741f27cc807d6a41"
+    "sha256": "d4bf6328d16815cbe0c710011ff6ef3627b227e7a5cac2f161b88fd7baf542a1"
   }
 }

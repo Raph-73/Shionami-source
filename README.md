@@ -22,20 +22,25 @@ Le fichier `registry/importable.json` fait la même chose, avec des chemins rela
 
 ## Sources incluses
 
-| Source | Site | Type |
-|---|---|---|
-| Poseidon Scans | https://poseidon-scans.net | Manga (chapitres) |
-| Sushi Scan | https://sushiscan.net | Manga (chapitres) |
+| Source | Site | Moteur | État |
+|---|---|---|---|
+| Poseidon Scans | https://poseidon-scans.net | `pages` | Manga complet : accueil, recherche, fiche, chapitres, pages |
+| Sushi Scan | https://sushiscan.net | `pages` | Manga complet : accueil, recherche, fiche, chapitres, pages |
+| Mugiwara | https://www.mugiwara-no-streaming.com | `series` | Catalogue, recherche, fiches et listes d'épisodes. Lecture vidéo partielle |
+| Franime | https://franime.fr | `series` | Catalogue et recherche (via Kitsu). Pas de lecture vidéo |
 
-Mugiwara et Franime ne sont pas encore inclus. Leurs lecteurs vidéo (ansembed, voembed, uqload, watch2) demandent du code JavaScript que le format déclaratif Shionami n'accepte pas. Ils restent dans le dépôt sous l'ancien format (`modules/`, `packages/`, `repository.json`), qui n'est pas lisible par Shionami.
+### Limites connues
+
+- **Mugiwara** : la fiche suit la saison la plus récente de la série. Les épisodes des saisons en diffusion ne sont pas lisibles. La lecture passe par le lecteur `ansembed` ; beaucoup de liens anciens sont morts. Les liens `uqload` ne sont pas gérés.
+- **Franime** : la recherche et l'affichage passent par Kitsu et `api.franime.fr`. La lecture vidéo demande un déchiffrement JavaScript (`watch2`) que le format Shionami n'accepte pas. Aucun flux n'est renvoyé.
 
 ## Structure
 
 ```
 index.json               index natif Shionami (à coller dans Avancé)
 registry/importable.json même index, chemins relatifs
-sources/                 sources natives (books.poseidon-scans.json, books.sushiscan.json)
-preferences.json         préférences (vide)
+sources/                 sources natives
+preferences.json         préférences
 repository.json          ancien index (format Synthetiq Player, refusé par Shionami)
 catalogue.json           ancienne copie locale de l'index
 modules/<slug>/          anciens modules JavaScript

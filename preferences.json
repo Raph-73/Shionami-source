@@ -1,4 +1,17 @@
 {
   "schema": "shionami/preferences-1",
-  "sources": {}
+  "sources": {
+    "books.poseidon-scans": {
+      "priority": 1
+    },
+    "books.sushiscan": {
+      "priority": 1
+    },
+    "aroki.mugiwara": {
+      "priority": 2
+    },
+    "aroki.franime": {
+      "priority": 2
+    }
+  }
 }
