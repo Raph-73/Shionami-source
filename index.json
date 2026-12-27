@@ -7,8 +7,7 @@
       "name": "Poseidon Scans",
       "kind": "manga",
       "source": "https://poseidon-scans.net",
-      "version": "1.0.0",
-      "format": "Manga chapters"
+      "version": "1.0.0"
     },
     {
       "id": "books.sushiscan",
@@ -16,8 +15,7 @@
       "name": "Sushi Scan",
       "kind": "manga",
       "source": "https://sushiscan.net",
-      "version": "1.0.0",
-      "format": "Manga chapters"
+      "version": "1.0.0"
     },
     {
       "id": "aroki.mugiwara",
@@ -25,9 +23,7 @@
       "name": "Mugiwara",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
-      "version": "1.0.0",
-      "format": "Series & films",
-      "media": "https://static.mugiwara-no-streaming.com"
+      "version": "1.0.0"
     },
     {
       "id": "aroki.franime",
@@ -35,9 +31,7 @@
       "name": "Franime",
       "kind": "anime",
       "source": "https://kitsu.io",
-      "version": "1.0.0",
-      "format": "Series & films",
-      "media": "https://media.kitsu.io"
+      "version": "1.0.0"
     },
     {
       "id": "books.mangakatana",
