@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa1",
-  "name": "Mugiwara 1",
+  "id": "aroki.mugiwa7",
+  "name": "Mugiwara 4",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -46,11 +46,11 @@
     "unitLanguage": "audio"
   },
   "patterns": {
-    "slug": "^[a-z0-9][a-z0-9-]{0,120}-s[0-9]{1,3}$",
+    "slug": "^[a-zA-Z0-9_-]{1,140}$",
     "locatorParts": "^(.+)-s([0-9]{1,3})$",
     "seasonTail": "/episodes/saison([0-9]{1,3})$",
-    "episodeKey": "^(?<audio>sub|dub):(?<n>(?:0|[1-9][0-9]{0,4})(?:\\.[0-9]{1,2})?)$",
-    "episodeNumber": "^(?:0|[1-9][0-9]{0,4})(?:\\.[0-9]{1,2})?$",
+    "episodeKey": "^(?<audio>sub|dub):(?<n>(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?)$",
+    "episodeNumber": "^(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?$",
     "art": {
       "re": "^https://static\\.mugiwara-no-streaming\\.com/[^\\s\\\\]{1,2026}$",
       "flags": "i"
@@ -261,299 +261,566 @@
     "details": {
       "steps": [
         {
-          "do": "select",
-          "as": "base",
-          "from": "$title.locator",
-          "match": "locatorParts",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "season",
-          "from": "$title.locator",
-          "match": "locatorParts",
-          "group": 2
+          "do": "request",
+          "as": "info",
+          "origin": "site",
+          "path": "/api/media/anime/{title.locator}",
+          "headers": "api",
+          "expect": "json"
         },
         {
           "do": "require",
+          "message": "wrongEdition",
           "that": [
             {
-              "nonEmpty": "$base"
+              "any": [
+                {
+                  "type": [
+                    "$info.banned",
+                    "missing"
+                  ]
+                },
+                {
+                  "type": [
+                    "$info.banned",
+                    "null"
+                  ]
+                },
+                {
+                  "in": [
+                    "$info.banned",
+                    [
+                      false,
+                      0,
+                      ""
+                    ]
+                  ]
+                }
+              ]
             },
             {
-              "nonEmpty": "$season"
+              "type": [
+                "$info.anime.slug",
+                "string"
+              ]
+            },
+            {
+              "equals": [
+                "$info.anime.slug",
+                "$title.locator"
+              ]
+            },
+            {
+              "equals": [
+                "$info.anime.isAdult",
+                false
+              ]
+            },
+            {
+              "equals": [
+                {
+                  "pipe": [
+                    "$info.anime.format",
+                    [
+                      "lookup",
+                      "listOf"
+                    ]
+                  ]
+                },
+                "$list.suffix"
+              ]
+            },
+            {
+              "nonEmpty": {
+                "first": [
+                  {
+                    "pipe": [
+                      {
+                        "pipe": [
+                          "$info.anime.title.english",
+                          [
+                            "slice",
+                            0,
+                            600
+                          ],
+                          "strip-tags",
+                          [
+                            "html-unescape",
+                            "amp"
+                          ],
+                          [
+                            "replace",
+                            "&#39;",
+                            "'"
+                          ],
+                          [
+                            "replace",
+                            "&#x27;",
+                            "'"
+                          ],
+                          [
+                            "replace",
+                            "&#X27;",
+                            "'"
+                          ]
+                        ]
+                      },
+                      [
+                        "html-unescape",
+                        "quot",
+                        "nbsp"
+                      ],
+                      "control-strip",
+                      "collapse-space",
+                      "trim",
+                      [
+                        "slice",
+                        0,
+                        200
+                      ]
+                    ]
+                  },
+                  {
+                    "pipe": [
+                      {
+                        "pipe": [
+                          "$info.anime.title.userPreferred",
+                          [
+                            "slice",
+                            0,
+                            600
+                          ],
+                          "strip-tags",
+                          [
+                            "html-unescape",
+                            "amp"
+                          ],
+                          [
+                            "replace",
+                            "&#39;",
+                            "'"
+                          ],
+                          [
+                            "replace",
+                            "&#x27;",
+                            "'"
+                          ],
+                          [
+                            "replace",
+                            "&#X27;",
+                            "'"
+                          ]
+                        ]
+                      },
+                      [
+                        "html-unescape",
+                        "quot",
+                        "nbsp"
+                      ],
+                      "control-strip",
+                      "collapse-space",
+                      "trim",
+                      [
+                        "slice",
+                        0,
+                        200
+                      ]
+                    ]
+                  },
+                  {
+                    "pipe": [
+                      {
+                        "pipe": [
+                          "$info.anime.title.romaji",
+                          [
+                            "slice",
+                            0,
+                            600
+                          ],
+                          "strip-tags",
+                          [
+                            "html-unescape",
+                            "amp"
+                          ],
+                          [
+                            "replace",
+                            "&#39;",
+                            "'"
+                          ],
+                          [
+                            "replace",
+                            "&#x27;",
+                            "'"
+                          ],
+                          [
+                            "replace",
+                            "&#X27;",
+                            "'"
+                          ]
+                        ]
+                      },
+                      [
+                        "html-unescape",
+                        "quot",
+                        "nbsp"
+                      ],
+                      "control-strip",
+                      "collapse-space",
+                      "trim",
+                      [
+                        "slice",
+                        0,
+                        200
+                      ]
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "nonEmpty": {
+                "first": [
+                  {
+                    "pipe": [
+                      "$info.anime.coverImage.extraLarge",
+                      [
+                        "keep-if",
+                        "art"
+                      ]
+                    ]
+                  },
+                  {
+                    "pipe": [
+                      "$info.anime.coverImage.large",
+                      [
+                        "keep-if",
+                        "art"
+                      ]
+                    ]
+                  },
+                  {
+                    "pipe": [
+                      "$info.anime.coverImage.medium",
+                      [
+                        "keep-if",
+                        "art"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "do": "require",
+          "when": "$title.catalogueId",
+          "message": "wrongEdition",
+          "that": [
+            {
+              "equals": [
+                {
+                  "pipe": [
+                    "$info.anime.anilistId",
+                    "number"
+                  ]
+                },
+                {
+                  "pipe": [
+                    "$title.catalogueId",
+                    "number"
+                  ]
+                }
+              ]
             }
           ]
         },
         {
           "do": "request",
-          "as": "body",
+          "as": "episodes",
           "origin": "site",
-          "path": "/catalogue/{base}",
+          "path": "/api/media/anime/{title.locator}/episodes",
           "headers": "api",
-          "expect": "html",
-          "mime": [
-            "text/html"
-          ],
-          "maxBytes": 8388608,
-          "check": {
-            "base": "baseKey"
-          }
-        },
-        {
-          "do": "select",
-          "as": "raw",
-          "from": "$body",
-          "match": "seasonsRaw",
-          "group": 1
+          "expect": "json"
         },
         {
           "do": "require",
+          "message": "wrongEdition",
           "that": [
             {
-              "nonEmpty": "$raw"
-            }
-          ]
-        },
-        {
-          "do": "select",
-          "as": "segs",
-          "from": "$raw",
-          "split": "},{\\\"id\\\":\\\""
-        },
-        {
-          "do": "rows",
-          "from": "$segs",
-          "as": "parts",
-          "fields": {
-            "id": {
-              "pipe": [
-                "$row",
-                [
-                  "group",
-                  "idHead",
-                  1
-                ]
+              "type": [
+                "$episodes",
+                "array"
               ]
             },
-            "seg": "$row"
-          },
-          "where": [
             {
-              "equals": [
-                "$out.id",
-                "$season"
-              ]
-            }
-          ]
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$parts"
-            }
-          ]
-        },
-        {
-          "do": "select",
-          "as": "seg",
-          "from": "$parts",
-          "rows": "/0/seg"
-        },
-        {
-          "do": "select",
-          "as": "sname",
-          "from": "$seg",
-          "match": "nameEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "simage",
-          "from": "$seg",
-          "match": "imageEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "epLimit",
-          "from": "$seg",
-          "match": "countEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "langStr",
-          "from": "$seg",
-          "match": "langEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "namesRaw",
-          "from": "$body",
-          "match": "namesEsc",
-          "group": 1
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$namesRaw"
-            }
-          ]
-        },
-        {
-          "do": "select",
-          "as": "tokens",
-          "from": "$namesRaw",
-          "split": ","
-        },
-        {
-          "do": "rows",
-          "from": "$tokens",
-          "as": "units",
-          "fields": {
-            "number": {
-              "pipe": [
+              "lte": [
                 {
-                  "template": "{index1}"
+                  "pipe": [
+                    "$episodes",
+                    "length"
+                  ]
                 },
-                "number"
+                5000
               ]
-            },
-            "title": {
-              "first": [
+            }
+          ]
+        },
+        {
+          "do": "rows",
+          "from": "$episodes",
+          "as": "listed",
+          "fields": {
+            "number": "$row.number",
+            "name": {
+              "pipe": [
                 {
                   "pipe": [
                     "$row.title",
-                    "trim",
                     [
                       "slice",
                       0,
-                      120
+                      600
+                    ],
+                    "strip-tags",
+                    [
+                      "html-unescape",
+                      "amp"
+                    ],
+                    [
+                      "replace",
+                      "&#39;",
+                      "'"
+                    ],
+                    [
+                      "replace",
+                      "&#x27;",
+                      "'"
+                    ],
+                    [
+                      "replace",
+                      "&#X27;",
+                      "'"
                     ]
                   ]
                 },
-                {
-                  "template": "Episode {index1}"
-                }
+                [
+                  "html-unescape",
+                  "quot",
+                  "nbsp"
+                ],
+                "control-strip",
+                "collapse-space",
+                "trim",
+                [
+                  "slice",
+                  0,
+                  200
+                ]
               ]
             }
           },
-          "where": [
+          "require": [
             {
-              "nonEmpty": "$out.number"
+              "equals": [
+                "$row.slug",
+                "$title.locator"
+              ]
             },
             {
-              "any": [
-                {
-                  "nonEmpty": "$epLimit",
-                  "not": true
-                },
-                {
-                  "lte": [
-                    "$out.number",
-                    "$epLimit"
-                  ]
-                }
+              "matches": [
+                "$row.number",
+                "episodeNumber"
               ]
+            }
+          ],
+          "onBadRow": "fail",
+          "message": "wrongEdition",
+          "unique": "number",
+          "sort": [
+            {
+              "by": "number",
+              "numeric": true
             }
           ]
         },
         {
           "do": "require",
+          "message": "wrongEdition",
           "that": [
             {
-              "nonEmpty": "$units"
-            }
-          ],
-          "message": "noUnits"
-        },
-        {
-          "do": "rows",
-          "from": "$units",
-          "as": "subRows",
-          "value": "$row.number",
-          "where": [
-            {
-              "any": [
+              "equals": [
                 {
-                  "nonEmpty": "$langStr",
-                  "not": true
+                  "pipe": [
+                    "$listed",
+                    "length"
+                  ]
                 },
                 {
-                  "matches": [
-                    "$langStr",
-                    "hasVostfr"
+                  "pipe": [
+                    "$episodes",
+                    "length"
                   ]
                 }
               ]
             }
           ]
-        },
-        {
-          "do": "rows",
-          "from": "$units",
-          "as": "dubRows",
-          "value": "$row.number",
-          "where": [
-            {
-              "matches": [
-                "$langStr",
-                "hasVf"
-              ]
-            }
-          ]
-        },
-        {
-          "do": "set",
-          "as": "subCount",
-          "value": {
-            "pipe": [
-              "$subRows",
-              "length"
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "dubCount",
-          "value": {
-            "pipe": [
-              "$dubRows",
-              "length"
-            ]
-          }
-        },
-        {
-          "do": "select",
-          "as": "carte",
-          "from": "$body",
-          "match": "carteEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "desc",
-          "from": "$body",
-          "match": "synopsisEsc",
-          "group": 1
         }
       ],
       "emit": {
         "base": "fresh",
         "title": {
-          "locator": "$title.locator",
-          "title": "$title.title",
-          "poster": {
+          "locator": "$info.anime.slug",
+          "title": {
             "first": [
               {
                 "pipe": [
                   {
-                    "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{simage}"
+                    "pipe": [
+                      "$info.anime.title.english",
+                      [
+                        "slice",
+                        0,
+                        600
+                      ],
+                      "strip-tags",
+                      [
+                        "html-unescape",
+                        "amp"
+                      ],
+                      [
+                        "replace",
+                        "&#39;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#x27;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#X27;",
+                        "'"
+                      ]
+                    ]
                   },
+                  [
+                    "html-unescape",
+                    "quot",
+                    "nbsp"
+                  ],
+                  "control-strip",
+                  "collapse-space",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    200
+                  ]
+                ]
+              },
+              {
+                "pipe": [
+                  {
+                    "pipe": [
+                      "$info.anime.title.userPreferred",
+                      [
+                        "slice",
+                        0,
+                        600
+                      ],
+                      "strip-tags",
+                      [
+                        "html-unescape",
+                        "amp"
+                      ],
+                      [
+                        "replace",
+                        "&#39;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#x27;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#X27;",
+                        "'"
+                      ]
+                    ]
+                  },
+                  [
+                    "html-unescape",
+                    "quot",
+                    "nbsp"
+                  ],
+                  "control-strip",
+                  "collapse-space",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    200
+                  ]
+                ]
+              },
+              {
+                "pipe": [
+                  {
+                    "pipe": [
+                      "$info.anime.title.romaji",
+                      [
+                        "slice",
+                        0,
+                        600
+                      ],
+                      "strip-tags",
+                      [
+                        "html-unescape",
+                        "amp"
+                      ],
+                      [
+                        "replace",
+                        "&#39;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#x27;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#X27;",
+                        "'"
+                      ]
+                    ]
+                  },
+                  [
+                    "html-unescape",
+                    "quot",
+                    "nbsp"
+                  ],
+                  "control-strip",
+                  "collapse-space",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    200
+                  ]
+                ]
+              }
+            ]
+          },
+          "poster": {
+            "first": [
+              {
+                "pipe": [
+                  "$info.anime.coverImage.extraLarge",
                   [
                     "keep-if",
                     "art"
@@ -562,7 +829,16 @@
               },
               {
                 "pipe": [
-                  "$title.poster",
+                  "$info.anime.coverImage.large",
+                  [
+                    "keep-if",
+                    "art"
+                  ]
+                ]
+              },
+              {
+                "pipe": [
+                  "$info.anime.coverImage.medium",
                   [
                     "keep-if",
                     "art"
@@ -573,9 +849,7 @@
           },
           "backdrop": {
             "pipe": [
-              {
-                "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{carte}"
-              },
+              "$info.anime.bannerImage",
               [
                 "keep-if",
                 "art"
@@ -583,42 +857,161 @@
             ]
           },
           "description": {
-            "pipe": [
-              "$desc",
-              "trim",
-              [
-                "slice",
-                0,
-                1200
-              ]
+            "first": [
+              {
+                "pipe": [
+                  {
+                    "pipe": [
+                      "$info.anime.malDescription",
+                      [
+                        "slice",
+                        0,
+                        6900
+                      ],
+                      "strip-tags",
+                      [
+                        "html-unescape",
+                        "amp"
+                      ],
+                      [
+                        "replace",
+                        "&#39;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#x27;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#X27;",
+                        "'"
+                      ]
+                    ]
+                  },
+                  [
+                    "html-unescape",
+                    "quot",
+                    "nbsp"
+                  ],
+                  "control-strip",
+                  "collapse-space",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    2300
+                  ]
+                ]
+              },
+              {
+                "pipe": [
+                  {
+                    "pipe": [
+                      "$info.anime.description",
+                      [
+                        "slice",
+                        0,
+                        6900
+                      ],
+                      "strip-tags",
+                      [
+                        "html-unescape",
+                        "amp"
+                      ],
+                      [
+                        "replace",
+                        "&#39;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#x27;",
+                        "'"
+                      ],
+                      [
+                        "replace",
+                        "&#X27;",
+                        "'"
+                      ]
+                    ]
+                  },
+                  [
+                    "html-unescape",
+                    "quot",
+                    "nbsp"
+                  ],
+                  "control-strip",
+                  "collapse-space",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    2300
+                  ]
+                ]
+              }
             ]
           },
           "genres": {
-            "list": [
-              "Anime"
+            "pipe": [
+              "$info.anime.genres",
+              [
+                "slice",
+                0,
+                12
+              ]
             ]
           },
-          "catalogueId": "$title.catalogueId",
+          "year": "$info.anime.year",
+          "catalogueId": "$info.anime.anilistId",
           "credit": "$name"
         },
         "units": {
-          "from": "$units",
+          "from": "$listed",
           "number": "$row.number",
           "title": {
             "first": [
               {
                 "pipe": [
-                  "$row.title",
-                  "trim",
+                  {
+                    "template": "{list.kind}:{count}"
+                  },
                   [
-                    "slice",
-                    0,
-                    120
+                    "lookup",
+                    "film"
+                  ],
+                  [
+                    "suffix",
+                    {
+                      "template": " · {variant.label}"
+                    }
                   ]
                 ]
               },
               {
-                "template": "Episode {row.number}"
+                "pipe": [
+                  {
+                    "template": "Episode {row.number} · {variant.label}"
+                  },
+                  [
+                    "suffix",
+                    {
+                      "pipe": [
+                        "$row.name",
+                        [
+                          "drop-if",
+                          "plainEpisode"
+                        ],
+                        [
+                          "prefix",
+                          " — "
+                        ]
+                      ]
+                    }
+                  ]
+                ]
               }
             ]
           }
