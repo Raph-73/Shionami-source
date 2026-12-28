@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa9",
-  "name": "Mugiwara 2",
+  "id": "aroki.mugiwa14",
+  "name": "Mugiwara 3",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -594,6 +594,7 @@
               "Anime"
             ]
           },
+          "year": "$title.year",
           "catalogueId": "$title.catalogueId",
           "credit": "$name"
         },
@@ -968,27 +969,6 @@
     "film": {
       "movie:1": "Film",
       "*": ""
-    }
-  },
-  "strategy": {
-    "variants": [
-      {
-        "key": "sub",
-        "label": "Sub",
-        "count": "$info.anime.subCount",
-        "default": "all"
-      },
-      {
-        "key": "dub",
-        "label": "Dub",
-        "count": "$info.anime.dubCount",
-        "default": 0
-      }
-    ],
-    "servers": {
-      "learn": "$data.mirrors",
-      "served": "$data.sources.0.quality",
-      "alternates": 1
     }
   }
 }

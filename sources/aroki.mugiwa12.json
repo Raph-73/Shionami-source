@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa10",
-  "name": "Mugiwara 3",
+  "id": "aroki.mugiwa12",
+  "name": "Mugiwara 1",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -361,6 +361,13 @@
         },
         {
           "do": "select",
+          "as": "sname",
+          "from": "$seg",
+          "match": "nameEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
           "as": "simage",
           "from": "$seg",
           "match": "imageEsc",
@@ -408,9 +415,7 @@
           "fields": {
             "number": {
               "pipe": [
-                {
-                  "template": "{index1}"
-                },
+                "$index1",
                 "number"
               ]
             },
@@ -499,6 +504,26 @@
           ]
         },
         {
+          "do": "set",
+          "as": "subCount",
+          "value": {
+            "pipe": [
+              "$subRows",
+              "length"
+            ]
+          }
+        },
+        {
+          "do": "set",
+          "as": "dubCount",
+          "value": {
+            "pipe": [
+              "$dubRows",
+              "length"
+            ]
+          }
+        },
+        {
           "do": "select",
           "as": "carte",
           "from": "$body",
@@ -569,6 +594,7 @@
               "Anime"
             ]
           },
+          "year": "$title.year",
           "catalogueId": "$title.catalogueId",
           "credit": "$name"
         },
@@ -950,13 +976,13 @@
       {
         "key": "sub",
         "label": "Sub",
-        "count": "$info.anime.subCount",
+        "count": "$subCount",
         "default": "all"
       },
       {
         "key": "dub",
         "label": "Dub",
-        "count": "$info.anime.dubCount",
+        "count": "$dubCount",
         "default": 0
       }
     ],
