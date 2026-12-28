@@ -1,20 +1,22 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.ctrl1",
-  "name": "Ctrl AniKage",
+  "id": "aroki.mugimag21",
+  "name": "Mugiwara S",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
-    "site": "https://anikage.cc"
+    "site": "https://www.mugiwara-no-streaming.com"
   },
   "mediaHosts": [
-    "*.bakayaro.live",
-    "bibiemb.xyz",
-    "*.bibiemb.xyz",
-    "s4.anilist.co",
-    "artworks.thetvdb.com"
+    "static.mugiwara-no-streaming.com",
+    "*.mugiwara-no-streaming.com"
   ],
+  "limits": {
+    "timeoutMs": 12000,
+    "maxBytes": 8388608,
+    "concurrent": 2
+  },
   "headers": {
     "api": {
       "Accept": "application/json",
@@ -25,44 +27,6 @@
       "Origin": "{origin.site}",
       "Referer": "{origin.site}/"
     }
-  },
-  "patterns": {
-    "slug": "^[a-zA-Z0-9_-]{1,140}$",
-    "episodeKey": "^(?<audio>sub|dub):(?<n>(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?)$",
-    "episodeNumber": "^(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?$",
-    "plainEpisode": {
-      "re": "^episode [0-9.]+$",
-      "flags": "i"
-    },
-    "art": {
-      "re": "^https://s4\\.anilist\\.co/[^\\s\\\\]{1,2026}$|^https://artworks\\.thetvdb\\.com/[^\\s\\\\]{1,2019}$",
-      "flags": "i"
-    },
-    "absolute": "^https://",
-    "schemeLike": {
-      "re": "^(?:[a-z][a-z0-9+.\\-]*:|//)",
-      "flags": "i"
-    },
-    "relative": "^/?(.*)$"
-  },
-  "tables": {
-    "listOf": {
-      "MOVIE": ".movies",
-      "*": ""
-    },
-    "film": {
-      "movie:1": "Film",
-      "*": ""
-    }
-  },
-  "messages": {
-    "noUnits": "No episodes are currently available for this title.",
-    "notOffered": "This episode is unavailable on {name}."
-  },
-  "limits": {
-    "timeoutMs": 8000,
-    "maxBytes": 8388608,
-    "concurrent": 1
   },
   "lists": [
     {
@@ -80,6 +44,45 @@
     "unit": "episodeKey",
     "unitListed": true,
     "unitLanguage": "audio"
+  },
+  "patterns": {
+    "slug": "^[a-zA-Z0-9_-]{1,140}$",
+    "locatorParts": "^(.+)-s([0-9]{1,3})$",
+    "seasonTail": "/episodes/saison([0-9]{1,3})$",
+    "episodeKey": "^(?<audio>sub|dub):(?<n>(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?)$",
+    "episodeNumber": "^(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?$",
+    "art": {
+      "re": "^https://s4\\.anilist\\.co/[^\\s\\\\]{1,2026}$|^https://artworks\\.thetvdb\\.com/[^\\s\\\\]{1,2019}$",
+      "flags": "i"
+    },
+    "absolute": "^https://",
+    "schemeLike": {
+      "re": "^(?:[a-z][a-z0-9+.\\-]*:|//)",
+      "flags": "i"
+    },
+    "badAddress": "[\\\\\\s\\u0000-\\u001f\\u007f]|^[\\s\\S]{2049}",
+    "seasonsRaw": "\\\\\"saisons\\\\\":\\[(\\{\\\\\"id\\\\\":\\\\\"[a-z0-9]{1,8}\\\\\",\\\\\"name\\\\\":[\\s\\S]*\\})\\],\\\\\"portrait\\\\\"",
+    "idHead": "^(?:\\{\\\\\"id\\\\\":\\\\\")?([a-z0-9]{1,8})",
+    "nameEsc": "\\\\\"name\\\\\":\\\\\"([^\\\\\"]{1,120})",
+    "imageEsc": "\\\\\"image\\\\\":\\\\\"([^\\\\\"]{1,200})",
+    "countEsc": "\\\\\"episodesCount\\\\\":([0-9]{1,4})",
+    "langEsc": "\\\\\"langKeys\\\\\":\\[([^\\]]{0,200})\\]",
+    "namesEsc": "\\\\\"EPISODES_OPTIONS\\\\\":\\{\\\\\"names\\\\\":\\[([^\\]]*)\\]",
+    "carteEsc": "\\\\\"carte\\\\\":\\\\\"([^\\\\\"]{1,200})",
+    "synopsisEsc": "\\\\\"synopsis\\\\\":\\\\\"([^\\\\\"]{1,4000})",
+    "epName": "^Episode [0-9]+$",
+    "hasVostfr": "vostfr",
+    "hasVf": "\\\\\"vf\\\\\"",
+    "baseKey": "^[a-z0-9][a-z0-9-]{0,120}$",
+    "plainEpisode": {
+      "re": "^episode [0-9.]+$",
+      "flags": "i"
+    },
+    "relative": "^/?(.*)$"
+  },
+  "messages": {
+    "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
+    "notOffered": "La lecture video n'est pas disponible sur {name} pour cet episode."
   },
   "operations": {
     "search": {
@@ -1601,6 +1604,16 @@
           "subtitles"
         ]
       }
+    }
+  },
+  "tables": {
+    "listOf": {
+      "MOVIE": ".movies",
+      "*": ""
+    },
+    "film": {
+      "movie:1": "Film",
+      "*": ""
     }
   },
   "strategy": {

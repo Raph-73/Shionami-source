@@ -18,91 +18,75 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugimag10",
+      "id": "aroki.ctrl2",
       "engine": "series",
-      "name": "Mugiwara J",
+      "name": "Ctrl hosts Mugiwara",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugimag11",
+      "id": "aroki.ctrl3",
       "engine": "series",
-      "name": "Mugiwara K",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugimag12",
-      "engine": "series",
-      "name": "Mugiwara L",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugimag13",
-      "engine": "series",
-      "name": "Mugiwara M",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugimag14",
-      "engine": "series",
-      "name": "Mugiwara N",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.franimfr9",
-      "engine": "series",
-      "name": "Franime I",
+      "name": "Ctrl hosts Franime",
       "kind": "anime",
       "source": "https://kitsu.io",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.franimfr10",
+      "id": "aroki.ctrl4",
       "engine": "series",
-      "name": "Franime J",
-      "kind": "anime",
-      "source": "https://kitsu.io",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.franimfr11",
-      "engine": "series",
-      "name": "Franime K",
-      "kind": "anime",
-      "source": "https://kitsu.io",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.franimfr12",
-      "engine": "series",
-      "name": "Franime L",
-      "kind": "anime",
-      "source": "https://kitsu.io",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.franimfr13",
-      "engine": "series",
-      "name": "Franime M",
-      "kind": "anime",
-      "source": "https://kitsu.io",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.ctrl1",
-      "engine": "series",
-      "name": "Ctrl AniKage",
+      "name": "Ctrl limites messages",
       "kind": "anime",
       "source": "https://anikage.cc",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aroki.ctrl5",
+      "engine": "series",
+      "name": "Ctrl patterns Mugiwara",
+      "kind": "anime",
+      "source": "https://anikage.cc",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aroki.ctrl6",
+      "engine": "series",
+      "name": "Ctrl patterns Franime",
+      "kind": "anime",
+      "source": "https://anikage.cc",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aroki.mugimag20",
+      "engine": "series",
+      "name": "Mugiwara P",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aroki.mugimag21",
+      "engine": "series",
+      "name": "Mugiwara S",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aroki.franimfr20",
+      "engine": "series",
+      "name": "Franime N",
+      "kind": "anime",
+      "source": "https://kitsu.io",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aroki.franimfr21",
+      "engine": "series",
+      "name": "Franime T",
+      "kind": "anime",
+      "source": "https://kitsu.io",
       "version": "1.0.0"
     }
   ],
@@ -130,129 +114,107 @@
       "size": 14148
     },
     {
-      "id": "aroki.mugimag10",
-      "name": "Mugiwara J",
+      "id": "aroki.ctrl2",
+      "name": "Ctrl hosts Mugiwara",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag10.json",
-      "sha256": "00e7d91d64d56665b5706bac50d2e2c9b657d2713c50ce8ece562897ece622c9",
-      "size": 14599
+      "file": "./sources/aroki.ctrl2.json",
+      "sha256": "09cd0cc50517a423f0883a52062d42b309bf4f0f1594c09af32f5b6c37b62f53",
+      "size": 42298
     },
     {
-      "id": "aroki.mugimag11",
-      "name": "Mugiwara K",
+      "id": "aroki.ctrl3",
+      "name": "Ctrl hosts Franime",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag11.json",
-      "sha256": "d53a80d73c7109e6deb9b2d524623b52e79cdc2f6ced9ebd7e1874c9bfac6512",
-      "size": 14031
+      "file": "./sources/aroki.ctrl3.json",
+      "sha256": "42c70b58fda13f54eac7b66faba1d2359b0287e430d76bd97a1d1dec7f00e977",
+      "size": 42284
     },
     {
-      "id": "aroki.mugimag12",
-      "name": "Mugiwara L",
+      "id": "aroki.ctrl4",
+      "name": "Ctrl limites messages",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag12.json",
-      "sha256": "b740bf82b055031803f72ba6c4d55f90d3d64b6807832d8b171d03582cc86550",
-      "size": 6744
+      "file": "./sources/aroki.ctrl4.json",
+      "sha256": "da9fa27d43ded646c6a15d690c1d665e0cf3d55be3daddb07524101e6ed6f8d4",
+      "size": 42172
     },
     {
-      "id": "aroki.mugimag13",
-      "name": "Mugiwara M",
+      "id": "aroki.ctrl5",
+      "name": "Ctrl patterns Mugiwara",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag13.json",
-      "sha256": "6e79639e666db14ebac68dd329a28ab369caeafd35d4159174fb21ec35318fb2",
-      "size": 10563
+      "file": "./sources/aroki.ctrl5.json",
+      "sha256": "f830e33d46e83772ff0d293127685352e4b8078e4be976af18a18ef9f3afd32e",
+      "size": 43117
     },
     {
-      "id": "aroki.mugimag14",
-      "name": "Mugiwara N",
+      "id": "aroki.ctrl6",
+      "name": "Ctrl patterns Franime",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag14.json",
-      "sha256": "22e3a7350731b373a68dc3a37414b036b87295b5c9b1f14a3b1178e99752a64d",
-      "size": 14172
+      "file": "./sources/aroki.ctrl6.json",
+      "sha256": "9d40d0ba22afa5a6b9bef230167f6252bc36537a72bb892255d2eefac2e349d3",
+      "size": 42255
     },
     {
-      "id": "aroki.franimfr9",
-      "name": "Franime I",
+      "id": "aroki.mugimag20",
+      "name": "Mugiwara P",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.franimfr9.json",
-      "sha256": "fdbeadf9d9e5ece9bd500bb56f5459118382ab14768f4a9c2bc05482c26d35af",
-      "size": 10153
+      "file": "./sources/aroki.mugimag20.json",
+      "sha256": "4b45f21b98d252f397b2cb8f38932e876e37673a659b46f34f1c1ba382be1aee",
+      "size": 23672
     },
     {
-      "id": "aroki.franimfr10",
-      "name": "Franime J",
+      "id": "aroki.mugimag21",
+      "name": "Mugiwara S",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.franimfr10.json",
-      "sha256": "4c299cf8dd37b1e59a5ba0b2f0c4452c414d80fbe30ebadb66693e20d2dfb51c",
-      "size": 9642
+      "file": "./sources/aroki.mugimag21.json",
+      "sha256": "8d5063887d5ad68eb8e7a1a55cdc96f3f9727dcaa6a96e560f696b92b52d596a",
+      "size": 43112
     },
     {
-      "id": "aroki.franimfr11",
-      "name": "Franime K",
+      "id": "aroki.franimfr20",
+      "name": "Franime N",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.franimfr11.json",
-      "sha256": "74852e1c26525e3305b4f6f3c33bdbafabc67b8df565d4aff122a3d41d0c681e",
-      "size": 5376
+      "file": "./sources/aroki.franimfr20.json",
+      "sha256": "77b270f6667fcacc46cd74078c96d96ebfc4e2640a82d473854a196a7dfe1e7c",
+      "size": 18911
     },
     {
-      "id": "aroki.franimfr12",
-      "name": "Franime L",
+      "id": "aroki.franimfr21",
+      "name": "Franime T",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.franimfr12.json",
-      "sha256": "d43e6ed634b8a01734cb3ae9c0335bb238148c6409fea081eb0d40a344a57af8",
-      "size": 6840
-    },
-    {
-      "id": "aroki.franimfr13",
-      "name": "Franime M",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "./sources/aroki.franimfr13.json",
-      "sha256": "c49bc7f4051cd3275f8e8996b76cda47ec7ddd7c024718580aec3f3c5db677f1",
-      "size": 9783
-    },
-    {
-      "id": "aroki.ctrl1",
-      "name": "Ctrl AniKage",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "./sources/aroki.ctrl1.json",
-      "sha256": "99fc8ee245beb040a6aa9338a0ed0ef6bfdb3e3efa81c03cfc3f2377e4e4fc0e",
-      "size": 42142
+      "file": "./sources/aroki.franimfr21.json",
+      "sha256": "5aa55565e8cce6d1678a7c3bfcfdf7ca61f49875604b03cb58d89968fd0057d8",
+      "size": 42289
     }
   ],
   "preferences": {
-    "file": "./preferences.json",
+    "file": "./sources/preferences.json",
     "sha256": "6a0bd5e975d1ab1fdaf8251a79c725ba1216e83e2bb05bea741f27cc807d6a41"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr13",
-  "name": "Franime M",
+  "id": "aroki.franimfr20",
+  "name": "Franime N",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -26,6 +26,10 @@
       "Accept": "application/json",
       "Origin": "{origin.api}",
       "Referer": "{origin.api}/"
+    },
+    "play": {
+      "Origin": "{origin.site}",
+      "Referer": "{origin.site}/"
     }
   },
   "lists": [
@@ -58,7 +62,8 @@
     "epTitle": "^Episode [0-9]+$"
   },
   "messages": {
-    "noUnits": "{name} n'a pas renvoye de liste d'episodes."
+    "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
+    "notOffered": "La lecture video n'est pas disponible sur {name} dans ce format."
   },
   "operations": {
     "search": {
@@ -82,7 +87,7 @@
             },
             "page[limit]": "20"
           },
-          "headers": "api",
+          "headers": "play",
           "expect": "json",
           "mime": [
             "application/vnd.api+json",
@@ -358,6 +363,15 @@
             ]
           },
           "poster": "$title.poster",
+          "backdrop": {
+            "pipe": [
+              "$title.poster",
+              [
+                "keep-if",
+                "art"
+              ]
+            ]
+          },
           "description": {
             "first": [
               {
@@ -410,23 +424,366 @@
           }
         }
       }
+    },
+    "resolve": {
+      "steps": [
+        {
+          "do": "request",
+          "as": "data",
+          "origin": "site",
+          "path": "/api/media/anime/{title.locator}/episodes/{loc.n}/sources",
+          "query": {
+            "provider": "koto",
+            "lang": "{loc.audio}",
+            "refresh": {
+              "value": "1",
+              "when": "$refresh"
+            },
+            "server": {
+              "value": "{server}",
+              "when": "$server"
+            }
+          },
+          "headers": "api",
+          "expect": "json"
+        },
+        {
+          "do": "select",
+          "as": "sources",
+          "from": "$data",
+          "rows": "/sources",
+          "limit": 12
+        },
+        {
+          "do": "rows",
+          "from": "$sources",
+          "as": "urls",
+          "value": {
+            "first": [
+              {
+                "pipe": [
+                  "$row.url",
+                  [
+                    "keep-if",
+                    "absolute"
+                  ]
+                ]
+              },
+              {
+                "pipe": [
+                  "$row.url",
+                  [
+                    "drop-if",
+                    "schemeLike"
+                  ],
+                  [
+                    "group",
+                    "relative",
+                    1
+                  ],
+                  [
+                    "prefix",
+                    "https://og.bakayaro.live/"
+                  ]
+                ]
+              }
+            ]
+          },
+          "where": [
+            {
+              "equals": [
+                "$row.isM3U8",
+                false
+              ],
+              "not": true
+            },
+            {
+              "type": [
+                "$row.url",
+                "string"
+              ]
+            },
+            {
+              "contains": [
+                "$row.url",
+                "#"
+              ],
+              "not": true
+            }
+          ]
+        },
+        {
+          "do": "select",
+          "as": "tracks",
+          "from": "$data",
+          "rows": "/subtitles",
+          "limit": 16
+        },
+        {
+          "do": "rows",
+          "from": "$tracks",
+          "as": "subs",
+          "fields": {
+            "url": {
+              "first": [
+                {
+                  "pipe": [
+                    "$row.file",
+                    [
+                      "keep-if",
+                      "absolute"
+                    ]
+                  ]
+                },
+                {
+                  "pipe": [
+                    "$row.file",
+                    [
+                      "drop-if",
+                      "schemeLike"
+                    ],
+                    [
+                      "group",
+                      "relative",
+                      1
+                    ],
+                    [
+                      "prefix",
+                      "https://og.bakayaro.live/"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "language": {
+              "first": [
+                {
+                  "pipe": [
+                    {
+                      "pipe": [
+                        "$row.label",
+                        [
+                          "slice",
+                          0,
+                          192
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      64
+                    ]
+                  ]
+                },
+                {
+                  "pipe": [
+                    {
+                      "pipe": [
+                        "$row.srclang",
+                        [
+                          "slice",
+                          0,
+                          90
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      30
+                    ]
+                  ]
+                },
+                {
+                  "pipe": [
+                    {
+                      "pipe": [
+                        "$row.language",
+                        [
+                          "slice",
+                          0,
+                          90
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      30
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          "where": [
+            {
+              "any": [
+                {
+                  "type": [
+                    "$row.kind",
+                    "missing"
+                  ]
+                },
+                {
+                  "type": [
+                    "$row.kind",
+                    "null"
+                  ]
+                },
+                {
+                  "in": [
+                    "$row.kind",
+                    [
+                      false,
+                      0,
+                      ""
+                    ]
+                  ]
+                },
+                {
+                  "in": [
+                    "$row.kind",
+                    [
+                      "captions",
+                      "subtitles"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": [
+                "$row.file",
+                "string"
+              ]
+            },
+            {
+              "contains": [
+                "$row.file",
+                "#"
+              ],
+              "not": true
+            }
+          ]
+        }
+      ],
+      "emit": {
+        "urls": "$urls",
+        "hls": true,
+        "headers": "play",
+        "subtitles": "$subs",
+        "always": [
+          "subtitles"
+        ]
+      }
     }
   },
   "strategy": {
     "variants": [
       {
         "key": "sub",
-        "label": "VOSTFR",
-        "count": "$voCount",
+        "label": "Sub",
+        "count": "$info.anime.subCount",
         "default": "all"
       },
       {
         "key": "dub",
-        "label": "VF",
-        "count": "$vfCount",
+        "label": "Dub",
+        "count": "$info.anime.dubCount",
         "default": 0
       }
-    ]
+    ],
+    "servers": {
+      "learn": "$data.mirrors",
+      "served": "$data.sources.0.quality",
+      "alternates": 1
+    }
   },
   "tables": {
     "listOf": {
