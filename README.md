@@ -31,8 +31,9 @@ Le fichier `registry/importable.json` fait la même chose, avec des chemins rela
 
 ### Limites connues
 
-- **Mugiwara** : la fiche suit la saison la plus récente de la série. Les épisodes sont listés, mais la lecture vidéo n'est pas prise en charge : les lecteurs `ansembed` / `uqload` demandent du JavaScript.
+- **Mugiwara** : la fiche lit la saison indiquée par le résultat choisi (base + saison). Les épisodes sont listés, mais la lecture vidéo n'est pas prise en charge : les lecteurs `ansembed` / `uqload` demandent du JavaScript.
 - **Franime** : la lecture vidéo demande un déchiffrement JavaScript (`watch2`) que le format Shionami n'accepte pas. Aucun flux n'est renvoyé.
+- **Contrôle de l'app** : une opération (`details` par exemple) ne doit pas dépasser 24 étapes. Au-delà, l'app affiche « Failed a safety check ».
 
 ## Structure
 

@@ -18,9 +18,9 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugiwa28",
+      "id": "series.mugiwara",
       "engine": "series",
-      "name": "Mugiwara 1",
+      "name": "Mugiwara",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "hosts": [
@@ -30,86 +30,18 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugiwa29",
+      "id": "series.franime",
       "engine": "series",
-      "name": "Mugiwara 2",
+      "name": "Franime",
       "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
+      "source": "https://kitsu.io",
       "hosts": [
-        "static.mugiwara-no-streaming.com",
-        "*.mugiwara-no-streaming.com"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugiwa30",
-      "engine": "series",
-      "name": "Mugiwara 3",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "hosts": [
-        "static.mugiwara-no-streaming.com",
-        "*.mugiwara-no-streaming.com"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugiwa31",
-      "engine": "series",
-      "name": "Mugiwara 4",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "hosts": [
-        "static.mugiwara-no-streaming.com",
-        "*.mugiwara-no-streaming.com"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugiwa32",
-      "engine": "series",
-      "name": "Mugiwara 5",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "hosts": [
-        "static.mugiwara-no-streaming.com",
-        "*.mugiwara-no-streaming.com"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugiwa33",
-      "engine": "series",
-      "name": "Mugiwara 6",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "hosts": [
-        "static.mugiwara-no-streaming.com",
-        "*.mugiwara-no-streaming.com"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugiwa34",
-      "engine": "series",
-      "name": "Mugiwara 7",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "hosts": [
-        "static.mugiwara-no-streaming.com",
-        "*.mugiwara-no-streaming.com"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.mugiwa35",
-      "engine": "series",
-      "name": "Mugiwara 8",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "hosts": [
-        "static.mugiwara-no-streaming.com",
-        "*.mugiwara-no-streaming.com"
+        "api.franime.fr",
+        "*.franime.fr",
+        "*.kitsu.io",
+        "*.kitsu.app",
+        "kitsu.io",
+        "media.kitsu.io"
       ],
       "version": "1.0.0"
     }
@@ -138,92 +70,26 @@
       "size": 14148
     },
     {
-      "id": "aroki.mugiwa28",
-      "name": "Mugiwara 1",
+      "id": "series.mugiwara",
+      "name": "Mugiwara",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "../sources/aroki.mugiwa28.json",
-      "sha256": "0275bc58b0737c4910fa38d51104bfad3ae1c4c2fb963abf67464ae960e4a084",
-      "size": 22415
+      "file": "../sources/series.mugiwara.json",
+      "sha256": "060eae3a4c19c09eeeaf37927ad022e7aaa74f77673b9ead1ff528abf22ffd57",
+      "size": 22416
     },
     {
-      "id": "aroki.mugiwa29",
-      "name": "Mugiwara 2",
+      "id": "series.franime",
+      "name": "Franime",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "../sources/aroki.mugiwa29.json",
-      "sha256": "b473059326b5792e235c1ffb2b777907bd1ca8869adee7e68be69fff148bd64b",
-      "size": 22407
-    },
-    {
-      "id": "aroki.mugiwa30",
-      "name": "Mugiwara 3",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/aroki.mugiwa30.json",
-      "sha256": "8921c41f429621c906db6328fb83da04e5b0c7ce436b3629866eb2f1eb351941",
-      "size": 22409
-    },
-    {
-      "id": "aroki.mugiwa31",
-      "name": "Mugiwara 4",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/aroki.mugiwa31.json",
-      "sha256": "7ef6f4f6d921774ca834f79375d14b4a11c8e8dfd55160eb603b1954ef438a7e",
-      "size": 22412
-    },
-    {
-      "id": "aroki.mugiwa32",
-      "name": "Mugiwara 5",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/aroki.mugiwa32.json",
-      "sha256": "b586c9dde164da972a468eae52a43e3ea3705ae3135348e4ebc5a56e94ec17ca",
-      "size": 22702
-    },
-    {
-      "id": "aroki.mugiwa33",
-      "name": "Mugiwara 6",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/aroki.mugiwa33.json",
-      "sha256": "d799d8c8ed5ad17f7f7af1864bf534ab61e418f60bbf7c0217f7eef20677687e",
-      "size": 22797
-    },
-    {
-      "id": "aroki.mugiwa34",
-      "name": "Mugiwara 7",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/aroki.mugiwa34.json",
-      "sha256": "6e1bde2b05a218e0422e2be336d7b89f5397f85016f2fcc5936967e552df42c7",
-      "size": 22607
-    },
-    {
-      "id": "aroki.mugiwa35",
-      "name": "Mugiwara 8",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "../sources/aroki.mugiwa35.json",
-      "sha256": "5a1e90d0232fd50fa4f443ec756f421db72bfdff705be90cbd614f524e392ca6",
-      "size": 8660
+      "file": "../sources/series.franime.json",
+      "sha256": "4c35dfdca7a71ae512842604e6684609270f145fd0644f20452ab0e1097b11cc",
+      "size": 19151
     }
   ],
   "preferences": {

@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa29",
-  "name": "Mugiwara 2",
+  "id": "series.mugiwara",
+  "name": "Mugiwara",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -299,14 +299,6 @@
           "group": 1
         },
         {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$raw"
-            }
-          ]
-        },
-        {
           "do": "select",
           "as": "segs",
           "from": "$raw",
@@ -499,6 +491,13 @@
               "length"
             ]
           }
+        },
+        {
+          "do": "select",
+          "as": "carte",
+          "from": "$body",
+          "match": "carteEsc",
+          "group": 1
         },
         {
           "do": "select",
