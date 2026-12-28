@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa27",
-  "name": "Mugiwara 8",
+  "id": "aroki.mugiwa30",
+  "name": "Mugiwara 3",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -331,6 +331,14 @@
           ]
         },
         {
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$parts"
+            }
+          ]
+        },
+        {
           "do": "set",
           "as": "seg",
           "value": {
@@ -491,13 +499,6 @@
               "length"
             ]
           }
-        },
-        {
-          "do": "select",
-          "as": "carte",
-          "from": "$body",
-          "match": "carteEsc",
-          "group": 1
         },
         {
           "do": "select",

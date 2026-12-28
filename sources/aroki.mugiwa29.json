@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa22",
-  "name": "Mugiwara 3",
+  "id": "aroki.mugiwa29",
+  "name": "Mugiwara 2",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -252,29 +252,6 @@
     "details": {
       "steps": [
         {
-          "do": "request",
-          "as": "data",
-          "origin": "site",
-          "path": "/api/recently-added",
-          "headers": "api",
-          "expect": "json"
-        },
-        {
-          "do": "select",
-          "as": "items",
-          "from": "$data",
-          "rows": "/items"
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$items"
-            }
-          ],
-          "message": "noUnits"
-        },
-        {
           "do": "select",
           "as": "base",
           "from": "$title.locator",
@@ -315,23 +292,107 @@
           }
         },
         {
+          "do": "select",
+          "as": "raw",
+          "from": "$body",
+          "match": "seasonsRaw",
+          "group": 1
+        },
+        {
           "do": "require",
           "that": [
             {
-              "nonEmpty": "$body"
+              "nonEmpty": "$raw"
             }
           ]
         },
         {
+          "do": "select",
+          "as": "segs",
+          "from": "$raw",
+          "split": "},{\\\"id\\\":\\\""
+        },
+        {
           "do": "rows",
-          "from": "$items",
+          "from": "$segs",
+          "as": "parts",
+          "fields": {
+            "id": {
+              "pipe": [
+                "$row",
+                [
+                  "group",
+                  "idHead",
+                  1
+                ]
+              ]
+            },
+            "seg": "$row"
+          },
+          "where": [
+            {
+              "equals": [
+                "$out.id",
+                "$season"
+              ]
+            }
+          ]
+        },
+        {
+          "do": "set",
+          "as": "seg",
+          "value": {
+            "pipe": [
+              "$parts",
+              [
+                "pointer",
+                "/0/seg"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "select",
+          "as": "simage",
+          "from": "$seg",
+          "match": "imageEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "epLimit",
+          "from": "$seg",
+          "match": "countEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "langStr",
+          "from": "$seg",
+          "match": "langEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "namesRaw",
+          "from": "$body",
+          "match": "namesEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "tokens",
+          "from": "$namesRaw",
+          "split": ","
+        },
+        {
+          "do": "rows",
+          "from": "$tokens",
           "as": "units",
           "fields": {
             "number": {
               "pipe": [
-                {
-                  "template": "{index1}"
-                },
+                "$index1",
                 "number"
               ]
             },
@@ -339,7 +400,7 @@
               "first": [
                 {
                   "pipe": [
-                    "$row.animeName",
+                    "$row.title",
                     "trim",
                     [
                       "slice",
@@ -357,28 +418,65 @@
           "where": [
             {
               "nonEmpty": "$out.number"
+            },
+            {
+              "any": [
+                {
+                  "nonEmpty": "$epLimit",
+                  "not": true
+                },
+                {
+                  "lte": [
+                    "$out.number",
+                    "$epLimit"
+                  ]
+                }
+              ]
             }
           ]
         },
         {
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$units"
+            }
+          ],
+          "message": "noUnits"
+        },
+        {
           "do": "rows",
-          "from": "$items",
+          "from": "$units",
           "as": "subRows",
-          "value": "$row.slug",
+          "value": "$row.number",
           "where": [
             {
-              "nonEmpty": "$row.slug"
+              "any": [
+                {
+                  "nonEmpty": "$langStr",
+                  "not": true
+                },
+                {
+                  "matches": [
+                    "$langStr",
+                    "hasVostfr"
+                  ]
+                }
+              ]
             }
           ]
         },
         {
           "do": "rows",
-          "from": "$items",
+          "from": "$units",
           "as": "dubRows",
-          "value": "$row.slug",
+          "value": "$row.number",
           "where": [
             {
-              "nonEmpty": "$row.slug"
+              "matches": [
+                "$langStr",
+                "hasVf"
+              ]
             }
           ]
         },
@@ -401,6 +499,13 @@
               "length"
             ]
           }
+        },
+        {
+          "do": "select",
+          "as": "desc",
+          "from": "$body",
+          "match": "synopsisEsc",
+          "group": 1
         }
       ],
       "emit": {
@@ -419,19 +524,14 @@
             ]
           },
           "description": {
-            "first": [
-              {
-                "pipe": [
-                  "$title.description",
-                  "trim",
-                  [
-                    "slice",
-                    0,
-                    300
-                  ]
-                ]
-              },
-              "Anime"
+            "pipe": [
+              "$desc",
+              "trim",
+              [
+                "slice",
+                0,
+                1200
+              ]
             ]
           },
           "genres": {

@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa21",
-  "name": "Mugiwara 2",
+  "id": "aroki.mugiwa28",
+  "name": "Mugiwara 1",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -252,53 +252,139 @@
     "details": {
       "steps": [
         {
-          "do": "request",
-          "as": "data",
-          "origin": "site",
-          "path": "/api/recently-added",
-          "headers": "api",
-          "expect": "json"
+          "do": "select",
+          "as": "base",
+          "from": "$title.locator",
+          "match": "locatorParts",
+          "group": 1
         },
         {
           "do": "select",
-          "as": "items",
-          "from": "$data",
-          "rows": "/items"
+          "as": "season",
+          "from": "$title.locator",
+          "match": "locatorParts",
+          "group": 2
         },
         {
           "do": "require",
           "that": [
             {
-              "nonEmpty": "$items"
+              "nonEmpty": "$base"
+            },
+            {
+              "nonEmpty": "$season"
             }
+          ]
+        },
+        {
+          "do": "request",
+          "as": "body",
+          "origin": "site",
+          "path": "/catalogue/{base}",
+          "headers": "api",
+          "expect": "html",
+          "mime": [
+            "text/html"
           ],
-          "message": "noUnits"
+          "maxBytes": 8388608,
+          "check": {
+            "base": "baseKey"
+          }
         },
         {
-          "do": "set",
-          "as": "base",
-          "value": "demo"
+          "do": "select",
+          "as": "raw",
+          "from": "$body",
+          "match": "seasonsRaw",
+          "group": 1
         },
         {
-          "do": "set",
-          "as": "simage",
-          "value": "cover.jpg"
-        },
-        {
-          "do": "set",
-          "as": "carte",
-          "value": "banner.jpg"
+          "do": "select",
+          "as": "segs",
+          "from": "$raw",
+          "split": "},{\\\"id\\\":\\\""
         },
         {
           "do": "rows",
-          "from": "$items",
+          "from": "$segs",
+          "as": "parts",
+          "fields": {
+            "id": {
+              "pipe": [
+                "$row",
+                [
+                  "group",
+                  "idHead",
+                  1
+                ]
+              ]
+            },
+            "seg": "$row"
+          },
+          "where": [
+            {
+              "equals": [
+                "$out.id",
+                "$season"
+              ]
+            }
+          ]
+        },
+        {
+          "do": "set",
+          "as": "seg",
+          "value": {
+            "pipe": [
+              "$parts",
+              [
+                "pointer",
+                "/0/seg"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "select",
+          "as": "simage",
+          "from": "$seg",
+          "match": "imageEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "epLimit",
+          "from": "$seg",
+          "match": "countEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "langStr",
+          "from": "$seg",
+          "match": "langEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "namesRaw",
+          "from": "$body",
+          "match": "namesEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "tokens",
+          "from": "$namesRaw",
+          "split": ","
+        },
+        {
+          "do": "rows",
+          "from": "$tokens",
           "as": "units",
           "fields": {
             "number": {
               "pipe": [
-                {
-                  "template": "{index1}"
-                },
+                "$index1",
                 "number"
               ]
             },
@@ -306,7 +392,7 @@
               "first": [
                 {
                   "pipe": [
-                    "$row.animeName",
+                    "$row.title",
                     "trim",
                     [
                       "slice",
@@ -324,28 +410,65 @@
           "where": [
             {
               "nonEmpty": "$out.number"
+            },
+            {
+              "any": [
+                {
+                  "nonEmpty": "$epLimit",
+                  "not": true
+                },
+                {
+                  "lte": [
+                    "$out.number",
+                    "$epLimit"
+                  ]
+                }
+              ]
             }
           ]
         },
         {
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$units"
+            }
+          ],
+          "message": "noUnits"
+        },
+        {
           "do": "rows",
-          "from": "$items",
+          "from": "$units",
           "as": "subRows",
-          "value": "$row.slug",
+          "value": "$row.number",
           "where": [
             {
-              "nonEmpty": "$row.slug"
+              "any": [
+                {
+                  "nonEmpty": "$langStr",
+                  "not": true
+                },
+                {
+                  "matches": [
+                    "$langStr",
+                    "hasVostfr"
+                  ]
+                }
+              ]
             }
           ]
         },
         {
           "do": "rows",
-          "from": "$items",
+          "from": "$units",
           "as": "dubRows",
-          "value": "$row.slug",
+          "value": "$row.number",
           "where": [
             {
-              "nonEmpty": "$row.slug"
+              "matches": [
+                "$langStr",
+                "hasVf"
+              ]
             }
           ]
         },
@@ -368,6 +491,20 @@
               "length"
             ]
           }
+        },
+        {
+          "do": "select",
+          "as": "sname",
+          "from": "$seg",
+          "match": "nameEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "desc",
+          "from": "$body",
+          "match": "synopsisEsc",
+          "group": 1
         }
       ],
       "emit": {
@@ -375,35 +512,10 @@
         "title": {
           "locator": "$title.locator",
           "title": "$title.title",
-          "poster": {
-            "first": [
-              {
-                "pipe": [
-                  {
-                    "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{simage}"
-                  },
-                  [
-                    "keep-if",
-                    "art"
-                  ]
-                ]
-              },
-              {
-                "pipe": [
-                  "$title.poster",
-                  [
-                    "keep-if",
-                    "art"
-                  ]
-                ]
-              }
-            ]
-          },
+          "poster": "$title.poster",
           "backdrop": {
             "pipe": [
-              {
-                "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{carte}"
-              },
+              "$title.poster",
               [
                 "keep-if",
                 "art"
@@ -411,19 +523,14 @@
             ]
           },
           "description": {
-            "first": [
-              {
-                "pipe": [
-                  "$title.description",
-                  "trim",
-                  [
-                    "slice",
-                    0,
-                    300
-                  ]
-                ]
-              },
-              "Anime"
+            "pipe": [
+              "$desc",
+              "trim",
+              [
+                "slice",
+                0,
+                1200
+              ]
             ]
           },
           "genres": {

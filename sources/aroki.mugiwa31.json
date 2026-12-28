@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa26",
-  "name": "Mugiwara 7",
+  "id": "aroki.mugiwa31",
+  "name": "Mugiwara 4",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -299,14 +299,6 @@
           "group": 1
         },
         {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$raw"
-            }
-          ]
-        },
-        {
           "do": "select",
           "as": "segs",
           "from": "$raw",
@@ -339,14 +331,6 @@
           ]
         },
         {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$parts"
-            }
-          ]
-        },
-        {
           "do": "set",
           "as": "seg",
           "value": {
@@ -358,13 +342,6 @@
               ]
             ]
           }
-        },
-        {
-          "do": "select",
-          "as": "sname",
-          "from": "$seg",
-          "match": "nameEsc",
-          "group": 1
         },
         {
           "do": "select",
@@ -474,7 +451,18 @@
           "value": "$row.number",
           "where": [
             {
-              "nonEmpty": "$row.number"
+              "any": [
+                {
+                  "nonEmpty": "$langStr",
+                  "not": true
+                },
+                {
+                  "matches": [
+                    "$langStr",
+                    "hasVostfr"
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -485,7 +473,10 @@
           "value": "$row.number",
           "where": [
             {
-              "nonEmpty": "$row.number"
+              "matches": [
+                "$langStr",
+                "hasVf"
+              ]
             }
           ]
         },
@@ -508,13 +499,6 @@
               "length"
             ]
           }
-        },
-        {
-          "do": "select",
-          "as": "carte",
-          "from": "$body",
-          "match": "carteEsc",
-          "group": 1
         },
         {
           "do": "select",

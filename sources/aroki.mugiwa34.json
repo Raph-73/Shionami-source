@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa25",
-  "name": "Mugiwara 6",
+  "id": "aroki.mugiwa34",
+  "name": "Mugiwara 7",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -299,14 +299,6 @@
           "group": 1
         },
         {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$raw"
-            }
-          ]
-        },
-        {
           "do": "select",
           "as": "segs",
           "from": "$raw",
@@ -339,14 +331,6 @@
           ]
         },
         {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$parts"
-            }
-          ]
-        },
-        {
           "do": "set",
           "as": "seg",
           "value": {
@@ -358,13 +342,6 @@
               ]
             ]
           }
-        },
-        {
-          "do": "select",
-          "as": "sname",
-          "from": "$seg",
-          "match": "nameEsc",
-          "group": 1
         },
         {
           "do": "select",
@@ -395,14 +372,6 @@
           "group": 1
         },
         {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$namesRaw"
-            }
-          ]
-        },
-        {
           "do": "select",
           "as": "tokens",
           "from": "$namesRaw",
@@ -415,9 +384,7 @@
           "fields": {
             "number": {
               "pipe": [
-                {
-                  "template": "{index1}"
-                },
+                "$index1",
                 "number"
               ]
             },
@@ -443,6 +410,20 @@
           "where": [
             {
               "nonEmpty": "$out.number"
+            },
+            {
+              "any": [
+                {
+                  "nonEmpty": "$epLimit",
+                  "not": true
+                },
+                {
+                  "lte": [
+                    "$out.number",
+                    "$epLimit"
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -524,6 +505,16 @@
           "from": "$body",
           "match": "synopsisEsc",
           "group": 1
+        },
+        {
+          "do": "set",
+          "as": "pad1",
+          "value": "$desc"
+        },
+        {
+          "do": "set",
+          "as": "pad2",
+          "value": "$desc"
         }
       ],
       "emit": {
