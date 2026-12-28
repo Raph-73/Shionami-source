@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr20",
-  "name": "Franime N",
+  "id": "aroki.franimfr22",
+  "name": "Franime U",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -68,50 +68,144 @@
   "operations": {
     "search": {
       "query": {
-        "max": 120
+        "max": 150
       },
       "steps": [
         {
           "do": "request",
           "as": "data",
           "origin": "site",
-          "path": "/api/edge/anime",
+          "path": "/api/media/anime/browse",
           "query": {
-            "filter[text]": {
+            "format": {
+              "value": "MOVIE",
+              "when": "$list.film"
+            },
+            "q": {
               "value": "{query}",
               "when": "$query"
             },
             "sort": {
-              "value": "-userCount",
+              "value": "TRENDING_DESC",
               "unless": "$query"
             },
-            "page[limit]": "20"
+            "page": "{page}"
           },
-          "headers": "play",
-          "expect": "json",
-          "mime": [
-            "application/vnd.api+json",
-            "application/json"
-          ],
-          "maxBytes": 4194304
+          "headers": "api",
+          "expect": "json"
+        },
+        {
+          "do": "require",
+          "message": "wrongEdition",
+          "that": [
+            {
+              "type": [
+                "$data.data",
+                "array"
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "pipe": [
+                    "$data.data",
+                    "length"
+                  ]
+                },
+                250
+              ]
+            },
+            {
+              "any": [
+                {
+                  "type": [
+                    "$data.page",
+                    "missing"
+                  ]
+                },
+                {
+                  "equals": [
+                    {
+                      "pipe": [
+                        "$data.page",
+                        "number"
+                      ]
+                    },
+                    {
+                      "pipe": [
+                        "$page",
+                        "number"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "do": "select",
           "as": "items",
           "from": "$data",
-          "rows": "/data"
+          "rows": "/data",
+          "limit": 250
         },
         {
           "do": "rows",
           "from": "$items",
           "as": "titles",
           "fields": {
-            "locator": "$row.id",
+            "locator": "$row.slug",
+            "list": {
+              "pipe": [
+                "$row.format",
+                [
+                  "lookup",
+                  "listOf"
+                ]
+              ]
+            },
             "title": {
               "first": [
                 {
                   "pipe": [
-                    "$row.attributes.titles.en",
+                    {
+                      "pipe": [
+                        "$row.title.english",
+                        [
+                          "slice",
+                          0,
+                          600
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
                     "trim",
                     [
                       "slice",
@@ -122,7 +216,90 @@
                 },
                 {
                   "pipe": [
-                    "$row.attributes.canonicalTitle",
+                    {
+                      "pipe": [
+                        "$row.title.userPreferred",
+                        [
+                          "slice",
+                          0,
+                          600
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      200
+                    ]
+                  ]
+                },
+                {
+                  "pipe": [
+                    {
+                      "pipe": [
+                        "$row.title.romaji",
+                        [
+                          "slice",
+                          0,
+                          600
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
                     "trim",
                     [
                       "slice",
@@ -137,13 +314,7 @@
               "first": [
                 {
                   "pipe": [
-                    "$row.attributes.posterImage.large",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      400
-                    ],
+                    "$row.coverImage.extraLarge",
                     [
                       "keep-if",
                       "art"
@@ -152,13 +323,16 @@
                 },
                 {
                   "pipe": [
-                    "$row.attributes.posterImage.medium",
-                    "trim",
+                    "$row.coverImage.large",
                     [
-                      "slice",
-                      0,
-                      400
-                    ],
+                      "keep-if",
+                      "art"
+                    ]
+                  ]
+                },
+                {
+                  "pipe": [
+                    "$row.coverImage.medium",
                     [
                       "keep-if",
                       "art"
@@ -167,38 +341,147 @@
                 }
               ]
             },
+            "backdrop": {
+              "pipe": [
+                "$row.bannerImage",
+                [
+                  "keep-if",
+                  "art"
+                ]
+              ]
+            },
             "description": {
               "first": [
                 {
                   "pipe": [
-                    "$row.attributes.synopsis",
+                    {
+                      "pipe": [
+                        "$row.malDescription",
+                        [
+                          "slice",
+                          0,
+                          6900
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
                     "trim",
                     [
                       "slice",
                       0,
-                      300
+                      2300
                     ]
                   ]
                 },
-                "Anime"
+                {
+                  "pipe": [
+                    {
+                      "pipe": [
+                        "$row.description",
+                        [
+                          "slice",
+                          0,
+                          6900
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      2300
+                    ]
+                  ]
+                }
               ]
-            }
+            },
+            "genres": {
+              "pipe": [
+                "$row.genres",
+                [
+                  "slice",
+                  0,
+                  12
+                ]
+              ]
+            },
+            "year": "$row.year",
+            "catalogueId": "$row.anilistId",
+            "credit": "$name"
           },
           "where": [
             {
-              "nonEmpty": "$out.locator"
+              "type": [
+                "$row.slug",
+                "string"
+              ]
             },
             {
-              "matches": [
-                "$out.locator",
-                "slug"
+              "equals": [
+                "$row.isAdult",
+                false
               ]
             },
             {
               "nonEmpty": "$out.title"
+            },
+            {
+              "nonEmpty": "$out.poster"
             }
-          ],
-          "unique": "locator"
+          ]
         }
       ],
       "emit": {
