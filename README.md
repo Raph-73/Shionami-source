@@ -26,12 +26,12 @@ Le fichier `registry/importable.json` fait la même chose, avec des chemins rela
 |---|---|---|---|
 | Poseidon Scans | https://poseidon-scans.net | `pages` | Manga complet : accueil, recherche, fiche, chapitres, pages |
 | Sushi Scan | https://sushiscan.net | `pages` | Manga complet : accueil, recherche, fiche, chapitres, pages |
-| Mugiwara | https://www.mugiwara-no-streaming.com | `series` | Accueil, recherche, fiche et liste des épisodes. Pas de lecture vidéo |
+| Mugiwara | https://www.mugiwara-no-streaming.com | `series` | Accueil, recherche, fiche, épisodes et lecture vidéo (HLS) |
 | Franime | https://franime.fr | `series` | Accueil et recherche (via Kitsu). Fiche via `api.franime.fr`. Pas de lecture vidéo |
 
 ### Limites connues
 
-- **Mugiwara** : la fiche lit la saison indiquée par le résultat choisi (base + saison). Les épisodes sont listés, mais la lecture vidéo n'est pas prise en charge : les lecteurs `ansembed` / `uqload` demandent du JavaScript.
+- **Mugiwara** : la fiche lit la saison indiquée par le résultat choisi (base + saison). La lecture passe par le lecteur `ansembed` du site, qui donne un flux HLS (`*.vmptp.online`, `*.vmpx.online`). Les autres lecteurs (`uqload`, `caseyseemavoid`) demandent du JavaScript et ne sont pas utilisés. Quelques vieux épisodes ont un lien `ansembed` mort côté site (par exemple One Piece VOSTFR épisodes 1 et 2) : l'app affiche alors « La lecture video n'est pas disponible ».
 - **Franime** : la lecture vidéo demande un déchiffrement JavaScript (`watch2`) que le format Shionami n'accepte pas. Aucun flux n'est renvoyé.
 - **Contrôle de l'app** : une opération (`details` par exemple) ne doit pas dépasser 24 étapes. Au-delà, l'app affiche « Failed a safety check ».
 
