@@ -1,6 +1,6 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franim4",
+  "id": "aroki.franim8",
   "name": "Franime 1",
   "version": "2.0.0",
   "kind": "anime",
@@ -54,7 +54,7 @@
     "episodeKey": "^(?<audio>sub|dub):(?<n>(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?)$",
     "episodeNumber": "^(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?$",
     "art": {
-      "re": "^https://(?:[a-z0-9-]+\\.)?(?:kitsu\\.io|kitsu\\.app|franime\\.fr)/[^\\s\\\\]{1,2026}$",
+      "re": "^https://s4\\.anilist\\.co/[^\\s\\\\]{1,2026}$|^https://artworks\\.thetvdb\\.com/[^\\s\\\\]{1,2019}$",
       "flags": "i"
     },
     "absolute": "^https://",
@@ -97,12 +97,7 @@
             "page[limit]": "20"
           },
           "headers": "play",
-          "expect": "json",
-          "mime": [
-            "application/vnd.api+json",
-            "application/json"
-          ],
-          "maxBytes": 4194304
+          "expect": "json"
         },
         {
           "do": "select",
@@ -222,11 +217,7 @@
           "origin": "api",
           "path": "/api/anime-by-id/{title.locator}",
           "headers": "api",
-          "expect": "json",
-          "mime": [
-            "application/json"
-          ],
-          "maxBytes": 4194304
+          "expect": "json"
         },
         {
           "do": "require",
@@ -240,10 +231,23 @@
           ]
         },
         {
+          "do": "set",
+          "as": "season",
+          "value": {
+            "pipe": [
+              "$data",
+              [
+                "pointer",
+                "/data/saisons/0"
+              ]
+            ]
+          }
+        },
+        {
           "do": "select",
           "as": "eps",
-          "from": "$data",
-          "rows": "/data/saisons/0/episodes"
+          "from": "$season",
+          "rows": "/episodes"
         },
         {
           "do": "select",

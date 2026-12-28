@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa4",
-  "name": "Mugiwara 1",
+  "id": "aroki.mugiwa11",
+  "name": "Mugiwara 4",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -347,17 +347,17 @@
           ]
         },
         {
-          "do": "select",
+          "do": "set",
           "as": "seg",
-          "from": "$parts",
-          "rows": "/0/seg"
-        },
-        {
-          "do": "select",
-          "as": "sname",
-          "from": "$seg",
-          "match": "nameEsc",
-          "group": 1
+          "value": {
+            "pipe": [
+              "$parts",
+              [
+                "pointer",
+                "/0/seg"
+              ]
+            ]
+          }
         },
         {
           "do": "select",
@@ -408,9 +408,7 @@
           "fields": {
             "number": {
               "pipe": [
-                {
-                  "template": "{index1}"
-                },
+                "$index1",
                 "number"
               ]
             },
@@ -497,26 +495,6 @@
               ]
             }
           ]
-        },
-        {
-          "do": "set",
-          "as": "subCount",
-          "value": {
-            "pipe": [
-              "$subRows",
-              "length"
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "dubCount",
-          "value": {
-            "pipe": [
-              "$dubRows",
-              "length"
-            ]
-          }
         },
         {
           "do": "select",
