@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa14",
-  "name": "Mugiwara 3",
+  "id": "aroki.mugiwa25",
+  "name": "Mugiwara 6",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -415,7 +415,9 @@
           "fields": {
             "number": {
               "pipe": [
-                "$index1",
+                {
+                  "template": "{index1}"
+                },
                 "number"
               ]
             },
@@ -441,20 +443,6 @@
           "where": [
             {
               "nonEmpty": "$out.number"
-            },
-            {
-              "any": [
-                {
-                  "nonEmpty": "$epLimit",
-                  "not": true
-                },
-                {
-                  "lte": [
-                    "$out.number",
-                    "$epLimit"
-                  ]
-                }
-              ]
             }
           ]
         },
@@ -543,35 +531,10 @@
         "title": {
           "locator": "$title.locator",
           "title": "$title.title",
-          "poster": {
-            "first": [
-              {
-                "pipe": [
-                  {
-                    "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{simage}"
-                  },
-                  [
-                    "keep-if",
-                    "art"
-                  ]
-                ]
-              },
-              {
-                "pipe": [
-                  "$title.poster",
-                  [
-                    "keep-if",
-                    "art"
-                  ]
-                ]
-              }
-            ]
-          },
+          "poster": "$title.poster",
           "backdrop": {
             "pipe": [
-              {
-                "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{carte}"
-              },
+              "$title.poster",
               [
                 "keep-if",
                 "art"
@@ -594,7 +557,6 @@
               "Anime"
             ]
           },
-          "year": "$title.year",
           "catalogueId": "$title.catalogueId",
           "credit": "$name"
         },
@@ -969,6 +931,27 @@
     "film": {
       "movie:1": "Film",
       "*": ""
+    }
+  },
+  "strategy": {
+    "variants": [
+      {
+        "key": "sub",
+        "label": "Sub",
+        "count": "$subCount",
+        "default": "all"
+      },
+      {
+        "key": "dub",
+        "label": "Dub",
+        "count": "$dubCount",
+        "default": 0
+      }
+    ],
+    "servers": {
+      "learn": "$data.mirrors",
+      "served": "$data.sources.0.quality",
+      "alternates": 1
     }
   }
 }

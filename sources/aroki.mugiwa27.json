@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa12",
-  "name": "Mugiwara 1",
+  "id": "aroki.mugiwa27",
+  "name": "Mugiwara 8",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -299,14 +299,6 @@
           "group": 1
         },
         {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$raw"
-            }
-          ]
-        },
-        {
           "do": "select",
           "as": "segs",
           "from": "$raw",
@@ -339,14 +331,6 @@
           ]
         },
         {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$parts"
-            }
-          ]
-        },
-        {
           "do": "set",
           "as": "seg",
           "value": {
@@ -358,13 +342,6 @@
               ]
             ]
           }
-        },
-        {
-          "do": "select",
-          "as": "sname",
-          "from": "$seg",
-          "match": "nameEsc",
-          "group": 1
         },
         {
           "do": "select",
@@ -393,14 +370,6 @@
           "from": "$body",
           "match": "namesEsc",
           "group": 1
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$namesRaw"
-            }
-          ]
         },
         {
           "do": "select",
@@ -543,35 +512,10 @@
         "title": {
           "locator": "$title.locator",
           "title": "$title.title",
-          "poster": {
-            "first": [
-              {
-                "pipe": [
-                  {
-                    "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{simage}"
-                  },
-                  [
-                    "keep-if",
-                    "art"
-                  ]
-                ]
-              },
-              {
-                "pipe": [
-                  "$title.poster",
-                  [
-                    "keep-if",
-                    "art"
-                  ]
-                ]
-              }
-            ]
-          },
+          "poster": "$title.poster",
           "backdrop": {
             "pipe": [
-              {
-                "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{carte}"
-              },
+              "$title.poster",
               [
                 "keep-if",
                 "art"
@@ -594,7 +538,6 @@
               "Anime"
             ]
           },
-          "year": "$title.year",
           "catalogueId": "$title.catalogueId",
           "credit": "$name"
         },

@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiwa13",
-  "name": "Mugiwara 2",
+  "id": "aroki.mugiwa23",
+  "name": "Mugiwara 4",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -252,6 +252,29 @@
     "details": {
       "steps": [
         {
+          "do": "request",
+          "as": "data",
+          "origin": "site",
+          "path": "/api/recently-added",
+          "headers": "api",
+          "expect": "json"
+        },
+        {
+          "do": "select",
+          "as": "items",
+          "from": "$data",
+          "rows": "/items"
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$items"
+            }
+          ],
+          "message": "noUnits"
+        },
+        {
           "do": "select",
           "as": "base",
           "from": "$title.locator",
@@ -277,19 +300,9 @@
           ]
         },
         {
-          "do": "request",
+          "do": "set",
           "as": "body",
-          "origin": "site",
-          "path": "/catalogue/{base}",
-          "headers": "api",
-          "expect": "html",
-          "mime": [
-            "text/html"
-          ],
-          "maxBytes": 8388608,
-          "check": {
-            "base": "baseKey"
-          }
+          "value": "\\\"saisons\\\":[{\\\"id\\\":\\\"1\\\",\\\"name\\\":\\\"Saison 1\\\"}],\\\"portrait\\\""
         },
         {
           "do": "select",
@@ -360,62 +373,15 @@
           }
         },
         {
-          "do": "select",
-          "as": "sname",
-          "from": "$seg",
-          "match": "nameEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "simage",
-          "from": "$seg",
-          "match": "imageEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "epLimit",
-          "from": "$seg",
-          "match": "countEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "langStr",
-          "from": "$seg",
-          "match": "langEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "namesRaw",
-          "from": "$body",
-          "match": "namesEsc",
-          "group": 1
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$namesRaw"
-            }
-          ]
-        },
-        {
-          "do": "select",
-          "as": "tokens",
-          "from": "$namesRaw",
-          "split": ","
-        },
-        {
           "do": "rows",
-          "from": "$tokens",
+          "from": "$items",
           "as": "units",
           "fields": {
             "number": {
               "pipe": [
-                "$index1",
+                {
+                  "template": "{index1}"
+                },
                 "number"
               ]
             },
@@ -423,7 +389,7 @@
               "first": [
                 {
                   "pipe": [
-                    "$row.title",
+                    "$row.animeName",
                     "trim",
                     [
                       "slice",
@@ -441,65 +407,28 @@
           "where": [
             {
               "nonEmpty": "$out.number"
-            },
-            {
-              "any": [
-                {
-                  "nonEmpty": "$epLimit",
-                  "not": true
-                },
-                {
-                  "lte": [
-                    "$out.number",
-                    "$epLimit"
-                  ]
-                }
-              ]
             }
           ]
         },
         {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$units"
-            }
-          ],
-          "message": "noUnits"
-        },
-        {
           "do": "rows",
-          "from": "$units",
+          "from": "$items",
           "as": "subRows",
-          "value": "$row.number",
+          "value": "$row.slug",
           "where": [
             {
-              "any": [
-                {
-                  "nonEmpty": "$langStr",
-                  "not": true
-                },
-                {
-                  "matches": [
-                    "$langStr",
-                    "hasVostfr"
-                  ]
-                }
-              ]
+              "nonEmpty": "$row.slug"
             }
           ]
         },
         {
           "do": "rows",
-          "from": "$units",
+          "from": "$items",
           "as": "dubRows",
-          "value": "$row.number",
+          "value": "$row.slug",
           "where": [
             {
-              "matches": [
-                "$langStr",
-                "hasVf"
-              ]
+              "nonEmpty": "$row.slug"
             }
           ]
         },
@@ -522,20 +451,6 @@
               "length"
             ]
           }
-        },
-        {
-          "do": "select",
-          "as": "carte",
-          "from": "$body",
-          "match": "carteEsc",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "desc",
-          "from": "$body",
-          "match": "synopsisEsc",
-          "group": 1
         }
       ],
       "emit": {
@@ -543,35 +458,10 @@
         "title": {
           "locator": "$title.locator",
           "title": "$title.title",
-          "poster": {
-            "first": [
-              {
-                "pipe": [
-                  {
-                    "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{simage}"
-                  },
-                  [
-                    "keep-if",
-                    "art"
-                  ]
-                ]
-              },
-              {
-                "pipe": [
-                  "$title.poster",
-                  [
-                    "keep-if",
-                    "art"
-                  ]
-                ]
-              }
-            ]
-          },
+          "poster": "$title.poster",
           "backdrop": {
             "pipe": [
-              {
-                "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{carte}"
-              },
+              "$title.poster",
               [
                 "keep-if",
                 "art"
@@ -579,14 +469,19 @@
             ]
           },
           "description": {
-            "pipe": [
-              "$desc",
-              "trim",
-              [
-                "slice",
-                0,
-                1200
-              ]
+            "first": [
+              {
+                "pipe": [
+                  "$title.description",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    300
+                  ]
+                ]
+              },
+              "Anime"
             ]
           },
           "genres": {
