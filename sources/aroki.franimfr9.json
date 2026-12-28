@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr8",
-  "name": "Franime H",
+  "id": "aroki.franimfr9",
+  "name": "Franime I",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -424,35 +424,6 @@
           }
         }
       }
-    },
-    "resolve": {
-      "steps": [
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$loc.n"
-            }
-          ],
-          "message": "notOffered"
-        },
-        {
-          "do": "set",
-          "as": "urls",
-          "value": {
-            "pipe": [
-              {
-                "list": []
-              }
-            ]
-          }
-        }
-      ],
-      "emit": {
-        "urls": "$urls",
-        "hls": false,
-        "headers": "play"
-      }
     }
   },
   "strategy": {
@@ -470,5 +441,15 @@
         "default": 0
       }
     ]
+  },
+  "tables": {
+    "listOf": {
+      "MOVIE": ".movies",
+      "*": ""
+    },
+    "film": {
+      "movie:1": "Film",
+      "*": ""
+    }
   }
 }

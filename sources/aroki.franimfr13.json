@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr4",
-  "name": "Franime D",
+  "id": "aroki.franimfr13",
+  "name": "Franime M",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -26,10 +26,6 @@
       "Accept": "application/json",
       "Origin": "{origin.api}",
       "Referer": "{origin.api}/"
-    },
-    "play": {
-      "Accept": "application/vnd.api+json",
-      "Referer": "{origin.site}/"
     }
   },
   "lists": [
@@ -62,8 +58,7 @@
     "epTitle": "^Episode [0-9]+$"
   },
   "messages": {
-    "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
-    "notOffered": "La lecture video n'est pas disponible sur {name} dans ce format."
+    "noUnits": "{name} n'a pas renvoye de liste d'episodes."
   },
   "operations": {
     "search": {
@@ -87,7 +82,7 @@
             },
             "page[limit]": "20"
           },
-          "headers": "play",
+          "headers": "api",
           "expect": "json",
           "mime": [
             "application/vnd.api+json",
@@ -363,15 +358,6 @@
             ]
           },
           "poster": "$title.poster",
-          "backdrop": {
-            "pipe": [
-              "$title.poster",
-              [
-                "keep-if",
-                "art"
-              ]
-            ]
-          },
           "description": {
             "first": [
               {
@@ -441,5 +427,15 @@
         "default": 0
       }
     ]
+  },
+  "tables": {
+    "listOf": {
+      "MOVIE": ".movies",
+      "*": ""
+    },
+    "film": {
+      "movie:1": "Film",
+      "*": ""
+    }
   }
 }

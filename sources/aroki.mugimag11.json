@@ -1,16 +1,15 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugimag7",
-  "name": "Mugiwara G",
+  "id": "aroki.mugimag11",
+  "name": "Mugiwara K",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
-    "site": "https://www.mugiwara-no-streaming.com",
-    "img": "https://static.mugiwara-no-streaming.com"
+    "site": "https://www.mugiwara-no-streaming.com"
   },
   "mediaHosts": [
-    "mugiwara-no-streaming.com",
+    "static.mugiwara-no-streaming.com",
     "*.mugiwara-no-streaming.com"
   ],
   "limits": {
@@ -21,10 +20,6 @@
   "headers": {
     "api": {
       "Accept": "application/json",
-      "Origin": "{origin.site}",
-      "Referer": "{origin.site}/"
-    },
-    "play": {
       "Origin": "{origin.site}",
       "Referer": "{origin.site}/"
     }
@@ -74,8 +69,7 @@
     "baseKey": "^[a-z0-9][a-z0-9-]{0,120}$"
   },
   "messages": {
-    "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
-    "notOffered": "La lecture video n'est pas disponible sur {name} pour cet episode."
+    "noUnits": "{name} n'a pas renvoye de liste d'episodes."
   },
   "operations": {
     "search": {
@@ -200,7 +194,7 @@
                   ]
                 },
                 {
-                  "template": "{origin.img}/Animes/{out.base}/{row.affiche}"
+                  "template": "https://static.mugiwara-no-streaming.com/Animes/{out.base}/{row.affiche}"
                 }
               ]
             },
@@ -547,7 +541,7 @@
               {
                 "pipe": [
                   {
-                    "template": "{origin.img}/Animes/{base}/{simage}"
+                    "template": "https://static.mugiwara-no-streaming.com/Animes/{base}/{simage}"
                   },
                   [
                     "keep-if",
@@ -564,17 +558,6 @@
                   ]
                 ]
               }
-            ]
-          },
-          "backdrop": {
-            "pipe": [
-              {
-                "template": "{origin.img}/Animes/{base}/{carte}"
-              },
-              [
-                "keep-if",
-                "art"
-              ]
             ]
           },
           "description": {

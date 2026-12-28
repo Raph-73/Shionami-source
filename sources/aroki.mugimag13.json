@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugimag9",
-  "name": "Mugiwara I",
+  "id": "aroki.mugimag13",
+  "name": "Mugiwara M",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -78,181 +78,6 @@
     "notOffered": "La lecture video n'est pas disponible sur {name} pour cet episode."
   },
   "operations": {
-    "search": {
-      "query": {
-        "max": 120
-      },
-      "steps": [
-        {
-          "do": "set",
-          "as": "nav",
-          "value": {
-            "template": "/api/search"
-          },
-          "when": "$query"
-        },
-        {
-          "do": "set",
-          "as": "nav",
-          "value": {
-            "template": "/api/recently-added"
-          },
-          "unless": "$query"
-        },
-        {
-          "do": "request",
-          "as": "data",
-          "origin": "site",
-          "path": "{nav}",
-          "query": {
-            "q": {
-              "value": "{query}",
-              "when": "$query"
-            }
-          },
-          "headers": "api",
-          "expect": "json"
-        },
-        {
-          "do": "select",
-          "as": "items",
-          "from": "$data",
-          "rows": "/results",
-          "when": "$query"
-        },
-        {
-          "do": "select",
-          "as": "items",
-          "from": "$data",
-          "rows": "/items",
-          "unless": "$query"
-        },
-        {
-          "do": "rows",
-          "from": "$items",
-          "as": "titles",
-          "fields": {
-            "base": {
-              "first": [
-                "$row.animeSlug",
-                "$row.slug"
-              ]
-            },
-            "season": {
-              "pipe": [
-                {
-                  "first": [
-                    "$row.saisonId",
-                    {
-                      "pipe": [
-                        "$row.redirect",
-                        [
-                          "group",
-                          "seasonTail",
-                          1
-                        ]
-                      ]
-                    },
-                    "1"
-                  ]
-                },
-                "trim"
-              ]
-            },
-            "locator": {
-              "template": "{out.base}-s{out.season}"
-            },
-            "title": {
-              "first": [
-                {
-                  "pipe": [
-                    "$row.animeName",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      200
-                    ]
-                  ]
-                },
-                {
-                  "pipe": [
-                    "$row.anime",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      200
-                    ]
-                  ]
-                }
-              ]
-            },
-            "poster": {
-              "first": [
-                {
-                  "pipe": [
-                    "$row.affiche",
-                    [
-                      "keep-if",
-                      "absolute"
-                    ]
-                  ]
-                },
-                {
-                  "template": "{origin.img}/Animes/{out.base}/{row.affiche}"
-                }
-              ]
-            },
-            "description": {
-              "first": [
-                {
-                  "pipe": [
-                    "$row.description",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      200
-                    ]
-                  ]
-                },
-                {
-                  "template": "Anime"
-                }
-              ]
-            }
-          },
-          "where": [
-            {
-              "nonEmpty": "$out.locator"
-            },
-            {
-              "matches": [
-                "$out.locator",
-                "slug"
-              ]
-            },
-            {
-              "nonEmpty": "$out.title"
-            },
-            {
-              "matches": [
-                "$out.poster",
-                "art"
-              ]
-            },
-            {
-              "nonEmpty": "$out.season"
-            }
-          ],
-          "unique": "locator"
-        }
-      ],
-      "emit": {
-        "cards": "$titles"
-      }
-    },
     "details": {
       "steps": [
         {
@@ -619,51 +444,16 @@
           }
         }
       }
-    },
-    "resolve": {
-      "steps": [
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$loc.n"
-            }
-          ],
-          "message": "notOffered"
-        },
-        {
-          "do": "set",
-          "as": "urls",
-          "value": {
-            "pipe": [
-              {
-                "list": []
-              }
-            ]
-          }
-        }
-      ],
-      "emit": {
-        "urls": "$urls",
-        "hls": false,
-        "headers": "play"
-      }
     }
   },
-  "strategy": {
-    "variants": [
-      {
-        "key": "sub",
-        "label": "VOSTFR",
-        "count": "$subCount",
-        "default": "all"
-      },
-      {
-        "key": "dub",
-        "label": "VF",
-        "count": "$dubCount",
-        "default": 0
-      }
-    ]
+  "tables": {
+    "listOf": {
+      "MOVIE": ".movies",
+      "*": ""
+    },
+    "film": {
+      "movie:1": "Film",
+      "*": ""
+    }
   }
 }

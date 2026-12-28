@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr6",
-  "name": "Franime F",
+  "id": "aroki.franimfr12",
+  "name": "Franime L",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -10,10 +10,11 @@
     "api": "https://api.franime.fr"
   },
   "mediaHosts": [
-    "kitsu.io",
+    "media.kitsu.io",
     "*.kitsu.io",
     "*.kitsu.app",
-    "*.franime.fr"
+    "*.franime.fr",
+    "api.franime.fr"
   ],
   "limits": {
     "timeoutMs": 12000,
@@ -53,7 +54,7 @@
     "episodeKey": "^(?<audio>sub|dub):(?<n>(?:0|[1-9][0-9]{0,4})(?:\\.[0-9]{1,2})?)$",
     "episodeNumber": "^(?:0|[1-9][0-9]{0,4})(?:\\.[0-9]{1,2})?$",
     "art": {
-      "re": "^https://[a-z0-9-]+\\.(?:kitsu\\.io|kitsu\\.app|franime\\.fr)/[^\\s\\\\]{1,2026}$|^https://(?:kitsu\\.io|franime\\.fr)/[^\\s\\\\]{1,2026}$",
+      "re": "^https://(?:[a-z0-9-]+\\.)*(?:kitsu\\.io|kitsu\\.app|franime\\.fr)/[^\\s\\\\]{1,2026}$",
       "flags": "i"
     },
     "absolute": "^https://",
@@ -65,145 +66,6 @@
     "notOffered": "La lecture video n'est pas disponible sur {name} dans ce format."
   },
   "operations": {
-    "search": {
-      "query": {
-        "max": 120
-      },
-      "steps": [
-        {
-          "do": "request",
-          "as": "data",
-          "origin": "site",
-          "path": "/api/edge/anime",
-          "query": {
-            "filter[text]": {
-              "value": "{query}",
-              "when": "$query"
-            },
-            "sort": {
-              "value": "-userCount",
-              "unless": "$query"
-            },
-            "page[limit]": "20"
-          },
-          "headers": "play",
-          "expect": "json",
-          "mime": [
-            "application/vnd.api+json",
-            "application/json"
-          ],
-          "maxBytes": 4194304
-        },
-        {
-          "do": "select",
-          "as": "items",
-          "from": "$data",
-          "rows": "/data"
-        },
-        {
-          "do": "rows",
-          "from": "$items",
-          "as": "titles",
-          "fields": {
-            "locator": "$row.id",
-            "title": {
-              "first": [
-                {
-                  "pipe": [
-                    "$row.attributes.titles.en",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      200
-                    ]
-                  ]
-                },
-                {
-                  "pipe": [
-                    "$row.attributes.canonicalTitle",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      200
-                    ]
-                  ]
-                }
-              ]
-            },
-            "poster": {
-              "first": [
-                {
-                  "pipe": [
-                    "$row.attributes.posterImage.large",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      400
-                    ],
-                    [
-                      "keep-if",
-                      "art"
-                    ]
-                  ]
-                },
-                {
-                  "pipe": [
-                    "$row.attributes.posterImage.medium",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      400
-                    ],
-                    [
-                      "keep-if",
-                      "art"
-                    ]
-                  ]
-                }
-              ]
-            },
-            "description": {
-              "first": [
-                {
-                  "pipe": [
-                    "$row.attributes.synopsis",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      300
-                    ]
-                  ]
-                },
-                "Anime"
-              ]
-            }
-          },
-          "where": [
-            {
-              "nonEmpty": "$out.locator"
-            },
-            {
-              "matches": [
-                "$out.locator",
-                "slug"
-              ]
-            },
-            {
-              "nonEmpty": "$out.title"
-            }
-          ],
-          "unique": "locator"
-        }
-      ],
-      "emit": {
-        "cards": "$titles"
-      }
-    },
     "details": {
       "steps": [
         {
@@ -440,5 +302,15 @@
         "default": 0
       }
     ]
+  },
+  "tables": {
+    "listOf": {
+      "MOVIE": ".movies",
+      "*": ""
+    },
+    "film": {
+      "movie:1": "Film",
+      "*": ""
+    }
   }
 }

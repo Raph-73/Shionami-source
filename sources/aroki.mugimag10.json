@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugimag8",
-  "name": "Mugiwara H",
+  "id": "aroki.mugimag10",
+  "name": "Mugiwara J",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -442,9 +442,17 @@
               "nonEmpty": "$out.number"
             },
             {
-              "lte": [
-                "$out.number",
-                2000
+              "any": [
+                {
+                  "nonEmpty": "$epLimit",
+                  "not": true
+                },
+                {
+                  "lte": [
+                    "$out.number",
+                    "$epLimit"
+                  ]
+                }
               ]
             }
           ]
@@ -462,7 +470,23 @@
           "do": "rows",
           "from": "$units",
           "as": "subRows",
-          "value": "$row.number"
+          "value": "$row.number",
+          "where": [
+            {
+              "any": [
+                {
+                  "nonEmpty": "$langStr",
+                  "not": true
+                },
+                {
+                  "matches": [
+                    "$langStr",
+                    "hasVostfr"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "do": "rows",
@@ -595,6 +619,16 @@
           }
         }
       }
+    }
+  },
+  "tables": {
+    "listOf": {
+      "MOVIE": ".movies",
+      "*": ""
+    },
+    "film": {
+      "movie:1": "Film",
+      "*": ""
     }
   }
 }

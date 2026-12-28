@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr7",
-  "name": "Franime G",
+  "id": "aroki.franimfr11",
+  "name": "Franime K",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -54,7 +54,7 @@
     "episodeKey": "^(?<audio>sub|dub):(?<n>(?:0|[1-9][0-9]{0,4})(?:\\.[0-9]{1,2})?)$",
     "episodeNumber": "^(?:0|[1-9][0-9]{0,4})(?:\\.[0-9]{1,2})?$",
     "art": {
-      "re": "^https://[a-z0-9-]+\\.(?:kitsu\\.io|kitsu\\.app|franime\\.fr)/[^\\s\\\\]{1,2026}$|^https://(?:kitsu\\.io|franime\\.fr)/[^\\s\\\\]{1,2026}$",
+      "re": "^https://(?:[a-z0-9-]+\\.)*(?:kitsu\\.io|kitsu\\.app|franime\\.fr)/[^\\s\\\\]{1,2026}$",
       "flags": "i"
     },
     "absolute": "^https://",
@@ -204,226 +204,6 @@
       "emit": {
         "cards": "$titles"
       }
-    },
-    "details": {
-      "steps": [
-        {
-          "do": "request",
-          "as": "data",
-          "origin": "api",
-          "path": "/api/anime-by-id/{title.locator}",
-          "headers": "api",
-          "expect": "json",
-          "mime": [
-            "application/json"
-          ],
-          "maxBytes": 4194304
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$data.data"
-            },
-            {
-              "nonEmpty": "$data.data.id"
-            }
-          ]
-        },
-        {
-          "do": "select",
-          "as": "eps",
-          "from": "$data",
-          "rows": "/data/saisons/0/episodes"
-        },
-        {
-          "do": "select",
-          "as": "genres",
-          "from": "$data",
-          "rows": "/data/themes"
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$eps"
-            }
-          ],
-          "message": "noUnits"
-        },
-        {
-          "do": "rows",
-          "from": "$eps",
-          "as": "units",
-          "fields": {
-            "number": {
-              "pipe": [
-                {
-                  "template": "{index1}"
-                },
-                "number"
-              ]
-            },
-            "title": {
-              "first": [
-                {
-                  "pipe": [
-                    "$row.title",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      120
-                    ],
-                    [
-                      "drop-if",
-                      "epTitle"
-                    ]
-                  ]
-                },
-                {
-                  "template": "Episode {index1}"
-                }
-              ]
-            }
-          },
-          "where": [
-            {
-              "nonEmpty": "$out.number"
-            },
-            {
-              "lte": [
-                "$out.number",
-                2000
-              ]
-            }
-          ]
-        },
-        {
-          "do": "rows",
-          "from": "$eps",
-          "as": "voEps",
-          "value": "$row.title",
-          "where": [
-            {
-              "nonEmpty": "$row.lang.vo.lecteurs"
-            }
-          ]
-        },
-        {
-          "do": "rows",
-          "from": "$eps",
-          "as": "vfEps",
-          "value": "$row.title",
-          "where": [
-            {
-              "nonEmpty": "$row.lang.vf.lecteurs"
-            }
-          ]
-        },
-        {
-          "do": "set",
-          "as": "voCount",
-          "value": {
-            "pipe": [
-              "$voEps",
-              "length"
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "vfCount",
-          "value": {
-            "pipe": [
-              "$vfEps",
-              "length"
-            ]
-          }
-        }
-      ],
-      "emit": {
-        "base": "fresh",
-        "title": {
-          "locator": "$title.locator",
-          "title": {
-            "first": [
-              {
-                "pipe": [
-                  "$data.data.titles.fr",
-                  "trim",
-                  [
-                    "slice",
-                    0,
-                    200
-                  ]
-                ]
-              },
-              "$title.title"
-            ]
-          },
-          "poster": "$title.poster",
-          "backdrop": {
-            "pipe": [
-              "$title.poster",
-              [
-                "keep-if",
-                "art"
-              ]
-            ]
-          },
-          "description": {
-            "first": [
-              {
-                "pipe": [
-                  "$data.data.description",
-                  "trim",
-                  [
-                    "slice",
-                    0,
-                    1200
-                  ]
-                ]
-              },
-              "Anime"
-            ]
-          },
-          "genres": {
-            "pipe": [
-              "$genres",
-              [
-                "slice",
-                0,
-                12
-              ]
-            ]
-          },
-          "catalogueId": "$title.catalogueId",
-          "credit": "$name"
-        },
-        "units": {
-          "from": "$units",
-          "number": "$row.number",
-          "title": {
-            "first": [
-              {
-                "pipe": [
-                  "$row.title",
-                  "trim",
-                  [
-                    "slice",
-                    0,
-                    120
-                  ]
-                ]
-              },
-              {
-                "template": "Episode {row.number}"
-              }
-            ]
-          }
-        }
-      }
     }
   },
   "strategy": {
@@ -441,5 +221,15 @@
         "default": 0
       }
     ]
+  },
+  "tables": {
+    "listOf": {
+      "MOVIE": ".movies",
+      "*": ""
+    },
+    "film": {
+      "movie:1": "Film",
+      "*": ""
+    }
   }
 }
