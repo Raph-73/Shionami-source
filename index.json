@@ -18,65 +18,49 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugimag22",
+      "id": "aroki.mugiwa1",
       "engine": "series",
-      "name": "Mugiwara U",
+      "name": "Mugiwara 1",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugimag23",
+      "id": "aroki.mugiwa2",
       "engine": "series",
-      "name": "Mugiwara V",
+      "name": "Mugiwara 2",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugimag24",
+      "id": "aroki.mugiwa3",
       "engine": "series",
-      "name": "Mugiwara W",
+      "name": "Mugiwara 3",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugimag25",
+      "id": "aroki.franim1",
       "engine": "series",
-      "name": "Mugiwara X",
-      "kind": "anime",
-      "source": "https://www.mugiwara-no-streaming.com",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.franimfr22",
-      "engine": "series",
-      "name": "Franime U",
+      "name": "Franime 1",
       "kind": "anime",
       "source": "https://kitsu.io",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.franimfr23",
+      "id": "aroki.franim2",
       "engine": "series",
-      "name": "Franime V",
+      "name": "Franime 2",
       "kind": "anime",
       "source": "https://kitsu.io",
       "version": "1.0.0"
     },
     {
-      "id": "aroki.franimfr24",
+      "id": "aroki.franim3",
       "engine": "series",
-      "name": "Franime W",
-      "kind": "anime",
-      "source": "https://kitsu.io",
-      "version": "1.0.0"
-    },
-    {
-      "id": "aroki.franimfr25",
-      "engine": "series",
-      "name": "Franime X",
+      "name": "Franime 3",
       "kind": "anime",
       "source": "https://kitsu.io",
       "version": "1.0.0"
@@ -106,96 +90,74 @@
       "size": 14148
     },
     {
-      "id": "aroki.mugimag22",
-      "name": "Mugiwara U",
+      "id": "aroki.mugiwa1",
+      "name": "Mugiwara 1",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag22.json",
-      "sha256": "2a87eefb5ab59cfdf2ab594e5b4e8e714713bde7495609335413c3693ac46e4e",
-      "size": 30785
+      "file": "./sources/aroki.mugiwa1.json",
+      "sha256": "b18ea367860488eac227ba73b31a1b1391ba9bb292a9112135d1301e0551dd10",
+      "size": 23769
     },
     {
-      "id": "aroki.mugimag23",
-      "name": "Mugiwara V",
+      "id": "aroki.mugiwa2",
+      "name": "Mugiwara 2",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag23.json",
-      "sha256": "55b85fe73fc49bbf6b2b909bb8311dd7cd8c060e5a258976b0adfae9dbd3c34c",
-      "size": 35831
+      "file": "./sources/aroki.mugiwa2.json",
+      "sha256": "867d1b9feae1b77adcbd5dfe6c95d4b28573ecc690ec335387ad91749b8a09a9",
+      "size": 23749
     },
     {
-      "id": "aroki.mugimag24",
-      "name": "Mugiwara W",
+      "id": "aroki.mugiwa3",
+      "name": "Mugiwara 3",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag24.json",
-      "sha256": "d59b30e342f777cf0da3af6a5d3987b419a9144aca5c29eeb2ab839e96cf3b30",
-      "size": 21645
+      "file": "./sources/aroki.mugiwa3.json",
+      "sha256": "d18e645bfd3e615a3637d95e0e3345cbb9d92703d5236ba560b4c93774c3235d",
+      "size": 15523
     },
     {
-      "id": "aroki.mugimag25",
-      "name": "Mugiwara X",
+      "id": "aroki.franim1",
+      "name": "Franime 1",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.mugimag25.json",
-      "sha256": "0603fd0e03c46fefa9aace062778393548838d2602d977ada89d354153f82ea1",
-      "size": 23158
+      "file": "./sources/aroki.franim1.json",
+      "sha256": "7e9dce14deb55396cb0fc0ef1be06714e32aea2da0a33a80a2023b38c08cf6ba",
+      "size": 19107
     },
     {
-      "id": "aroki.franimfr22",
-      "name": "Franime U",
+      "id": "aroki.franim2",
+      "name": "Franime 2",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.franimfr22.json",
-      "sha256": "8bb0912e4d00f1bad0106476cc058cd927e5ffa7532fdabcd92a4d50a24f42d4",
-      "size": 26774
+      "file": "./sources/aroki.franim2.json",
+      "sha256": "94c2eaeff25c18054a39efac08400a5d4b82b8430104152b3ab38ee90e6c7f31",
+      "size": 19085
     },
     {
-      "id": "aroki.franimfr23",
-      "name": "Franime V",
+      "id": "aroki.franim3",
+      "name": "Franime 3",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.0.0",
       "channel": "stable",
-      "file": "./sources/aroki.franimfr23.json",
-      "sha256": "e360b59d12023366364ed15a658653266cfaf3898d5fac6a0de7acd070653a57",
-      "size": 34203
-    },
-    {
-      "id": "aroki.franimfr24",
-      "name": "Franime W",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "./sources/aroki.franimfr24.json",
-      "sha256": "fa037e4dded0df203900503135cd3c7080863f92c74e0c00309951506a15322c",
-      "size": 18712
-    },
-    {
-      "id": "aroki.franimfr25",
-      "name": "Franime X",
-      "kind": "anime",
-      "format": "Series & films",
-      "version": "2.0.0",
-      "channel": "stable",
-      "file": "./sources/aroki.franimfr25.json",
-      "sha256": "cc8ad3f347129114a5e1842ec8053072e84167653096369f0efe11aa6e52c9d5",
-      "size": 17528
+      "file": "./sources/aroki.franim3.json",
+      "sha256": "41c2e7beb8c996283773afbd04ab966f3a345575a5e4920bf7d7ff9fcba0fbb2",
+      "size": 10859
     }
   ],
   "preferences": {
-    "file": "./sources/preferences.json",
+    "file": "./preferences.json",
     "sha256": "6a0bd5e975d1ab1fdaf8251a79c725ba1216e83e2bb05bea741f27cc807d6a41"
   }
 }

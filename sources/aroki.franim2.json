@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr24",
-  "name": "Franime W",
+  "id": "aroki.franim2",
+  "name": "Franime 2",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -59,7 +59,16 @@
     },
     "absolute": "^https://",
     "badAddress": "[\\\\\\s\\u0000-\\u001f\\u007f]|^[\\s\\S]{2049}",
-    "epTitle": "^Episode [0-9]+$"
+    "epTitle": "^Episode [0-9]+$",
+    "schemeLike": {
+      "re": "^(?:[a-z][a-z0-9+.\\-]*:|//)",
+      "flags": "i"
+    },
+    "plainEpisode": {
+      "re": "^episode [0-9.]+$",
+      "flags": "i"
+    },
+    "relative": "^/?(.*)$"
   },
   "messages": {
     "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
@@ -77,13 +86,20 @@
           "origin": "site",
           "path": "/api/edge/anime",
           "query": {
-            "text": "{query}",
-            "sort": "-userCount",
-            "limit": "20"
+            "filter[text]": {
+              "value": "{query}",
+              "when": "$query"
+            },
+            "sort": {
+              "value": "-userCount",
+              "unless": "$query"
+            },
+            "page[limit]": "20"
           },
-          "headers": "api",
+          "headers": "play",
           "expect": "json",
           "mime": [
+            "application/vnd.api+json",
             "application/json"
           ],
           "maxBytes": 4194304
@@ -761,14 +777,14 @@
     "variants": [
       {
         "key": "sub",
-        "label": "Sub",
-        "count": "$info.anime.subCount",
+        "label": "VOSTFR",
+        "count": "$voCount",
         "default": "all"
       },
       {
         "key": "dub",
-        "label": "Dub",
-        "count": "$info.anime.dubCount",
+        "label": "VF",
+        "count": "$vfCount",
         "default": 0
       }
     ],

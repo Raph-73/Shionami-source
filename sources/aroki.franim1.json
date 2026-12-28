@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.franimfr22",
-  "name": "Franime U",
+  "id": "aroki.franim1",
+  "name": "Franime 1",
   "version": "2.0.0",
   "kind": "anime",
   "format": "Series & films",
@@ -59,7 +59,16 @@
     },
     "absolute": "^https://",
     "badAddress": "[\\\\\\s\\u0000-\\u001f\\u007f]|^[\\s\\S]{2049}",
-    "epTitle": "^Episode [0-9]+$"
+    "epTitle": "^Episode [0-9]+$",
+    "schemeLike": {
+      "re": "^(?:[a-z][a-z0-9+.\\-]*:|//)",
+      "flags": "i"
+    },
+    "plainEpisode": {
+      "re": "^episode [0-9.]+$",
+      "flags": "i"
+    },
+    "relative": "^/?(.*)$"
   },
   "messages": {
     "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
@@ -68,144 +77,50 @@
   "operations": {
     "search": {
       "query": {
-        "max": 150
+        "max": 120
       },
       "steps": [
         {
           "do": "request",
           "as": "data",
           "origin": "site",
-          "path": "/api/media/anime/browse",
+          "path": "/api/edge/anime",
           "query": {
-            "format": {
-              "value": "MOVIE",
-              "when": "$list.film"
-            },
-            "q": {
+            "filter[text]": {
               "value": "{query}",
               "when": "$query"
             },
             "sort": {
-              "value": "TRENDING_DESC",
+              "value": "-userCount",
               "unless": "$query"
             },
-            "page": "{page}"
+            "page[limit]": "20"
           },
-          "headers": "api",
-          "expect": "json"
-        },
-        {
-          "do": "require",
-          "message": "wrongEdition",
-          "that": [
-            {
-              "type": [
-                "$data.data",
-                "array"
-              ]
-            },
-            {
-              "lte": [
-                {
-                  "pipe": [
-                    "$data.data",
-                    "length"
-                  ]
-                },
-                250
-              ]
-            },
-            {
-              "any": [
-                {
-                  "type": [
-                    "$data.page",
-                    "missing"
-                  ]
-                },
-                {
-                  "equals": [
-                    {
-                      "pipe": [
-                        "$data.page",
-                        "number"
-                      ]
-                    },
-                    {
-                      "pipe": [
-                        "$page",
-                        "number"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "headers": "play",
+          "expect": "json",
+          "mime": [
+            "application/vnd.api+json",
+            "application/json"
+          ],
+          "maxBytes": 4194304
         },
         {
           "do": "select",
           "as": "items",
           "from": "$data",
-          "rows": "/data",
-          "limit": 250
+          "rows": "/data"
         },
         {
           "do": "rows",
           "from": "$items",
           "as": "titles",
           "fields": {
-            "locator": "$row.slug",
-            "list": {
-              "pipe": [
-                "$row.format",
-                [
-                  "lookup",
-                  "listOf"
-                ]
-              ]
-            },
+            "locator": "$row.id",
             "title": {
               "first": [
                 {
                   "pipe": [
-                    {
-                      "pipe": [
-                        "$row.title.english",
-                        [
-                          "slice",
-                          0,
-                          600
-                        ],
-                        "strip-tags",
-                        [
-                          "html-unescape",
-                          "amp"
-                        ],
-                        [
-                          "replace",
-                          "&#39;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#x27;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#X27;",
-                          "'"
-                        ]
-                      ]
-                    },
-                    [
-                      "html-unescape",
-                      "quot",
-                      "nbsp"
-                    ],
-                    "control-strip",
-                    "collapse-space",
+                    "$row.attributes.titles.en",
                     "trim",
                     [
                       "slice",
@@ -216,90 +131,7 @@
                 },
                 {
                   "pipe": [
-                    {
-                      "pipe": [
-                        "$row.title.userPreferred",
-                        [
-                          "slice",
-                          0,
-                          600
-                        ],
-                        "strip-tags",
-                        [
-                          "html-unescape",
-                          "amp"
-                        ],
-                        [
-                          "replace",
-                          "&#39;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#x27;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#X27;",
-                          "'"
-                        ]
-                      ]
-                    },
-                    [
-                      "html-unescape",
-                      "quot",
-                      "nbsp"
-                    ],
-                    "control-strip",
-                    "collapse-space",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      200
-                    ]
-                  ]
-                },
-                {
-                  "pipe": [
-                    {
-                      "pipe": [
-                        "$row.title.romaji",
-                        [
-                          "slice",
-                          0,
-                          600
-                        ],
-                        "strip-tags",
-                        [
-                          "html-unescape",
-                          "amp"
-                        ],
-                        [
-                          "replace",
-                          "&#39;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#x27;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#X27;",
-                          "'"
-                        ]
-                      ]
-                    },
-                    [
-                      "html-unescape",
-                      "quot",
-                      "nbsp"
-                    ],
-                    "control-strip",
-                    "collapse-space",
+                    "$row.attributes.canonicalTitle",
                     "trim",
                     [
                       "slice",
@@ -314,7 +146,13 @@
               "first": [
                 {
                   "pipe": [
-                    "$row.coverImage.extraLarge",
+                    "$row.attributes.posterImage.large",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      400
+                    ],
                     [
                       "keep-if",
                       "art"
@@ -323,165 +161,53 @@
                 },
                 {
                   "pipe": [
-                    "$row.coverImage.large",
+                    "$row.attributes.posterImage.medium",
+                    "trim",
                     [
-                      "keep-if",
-                      "art"
-                    ]
-                  ]
-                },
-                {
-                  "pipe": [
-                    "$row.coverImage.medium",
+                      "slice",
+                      0,
+                      400
+                    ],
                     [
                       "keep-if",
                       "art"
                     ]
                   ]
                 }
-              ]
-            },
-            "backdrop": {
-              "pipe": [
-                "$row.bannerImage",
-                [
-                  "keep-if",
-                  "art"
-                ]
               ]
             },
             "description": {
               "first": [
                 {
                   "pipe": [
-                    {
-                      "pipe": [
-                        "$row.malDescription",
-                        [
-                          "slice",
-                          0,
-                          6900
-                        ],
-                        "strip-tags",
-                        [
-                          "html-unescape",
-                          "amp"
-                        ],
-                        [
-                          "replace",
-                          "&#39;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#x27;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#X27;",
-                          "'"
-                        ]
-                      ]
-                    },
-                    [
-                      "html-unescape",
-                      "quot",
-                      "nbsp"
-                    ],
-                    "control-strip",
-                    "collapse-space",
+                    "$row.attributes.synopsis",
                     "trim",
                     [
                       "slice",
                       0,
-                      2300
+                      300
                     ]
                   ]
                 },
-                {
-                  "pipe": [
-                    {
-                      "pipe": [
-                        "$row.description",
-                        [
-                          "slice",
-                          0,
-                          6900
-                        ],
-                        "strip-tags",
-                        [
-                          "html-unescape",
-                          "amp"
-                        ],
-                        [
-                          "replace",
-                          "&#39;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#x27;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#X27;",
-                          "'"
-                        ]
-                      ]
-                    },
-                    [
-                      "html-unescape",
-                      "quot",
-                      "nbsp"
-                    ],
-                    "control-strip",
-                    "collapse-space",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      2300
-                    ]
-                  ]
-                }
+                "Anime"
               ]
-            },
-            "genres": {
-              "pipe": [
-                "$row.genres",
-                [
-                  "slice",
-                  0,
-                  12
-                ]
-              ]
-            },
-            "year": "$row.year",
-            "catalogueId": "$row.anilistId",
-            "credit": "$name"
+            }
           },
           "where": [
             {
-              "type": [
-                "$row.slug",
-                "string"
-              ]
+              "nonEmpty": "$out.locator"
             },
             {
-              "equals": [
-                "$row.isAdult",
-                false
+              "matches": [
+                "$out.locator",
+                "slug"
               ]
             },
             {
               "nonEmpty": "$out.title"
-            },
-            {
-              "nonEmpty": "$out.poster"
             }
-          ]
+          ],
+          "unique": "locator"
         }
       ],
       "emit": {
