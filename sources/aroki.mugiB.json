@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugi7",
-  "name": "Mugiwara 7",
-  "version": "2.1.1",
+  "id": "aroki.mugiB",
+  "name": "Mugiwara B",
+  "version": "2.1.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -905,10 +905,69 @@
           ]
         },
         {
-          "do": "rows",
-          "from": "$urls",
-          "as": "urlsAlt",
-          "value": "$title.title"
+          "do": "select",
+          "as": "base",
+          "from": "$title.locator",
+          "match": "locatorParts",
+          "group": 1
+        },
+        {
+          "do": "select",
+          "as": "season",
+          "from": "$title.locator",
+          "match": "locatorParts",
+          "group": 2
+        },
+        {
+          "do": "set",
+          "as": "isSub",
+          "value": {
+            "pipe": [
+              "$loc.audio",
+              [
+                "lookup",
+                "subOnly"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "request",
+          "as": "seasonPage",
+          "origin": "site",
+          "path": "/catalogue/{base}/episodes/saison{season}",
+          "headers": "api",
+          "expect": "html",
+          "mime": [
+            "text/html"
+          ],
+          "maxBytes": 8388608,
+          "check": {
+            "base": "baseKey",
+            "season": "seasonKey"
+          }
+        },
+        {
+          "do": "set",
+          "as": "langText",
+          "value": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$seasonPage",
+                  "between": [
+                    "\\\"lang\\\":{",
+                    "},\\\"name\\\":"
+                  ]
+                }
+              },
+              [
+                "replace",
+                "\\\"",
+                "\""
+              ]
+            ]
+          }
         }
       ],
       "emit": {

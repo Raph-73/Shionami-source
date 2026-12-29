@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugi8",
-  "name": "Mugiwara 8",
-  "version": "2.1.1",
+  "id": "aroki.mugiD",
+  "name": "Mugiwara D",
+  "version": "2.1.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -905,13 +905,15 @@
           ]
         },
         {
-          "do": "rows",
-          "from": "$urls",
-          "as": "urls",
+          "do": "set",
+          "as": "isSub",
           "value": {
             "pipe": [
-              "$row",
-              "trim"
+              "$loc.audio",
+              [
+                "lookup",
+                "subOnly"
+              ]
             ]
           }
         }

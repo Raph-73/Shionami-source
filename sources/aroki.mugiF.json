@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugi9",
-  "name": "Mugiwara 9",
-  "version": "2.1.1",
+  "id": "aroki.mugiF",
+  "name": "Mugiwara F",
+  "version": "2.1.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -905,19 +905,31 @@
           ]
         },
         {
-          "do": "rows",
-          "from": "$urls",
-          "as": "subsAlt",
-          "value": "$row",
-          "where": [
-            {
-              "equals": [
-                "$row",
-                "$urls.0"
-              ],
-              "not": true
-            }
-          ]
+          "do": "set",
+          "as": "seasonPage",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "langText",
+          "value": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$seasonPage",
+                  "between": [
+                    "\\\"lang\\\":{",
+                    "},\\\"name\\\":"
+                  ]
+                }
+              },
+              [
+                "replace",
+                "\\\"",
+                "\""
+              ]
+            ]
+          }
         }
       ],
       "emit": {

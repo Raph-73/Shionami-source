@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugi1",
-  "name": "Mugiwara 1",
-  "version": "2.1.1",
+  "id": "aroki.mugiE",
+  "name": "Mugiwara E",
+  "version": "2.1.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -919,21 +919,8 @@
           "group": 2
         },
         {
-          "do": "set",
-          "as": "isSub",
-          "value": {
-            "pipe": [
-              "$loc.audio",
-              [
-                "lookup",
-                "subOnly"
-              ]
-            ]
-          }
-        },
-        {
           "do": "request",
-          "as": "page",
+          "as": "seasonPage",
           "origin": "site",
           "path": "/catalogue/{base}/episodes/saison{season}",
           "headers": "api",
@@ -945,28 +932,6 @@
           "check": {
             "base": "baseKey",
             "season": "seasonKey"
-          }
-        },
-        {
-          "do": "set",
-          "as": "langText",
-          "value": {
-            "pipe": [
-              {
-                "select": {
-                  "from": "$page",
-                  "between": [
-                    "\\\"lang\\\":{",
-                    "},\\\"name\\\":"
-                  ]
-                }
-              },
-              [
-                "replace",
-                "\\\"",
-                "\""
-              ]
-            ]
           }
         }
       ],

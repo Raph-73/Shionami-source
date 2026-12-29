@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugi3",
-  "name": "Mugiwara 3",
-  "version": "2.1.1",
+  "id": "aroki.mugiC",
+  "name": "Mugiwara C",
+  "version": "2.1.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -905,15 +905,57 @@
           ]
         },
         {
-          "do": "rows",
-          "from": "$urls",
-          "as": "lists",
+          "do": "set",
+          "as": "isSub",
           "value": {
             "pipe": [
-              "$row",
-              "trim"
+              "$loc.audio",
+              [
+                "lookup",
+                "subOnly"
+              ]
             ]
-          },
+          }
+        },
+        {
+          "do": "set",
+          "as": "langArr",
+          "when": "$isSub",
+          "value": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$data",
+                  "match": "vostfrArr",
+                  "group": 1
+                }
+              },
+              "json-parse"
+            ]
+          }
+        },
+        {
+          "do": "set",
+          "as": "langArr",
+          "unless": "$isSub",
+          "value": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$data",
+                  "match": "vfArr",
+                  "group": 1
+                }
+              },
+              "json-parse"
+            ]
+          }
+        },
+        {
+          "do": "rows",
+          "from": "$langArr",
+          "as": "lists",
+          "value": "$row",
           "where": [
             {
               "matches": [
@@ -931,6 +973,111 @@
             }
           ],
           "limit": 1
+        },
+        {
+          "do": "rows",
+          "from": "$lists.0",
+          "as": "epUrls",
+          "value": "$row",
+          "where": [
+            {
+              "equals": [
+                {
+                  "pipe": [
+                    "$index1",
+                    "number"
+                  ]
+                },
+                {
+                  "pipe": [
+                    "$loc.n",
+                    "number"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "do": "set",
+          "as": "epUrl",
+          "value": "$epUrls.0"
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$epUrl"
+            },
+            {
+              "matches": [
+                "$epUrl",
+                "embedUrl"
+              ]
+            }
+          ],
+          "message": "notOffered"
+        },
+        {
+          "do": "request",
+          "as": "embed",
+          "follow": "$epUrl",
+          "under": "player",
+          "pathPattern": "embedPath",
+          "headers": "api",
+          "expect": "html",
+          "mime": [
+            "text/html"
+          ],
+          "maxBytes": 8388608
+        },
+        {
+          "do": "select",
+          "as": "stream",
+          "from": "$embed",
+          "match": "hlsFile",
+          "group": 1
+        },
+        {
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$stream"
+            },
+            {
+              "matches": [
+                {
+                  "pipe": [
+                    "$stream",
+                    "url-host"
+                  ]
+                },
+                "streamHost"
+              ]
+            }
+          ],
+          "message": "notOffered"
+        },
+        {
+          "do": "rows",
+          "from": "$epUrls",
+          "as": "urls",
+          "value": "$stream"
+        },
+        {
+          "do": "rows",
+          "from": "$epUrls",
+          "as": "subs",
+          "value": "$row",
+          "where": [
+            {
+              "equals": [
+                "$row",
+                "$epUrl"
+              ],
+              "not": true
+            }
+          ]
         }
       ],
       "emit": {
