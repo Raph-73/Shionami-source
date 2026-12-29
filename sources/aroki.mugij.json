@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugig",
-  "name": "Mugiwara G",
-  "version": "2.0.0",
+  "id": "aroki.mugij",
+  "name": "Mugiwara J",
+  "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -751,7 +751,7 @@
           "follow": "$epUrl",
           "under": "player",
           "pathPattern": "embedPath",
-          "headers": "api",
+          "headers": "play",
           "expect": "html",
           "mime": [
             "text/html"

@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugif",
-  "name": "Mugiwara F",
+  "id": "aroki.mugim",
+  "name": "Mugiwara M",
   "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
@@ -506,6 +506,13 @@
         },
         {
           "do": "select",
+          "as": "carte",
+          "from": "$body",
+          "match": "carteEsc",
+          "group": 1
+        },
+        {
+          "do": "select",
           "as": "desc",
           "from": "$body",
           "match": "synopsisEsc",
@@ -698,35 +705,22 @@
           "do": "rows",
           "from": "$lists.0",
           "as": "epUrls",
-          "value": "$row",
-          "where": [
-            {
-              "equals": [
-                {
-                  "pipe": [
-                    "$index1",
-                    "number"
-                  ]
-                },
-                {
-                  "pipe": [
-                    "$loc.n",
-                    "number"
-                  ]
-                }
-              ]
-            }
-          ]
+          "value": "$row"
+        },
+        {
+          "do": "set",
+          "as": "epUrl",
+          "value": "$epUrls.0"
         },
         {
           "do": "require",
           "that": [
             {
-              "nonEmpty": "$epUrls.0"
+              "nonEmpty": "$epUrl"
             },
             {
               "matches": [
-                "$epUrls.0",
+                "$epUrl",
                 "embedUrl"
               ]
             }
@@ -736,7 +730,7 @@
         {
           "do": "request",
           "as": "embed",
-          "follow": "$epUrls.0",
+          "follow": "$epUrl",
           "under": "player",
           "pathPattern": "embedPath",
           "headers": "api",
@@ -788,7 +782,7 @@
             {
               "equals": [
                 "$row",
-                "$epUrls.0"
+                "$epUrl"
               ],
               "not": true
             }
