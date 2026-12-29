@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiv3",
-  "name": "Mugiwara V3",
+  "id": "aroki.mugi3",
+  "name": "Mugiwara 3",
   "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
@@ -905,96 +905,32 @@
           ]
         },
         {
-          "do": "set",
-          "as": "epUrls",
+          "do": "rows",
+          "from": "$urls",
+          "as": "lists",
           "value": {
             "pipe": [
-              {
-                "list": []
-              }
+              "$row",
+              "trim"
             ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "epUrl",
-          "value": "$epUrls.0"
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$epUrl"
-            },
-            {
-              "matches": [
-                "$epUrl",
-                "embedUrl"
-              ]
-            }
-          ],
-          "message": "notOffered"
-        },
-        {
-          "do": "request",
-          "as": "embed",
-          "follow": "$epUrl",
-          "under": "player",
-          "pathPattern": "embedPath",
-          "headers": "api",
-          "expect": "html",
-          "mime": [
-            "text/html"
-          ],
-          "maxBytes": 8388608
-        },
-        {
-          "do": "select",
-          "as": "stream",
-          "from": "$embed",
-          "match": "hlsFile",
-          "group": 1
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$stream"
-            },
+          },
+          "where": [
             {
               "matches": [
                 {
                   "pipe": [
-                    "$stream",
-                    "url-host"
+                    "$row",
+                    [
+                      "join",
+                      "\n"
+                    ]
                   ]
                 },
-                "streamHost"
+                "embedAny"
               ]
             }
           ],
-          "message": "notOffered"
-        },
-        {
-          "do": "rows",
-          "from": "$epUrls",
-          "as": "urls",
-          "value": "$stream"
-        },
-        {
-          "do": "rows",
-          "from": "$epUrls",
-          "as": "subs",
-          "value": "$row",
-          "where": [
-            {
-              "equals": [
-                "$row",
-                "$epUrl"
-              ],
-              "not": true
-            }
-          ]
+          "limit": 1
         }
       ],
       "emit": {

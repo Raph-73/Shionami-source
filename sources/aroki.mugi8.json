@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiv2",
-  "name": "Mugiwara V2",
+  "id": "aroki.mugi8",
+  "name": "Mugiwara 8",
   "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
@@ -905,150 +905,15 @@
           ]
         },
         {
-          "do": "select",
-          "as": "base",
-          "from": "$title.locator",
-          "match": "locatorParts",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "season",
-          "from": "$title.locator",
-          "match": "locatorParts",
-          "group": 2
-        },
-        {
-          "do": "set",
-          "as": "isSub",
-          "value": {
-            "pipe": [
-              "$loc.audio",
-              [
-                "lookup",
-                "subOnly"
-              ]
-            ]
-          }
-        },
-        {
-          "do": "request",
-          "as": "page",
-          "origin": "site",
-          "path": "/catalogue/{base}/episodes/saison{season}",
-          "headers": "api",
-          "expect": "html",
-          "mime": [
-            "text/html"
-          ],
-          "maxBytes": 8388608,
-          "check": {
-            "base": "baseKey",
-            "season": "seasonKey"
-          }
-        },
-        {
-          "do": "set",
-          "as": "langText",
-          "value": {
-            "pipe": [
-              {
-                "select": {
-                  "from": "$page",
-                  "between": [
-                    "\\\"lang\\\":{",
-                    "},\\\"name\\\":"
-                  ]
-                }
-              },
-              [
-                "replace",
-                "\\\"",
-                "\""
-              ]
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "langArr",
-          "when": "$isSub",
-          "value": {
-            "pipe": [
-              {
-                "select": {
-                  "from": "$langText",
-                  "match": "vostfrArr",
-                  "group": 1
-                }
-              },
-              "json-parse"
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "langArr",
-          "unless": "$isSub",
-          "value": {
-            "pipe": [
-              {
-                "select": {
-                  "from": "$langText",
-                  "match": "vfArr",
-                  "group": 1
-                }
-              },
-              "json-parse"
-            ]
-          }
-        },
-        {
           "do": "rows",
-          "from": "$langArr",
-          "as": "lists",
-          "value": "$row",
-          "where": [
-            {
-              "matches": [
-                {
-                  "pipe": [
-                    "$row",
-                    [
-                      "join",
-                      "\n"
-                    ]
-                  ]
-                },
-                "embedAny"
-              ]
-            }
-          ],
-          "limit": 1
-        },
-        {
-          "do": "rows",
-          "from": "$lists.0",
-          "as": "epUrls",
-          "value": "$row",
-          "where": [
-            {
-              "equals": [
-                {
-                  "pipe": [
-                    "$index1",
-                    "number"
-                  ]
-                },
-                {
-                  "pipe": [
-                    "$loc.n",
-                    "number"
-                  ]
-                }
-              ]
-            }
-          ]
+          "from": "$urls",
+          "as": "urls",
+          "value": {
+            "pipe": [
+              "$row",
+              "trim"
+            ]
+          }
         }
       ],
       "emit": {
