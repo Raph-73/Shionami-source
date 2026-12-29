@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugim",
-  "name": "Mugiwara M",
+  "id": "aroki.mugit",
+  "name": "Mugiwara T",
   "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
@@ -610,7 +610,7 @@
           "do": "request",
           "as": "page",
           "origin": "site",
-          "path": "/catalogue/{base}/episodes/saison{season}",
+          "path": "/catalogue/{base}/episodes/saison1",
           "headers": "api",
           "expect": "html",
           "mime": [
@@ -618,8 +618,7 @@
           ],
           "maxBytes": 8388608,
           "check": {
-            "base": "baseKey",
-            "season": "seasonKey"
+            "base": "baseKey"
           }
         },
         {
@@ -705,7 +704,25 @@
           "do": "rows",
           "from": "$lists.0",
           "as": "epUrls",
-          "value": "$row"
+          "value": "$row",
+          "where": [
+            {
+              "equals": [
+                {
+                  "pipe": [
+                    "$index1",
+                    "number"
+                  ]
+                },
+                {
+                  "pipe": [
+                    "$loc.n",
+                    "number"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "do": "set",

@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugin",
-  "name": "Mugiwara N",
+  "id": "aroki.mugiu",
+  "name": "Mugiwara U",
   "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
@@ -83,14 +83,14 @@
       "flags": "i"
     },
     "relative": "^/?(.*)$",
-    "seasonKey": "^[0-9]{1,3}$",
-    "vostfrArr": "\"vostfr\":(\\[\\[[\\s\\S]*?\\]\\])",
-    "vfArr": "\"vf[0-9]?\":(\\[\\[[\\s\\S]*?\\]\\])",
-    "embedPath": "^/embed-[a-z0-9]{1,32}\\.html$",
-    "embedUrl": "^https://ansembed\\.net/embed-[a-z0-9]{1,32}\\.html$",
-    "embedAny": "https://ansembed\\.net/embed-",
-    "hlsFile": "sources:\\s*\\[\\{\\s*file:\\s*'([^']{10,1500})'",
-    "streamHost": "\\.vmp(?:tp|x)\\.online$"
+    "seasonKey": "[0-9]{1,9}",
+    "vostfrArr": "vostfr",
+    "vfArr": "vf",
+    "embedPath": "embed-",
+    "embedUrl": "embed-",
+    "embedAny": "embed-",
+    "hlsFile": "file",
+    "streamHost": "online"
   },
   "messages": {
     "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
@@ -645,27 +645,35 @@
           }
         },
         {
-          "do": "select",
-          "as": "langRaw",
-          "from": "$langText",
-          "match": "vostfrArr",
-          "group": 1,
-          "when": "$isSub"
-        },
-        {
-          "do": "select",
-          "as": "langRaw",
-          "from": "$langText",
-          "match": "vfArr",
-          "group": 1,
-          "unless": "$isSub"
+          "do": "set",
+          "as": "langArr",
+          "when": "$isSub",
+          "value": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$langText",
+                  "match": "vostfrArr",
+                  "group": 1
+                }
+              },
+              "json-parse"
+            ]
+          }
         },
         {
           "do": "set",
           "as": "langArr",
+          "unless": "$isSub",
           "value": {
             "pipe": [
-              "$langRaw",
+              {
+                "select": {
+                  "from": "$langText",
+                  "match": "vfArr",
+                  "group": 1
+                }
+              },
               "json-parse"
             ]
           }

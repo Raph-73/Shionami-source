@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugij",
-  "name": "Mugiwara J",
+  "id": "aroki.mugis",
+  "name": "Mugiwara S",
   "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
@@ -580,231 +580,379 @@
     "resolve": {
       "steps": [
         {
-          "do": "select",
-          "as": "base",
-          "from": "$title.locator",
-          "match": "locatorParts",
-          "group": 1
-        },
-        {
-          "do": "select",
-          "as": "season",
-          "from": "$title.locator",
-          "match": "locatorParts",
-          "group": 2
-        },
-        {
-          "do": "set",
-          "as": "isSub",
-          "value": {
-            "pipe": [
-              "$loc.audio",
-              [
-                "lookup",
-                "subOnly"
-              ]
-            ]
-          }
-        },
-        {
           "do": "request",
-          "as": "page",
+          "as": "data",
           "origin": "site",
-          "path": "/catalogue/{base}/episodes/saison{season}",
-          "headers": "api",
-          "expect": "html",
-          "mime": [
-            "text/html"
-          ],
-          "maxBytes": 8388608,
-          "check": {
-            "base": "baseKey",
-            "season": "seasonKey"
-          }
-        },
-        {
-          "do": "set",
-          "as": "langText",
-          "value": {
-            "pipe": [
-              {
-                "select": {
-                  "from": "$page",
-                  "between": [
-                    "\\\"lang\\\":{",
-                    "},\\\"name\\\":"
-                  ]
-                }
-              },
-              [
-                "replace",
-                "\\\"",
-                "\""
-              ]
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "langArr",
-          "when": "$isSub",
-          "value": {
-            "pipe": [
-              {
-                "select": {
-                  "from": "$langText",
-                  "match": "vostfrArr",
-                  "group": 1
-                }
-              },
-              "json-parse"
-            ]
-          }
-        },
-        {
-          "do": "set",
-          "as": "langArr",
-          "unless": "$isSub",
-          "value": {
-            "pipe": [
-              {
-                "select": {
-                  "from": "$langText",
-                  "match": "vfArr",
-                  "group": 1
-                }
-              },
-              "json-parse"
-            ]
-          }
-        },
-        {
-          "do": "rows",
-          "from": "$langArr",
-          "as": "lists",
-          "value": "$row",
-          "where": [
-            {
-              "matches": [
-                {
-                  "pipe": [
-                    "$row",
-                    [
-                      "join",
-                      "\n"
-                    ]
-                  ]
-                },
-                "embedAny"
-              ]
-            }
-          ],
-          "limit": 1
-        },
-        {
-          "do": "rows",
-          "from": "$lists.0",
-          "as": "epUrls",
-          "value": "$row",
-          "where": [
-            {
-              "equals": [
-                {
-                  "pipe": [
-                    "$index1",
-                    "number"
-                  ]
-                },
-                {
-                  "pipe": [
-                    "$loc.n",
-                    "number"
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "do": "set",
-          "as": "epUrl",
-          "value": "$epUrls.0"
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$epUrl"
+          "path": "/api/media/anime/{title.locator}/episodes/{loc.n}/sources",
+          "query": {
+            "provider": "koto",
+            "lang": "{loc.audio}",
+            "refresh": {
+              "value": "1",
+              "when": "$refresh"
             },
-            {
-              "matches": [
-                "$epUrl",
-                "embedUrl"
-              ]
+            "server": {
+              "value": "{server}",
+              "when": "$server"
             }
-          ],
-          "message": "notOffered"
-        },
-        {
-          "do": "request",
-          "as": "embed",
-          "follow": "$epUrl",
-          "under": "player",
-          "pathPattern": "embedPath",
-          "headers": "play",
-          "expect": "html",
-          "mime": [
-            "text/html"
-          ],
-          "maxBytes": 8388608
+          },
+          "headers": "api",
+          "expect": "json"
         },
         {
           "do": "select",
-          "as": "stream",
-          "from": "$embed",
-          "match": "hlsFile",
-          "group": 1
-        },
-        {
-          "do": "require",
-          "that": [
-            {
-              "nonEmpty": "$stream"
-            },
-            {
-              "matches": [
-                {
-                  "pipe": [
-                    "$stream",
-                    "url-host"
-                  ]
-                },
-                "streamHost"
-              ]
-            }
-          ],
-          "message": "notOffered"
+          "as": "sources",
+          "from": "$data",
+          "rows": "/sources",
+          "limit": 12
         },
         {
           "do": "rows",
-          "from": "$epUrls",
+          "from": "$sources",
           "as": "urls",
-          "value": "$stream"
-        },
-        {
-          "do": "rows",
-          "from": "$epUrls",
-          "as": "subs",
-          "value": "$row",
+          "value": {
+            "first": [
+              {
+                "pipe": [
+                  "$row.url",
+                  [
+                    "keep-if",
+                    "absolute"
+                  ]
+                ]
+              },
+              {
+                "pipe": [
+                  "$row.url",
+                  [
+                    "drop-if",
+                    "schemeLike"
+                  ],
+                  [
+                    "group",
+                    "relative",
+                    1
+                  ],
+                  [
+                    "prefix",
+                    "https://og.bakayaro.live/"
+                  ]
+                ]
+              }
+            ]
+          },
           "where": [
             {
               "equals": [
-                "$row",
-                "$epUrl"
+                "$row.isM3U8",
+                false
+              ],
+              "not": true
+            },
+            {
+              "type": [
+                "$row.url",
+                "string"
+              ]
+            },
+            {
+              "contains": [
+                "$row.url",
+                "#"
               ],
               "not": true
             }
           ]
+        },
+        {
+          "do": "select",
+          "as": "tracks",
+          "from": "$data",
+          "rows": "/subtitles",
+          "limit": 16
+        },
+        {
+          "do": "rows",
+          "from": "$tracks",
+          "as": "subs",
+          "fields": {
+            "url": {
+              "first": [
+                {
+                  "pipe": [
+                    "$row.file",
+                    [
+                      "keep-if",
+                      "absolute"
+                    ]
+                  ]
+                },
+                {
+                  "pipe": [
+                    "$row.file",
+                    [
+                      "drop-if",
+                      "schemeLike"
+                    ],
+                    [
+                      "group",
+                      "relative",
+                      1
+                    ],
+                    [
+                      "prefix",
+                      "https://og.bakayaro.live/"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "language": {
+              "first": [
+                {
+                  "pipe": [
+                    {
+                      "pipe": [
+                        "$row.label",
+                        [
+                          "slice",
+                          0,
+                          192
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      64
+                    ]
+                  ]
+                },
+                {
+                  "pipe": [
+                    {
+                      "pipe": [
+                        "$row.srclang",
+                        [
+                          "slice",
+                          0,
+                          90
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      30
+                    ]
+                  ]
+                },
+                {
+                  "pipe": [
+                    {
+                      "pipe": [
+                        "$row.language",
+                        [
+                          "slice",
+                          0,
+                          90
+                        ],
+                        "strip-tags",
+                        [
+                          "html-unescape",
+                          "amp"
+                        ],
+                        [
+                          "replace",
+                          "&#39;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#x27;",
+                          "'"
+                        ],
+                        [
+                          "replace",
+                          "&#X27;",
+                          "'"
+                        ]
+                      ]
+                    },
+                    [
+                      "html-unescape",
+                      "quot",
+                      "nbsp"
+                    ],
+                    "control-strip",
+                    "collapse-space",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      30
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          "where": [
+            {
+              "any": [
+                {
+                  "type": [
+                    "$row.kind",
+                    "missing"
+                  ]
+                },
+                {
+                  "type": [
+                    "$row.kind",
+                    "null"
+                  ]
+                },
+                {
+                  "in": [
+                    "$row.kind",
+                    [
+                      false,
+                      0,
+                      ""
+                    ]
+                  ]
+                },
+                {
+                  "in": [
+                    "$row.kind",
+                    [
+                      "captions",
+                      "subtitles"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": [
+                "$row.file",
+                "string"
+              ]
+            },
+            {
+              "contains": [
+                "$row.file",
+                "#"
+              ],
+              "not": true
+            }
+          ]
+        },
+        {
+          "do": "set",
+          "as": "pad1",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "pad2",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "pad3",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "pad4",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "pad5",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "pad6",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "pad7",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "pad8",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "pad9",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "pad10",
+          "value": "$title.locator"
         }
       ],
       "emit": {

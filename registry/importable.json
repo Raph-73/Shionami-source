@@ -34,9 +34,9 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugih",
+      "id": "aroki.mugio",
       "engine": "series",
-      "name": "Mugiwara H",
+      "name": "Mugiwara O",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "hosts": [
@@ -49,9 +49,9 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugii",
+      "id": "aroki.mugip",
       "engine": "series",
-      "name": "Mugiwara I",
+      "name": "Mugiwara P",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "hosts": [
@@ -64,9 +64,9 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugij",
+      "id": "aroki.mugiq",
       "engine": "series",
-      "name": "Mugiwara J",
+      "name": "Mugiwara Q",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "hosts": [
@@ -79,9 +79,9 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugik",
+      "id": "aroki.mugir",
       "engine": "series",
-      "name": "Mugiwara K",
+      "name": "Mugiwara R",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "hosts": [
@@ -94,9 +94,9 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugil",
+      "id": "aroki.mugis",
       "engine": "series",
-      "name": "Mugiwara L",
+      "name": "Mugiwara S",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "hosts": [
@@ -109,9 +109,9 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugim",
+      "id": "aroki.mugit",
       "engine": "series",
-      "name": "Mugiwara M",
+      "name": "Mugiwara T",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "hosts": [
@@ -124,9 +124,9 @@
       "version": "1.0.0"
     },
     {
-      "id": "aroki.mugin",
+      "id": "aroki.mugiu",
       "engine": "series",
-      "name": "Mugiwara N",
+      "name": "Mugiwara U",
       "kind": "anime",
       "source": "https://www.mugiwara-no-streaming.com",
       "hosts": [
@@ -174,81 +174,81 @@
       "size": 19151
     },
     {
-      "id": "aroki.mugih",
-      "name": "Mugiwara H",
+      "id": "aroki.mugio",
+      "name": "Mugiwara O",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.1.1",
       "channel": "stable",
-      "file": "../sources/aroki.mugih.json",
-      "sha256": "c0c60e67e25cbabac1685913bf72d06c71d7cb7f4902d1bacefc82675d4bba99",
-      "size": 19201
+      "file": "../sources/aroki.mugio.json",
+      "sha256": "a3dc97246ee6bf9fe73ac0b4f4c935ee3424a5b98173406e0dd8791fb4689a36",
+      "size": 23192
     },
     {
-      "id": "aroki.mugii",
-      "name": "Mugiwara I",
+      "id": "aroki.mugip",
+      "name": "Mugiwara P",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.1.1",
       "channel": "stable",
-      "file": "../sources/aroki.mugii.json",
-      "sha256": "aa89119fc3f9ea29e834dbeda07200682261fea548dfd17d12c6e03a8c84105a",
-      "size": 19107
+      "file": "../sources/aroki.mugip.json",
+      "sha256": "b1c947c22a8f5271dd4cc1d9d0f3ff4ad187801b9673e2cfe6c866871400657b",
+      "size": 23400
     },
     {
-      "id": "aroki.mugij",
-      "name": "Mugiwara J",
+      "id": "aroki.mugiq",
+      "name": "Mugiwara Q",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.1.1",
       "channel": "stable",
-      "file": "../sources/aroki.mugij.json",
-      "sha256": "8ae4076e801ccd50a7efdfa7c04b77f68525af2fb5814ce759211520457e767a",
-      "size": 19454
+      "file": "../sources/aroki.mugiq.json",
+      "sha256": "cadd7dcc0bd920038522bc4305586214003c026901c7828a330f50add652a7ab",
+      "size": 23608
     },
     {
-      "id": "aroki.mugik",
-      "name": "Mugiwara K",
+      "id": "aroki.mugir",
+      "name": "Mugiwara R",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.1.1",
       "channel": "stable",
-      "file": "../sources/aroki.mugik.json",
-      "sha256": "842958cbc29159d985f922ca0d064e40f2e817e811dd504e91c25a77028b2876",
-      "size": 19205
+      "file": "../sources/aroki.mugir.json",
+      "sha256": "4d3d3c664fda4baf9bc99689214e47e79bf5dda7153bae4f2a20192f7f98ff25",
+      "size": 23816
     },
     {
-      "id": "aroki.mugil",
-      "name": "Mugiwara L",
+      "id": "aroki.mugis",
+      "name": "Mugiwara S",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.1.1",
       "channel": "stable",
-      "file": "../sources/aroki.mugil.json",
-      "sha256": "35008f75b64914c5cbefbff535e04a4119ac0d8ff5f688294132e2f9eccd59a3",
-      "size": 19265
+      "file": "../sources/aroki.mugis.json",
+      "sha256": "7d1ff09dcdaf9e284f11a91e378c15780997d37e97e66f993048ab629c7c6fe5",
+      "size": 23921
     },
     {
-      "id": "aroki.mugim",
-      "name": "Mugiwara M",
+      "id": "aroki.mugit",
+      "name": "Mugiwara T",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.1.1",
       "channel": "stable",
-      "file": "../sources/aroki.mugim.json",
-      "sha256": "bfb45bf79450024e8be4ba8b7074d0a845c2a1f27cd65026a1e35d1495a44d55",
-      "size": 19061
+      "file": "../sources/aroki.mugit.json",
+      "sha256": "0325d597337f77f0b1d64ec1f146a6626ca179d3985cd7004ad9825098fc3a71",
+      "size": 19411
     },
     {
-      "id": "aroki.mugin",
-      "name": "Mugiwara N",
+      "id": "aroki.mugiu",
+      "name": "Mugiwara U",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.1.1",
       "channel": "stable",
-      "file": "../sources/aroki.mugin.json",
-      "sha256": "a268eea008cb46a1d3014003e88d6e92d986e233d199658a5198769fc12fc64e",
-      "size": 19254
+      "file": "../sources/aroki.mugiu.json",
+      "sha256": "85a20347bcfe383c44055e3f3e19574acef10f9df843e2af705c4704c7b687b2",
+      "size": 19232
     }
   ],
   "preferences": {
