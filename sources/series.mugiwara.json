@@ -2,7 +2,7 @@
   "schema": "shionami/source-1",
   "id": "series.mugiwara",
   "name": "Mugiwara",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -84,8 +84,8 @@
     },
     "relative": "^/?(.*)$",
     "seasonKey": "^[0-9]{1,3}$",
-    "vostfrArr": "\\\\\"vostfr\\\\\":(\\[\\[[\\s\\S]*?\\]\\])",
-    "vfArr": "\\\\\"vf[0-9]?\\\\\":(\\[\\[[\\s\\S]*?\\]\\])",
+    "vostfrArr": "\"vostfr\":(\\[\\[[\\s\\S]*?\\]\\])",
+    "vfArr": "\"vf[0-9]?\":(\\[\\[[\\s\\S]*?\\]\\])",
     "embedPath": "^/embed-[a-z0-9]{1,32}\\.html$",
     "embedUrl": "^https://ansembed\\.net/embed-[a-z0-9]{1,32}\\.html$",
     "embedAny": "https://ansembed\\.net/embed-",
@@ -600,14 +600,8 @@
             "pipe": [
               "$loc.audio",
               [
-                "replace",
-                "dub",
-                ""
-              ],
-              [
-                "replace",
-                "sub",
-                "yes"
+                "lookup",
+                "subOnly"
               ]
             ]
           }
@@ -630,22 +624,39 @@
         },
         {
           "do": "set",
-          "as": "langArr",
-          "when": "$isSub",
+          "as": "langText",
           "value": {
             "pipe": [
               {
                 "select": {
                   "from": "$seasonPage",
-                  "match": "vostfrArr",
-                  "group": 1
+                  "between": [
+                    "\\\"lang\\\":{",
+                    "},\\\"name\\\":"
+                  ]
                 }
               },
               [
                 "replace",
                 "\\\"",
                 "\""
-              ],
+              ]
+            ]
+          }
+        },
+        {
+          "do": "set",
+          "as": "langArr",
+          "when": "$isSub",
+          "value": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$langText",
+                  "match": "vostfrArr",
+                  "group": 1
+                }
+              },
               "json-parse"
             ]
           }
@@ -658,16 +669,11 @@
             "pipe": [
               {
                 "select": {
-                  "from": "$seasonPage",
+                  "from": "$langText",
                   "match": "vfArr",
                   "group": 1
                 }
               },
-              [
-                "replace",
-                "\\\"",
-                "\""
-              ],
               "json-parse"
             ]
           }
