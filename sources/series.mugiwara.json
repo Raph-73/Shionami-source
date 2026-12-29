@@ -2,7 +2,7 @@
   "schema": "shionami/source-1",
   "id": "series.mugiwara",
   "name": "Mugiwara",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -24,12 +24,13 @@
   "headers": {
     "api": {
       "Accept": "application/json",
-      "Origin": "{origin.site}",
-      "Referer": "{origin.site}/"
+      "Origin": "https://www.mugiwara-no-streaming.com",
+      "Referer": "https://www.mugiwara-no-streaming.com/",
+      "Sec-Fetch-Site": "same-origin"
     },
     "play": {
-      "Origin": "{origin.site}",
-      "Referer": "{origin.site}/"
+      "Origin": "https://www.mugiwara-no-streaming.com",
+      "Referer": "https://www.mugiwara-no-streaming.com/"
     }
   },
   "lists": [
@@ -141,26 +142,10 @@
           "expect": "json"
         },
         {
-          "do": "request",
-          "as": "recent",
-          "origin": "site",
-          "path": "/api/recently-added",
-          "headers": "api",
-          "expect": "json"
-        },
-        {
           "do": "select",
           "as": "items",
           "from": "$found",
-          "rows": "/results",
-          "when": "$query"
-        },
-        {
-          "do": "select",
-          "as": "items",
-          "from": "$recent",
-          "rows": "/items",
-          "unless": "$query"
+          "rows": "/results"
         },
         {
           "do": "rows",
@@ -199,6 +184,17 @@
             },
             "title": {
               "first": [
+                {
+                  "pipe": [
+                    "$row.matched",
+                    "trim",
+                    [
+                      "slice",
+                      0,
+                      200
+                    ]
+                  ]
+                },
                 {
                   "pipe": [
                     "$row.animeName",
