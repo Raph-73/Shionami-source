@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugis",
-  "name": "Mugiwara S",
+  "id": "aroki.mugiv3",
+  "name": "Mugiwara V3",
   "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
@@ -906,53 +906,95 @@
         },
         {
           "do": "set",
-          "as": "pad1",
-          "value": "$title.locator"
+          "as": "epUrls",
+          "value": {
+            "pipe": [
+              {
+                "list": []
+              }
+            ]
+          }
         },
         {
           "do": "set",
-          "as": "pad2",
-          "value": "$title.locator"
+          "as": "epUrl",
+          "value": "$epUrls.0"
         },
         {
-          "do": "set",
-          "as": "pad3",
-          "value": "$title.locator"
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$epUrl"
+            },
+            {
+              "matches": [
+                "$epUrl",
+                "embedUrl"
+              ]
+            }
+          ],
+          "message": "notOffered"
         },
         {
-          "do": "set",
-          "as": "pad4",
-          "value": "$title.locator"
+          "do": "request",
+          "as": "embed",
+          "follow": "$epUrl",
+          "under": "player",
+          "pathPattern": "embedPath",
+          "headers": "api",
+          "expect": "html",
+          "mime": [
+            "text/html"
+          ],
+          "maxBytes": 8388608
         },
         {
-          "do": "set",
-          "as": "pad5",
-          "value": "$title.locator"
+          "do": "select",
+          "as": "stream",
+          "from": "$embed",
+          "match": "hlsFile",
+          "group": 1
         },
         {
-          "do": "set",
-          "as": "pad6",
-          "value": "$title.locator"
+          "do": "require",
+          "that": [
+            {
+              "nonEmpty": "$stream"
+            },
+            {
+              "matches": [
+                {
+                  "pipe": [
+                    "$stream",
+                    "url-host"
+                  ]
+                },
+                "streamHost"
+              ]
+            }
+          ],
+          "message": "notOffered"
         },
         {
-          "do": "set",
-          "as": "pad7",
-          "value": "$title.locator"
+          "do": "rows",
+          "from": "$epUrls",
+          "as": "urls",
+          "value": "$stream"
         },
         {
-          "do": "set",
-          "as": "pad8",
-          "value": "$title.locator"
-        },
-        {
-          "do": "set",
-          "as": "pad9",
-          "value": "$title.locator"
-        },
-        {
-          "do": "set",
-          "as": "pad10",
-          "value": "$title.locator"
+          "do": "rows",
+          "from": "$epUrls",
+          "as": "subs",
+          "value": "$row",
+          "where": [
+            {
+              "equals": [
+                "$row",
+                "$epUrl"
+              ],
+              "not": true
+            }
+          ]
         }
       ],
       "emit": {

@@ -1,7 +1,7 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugit",
-  "name": "Mugiwara T",
+  "id": "aroki.mugiz",
+  "name": "Mugiwara Z",
   "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
@@ -610,7 +610,7 @@
           "do": "request",
           "as": "page",
           "origin": "site",
-          "path": "/catalogue/{base}/episodes/saison1",
+          "path": "/catalogue/{base}/episodes/saison{season}",
           "headers": "api",
           "expect": "html",
           "mime": [
@@ -618,7 +618,8 @@
           ],
           "maxBytes": 8388608,
           "check": {
-            "base": "baseKey"
+            "base": "baseKey",
+            "season": "seasonKey"
           }
         },
         {
@@ -751,11 +752,7 @@
           "under": "player",
           "pathPattern": "embedPath",
           "headers": "api",
-          "expect": "html",
-          "mime": [
-            "text/html"
-          ],
-          "maxBytes": 8388608
+          "expect": "html"
         },
         {
           "do": "select",
