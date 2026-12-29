@@ -77,22 +77,22 @@
       "name": "Franime",
       "kind": "anime",
       "format": "Series & films",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "channel": "stable",
       "file": "./sources/series.franime.json",
-      "sha256": "4c35dfdca7a71ae512842604e6684609270f145fd0644f20452ab0e1097b11cc",
-      "size": 19151
+      "sha256": "2c85a39dfe8db23075a71dc774475c4a31f07f499030cf34038e03dcbd09734d",
+      "size": 19382
     },
     {
       "id": "series.mugiwara",
       "name": "Mugiwara",
       "kind": "anime",
       "format": "Series & films",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "channel": "stable",
       "file": "./sources/series.mugiwara.json",
-      "sha256": "3f9e278bef1fc8c3fede2285ece6b4dcafb29cf92fcc42dd04a62d9ab9d1bbcf",
-      "size": 19467
+      "sha256": "9a8bf28edc61b3b6a60d75903a81d2e8646f72745253c6ba183ebc4ef17e5588",
+      "size": 20003
     }
   ],
   "preferences": {

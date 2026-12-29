@@ -2,7 +2,7 @@
   "schema": "shionami/source-1",
   "id": "series.franime",
   "name": "Franime",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -30,6 +30,11 @@
     "play": {
       "Origin": "{origin.site}",
       "Referer": "{origin.site}/"
+    },
+    "kitsu": {
+      "Accept": "application/vnd.api+json",
+      "Origin": "{origin.site}",
+      "Referer": "{origin.site}/"
     }
   },
   "lists": [
@@ -54,7 +59,7 @@
     "episodeKey": "^(?<audio>sub|dub):(?<n>(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?)$",
     "episodeNumber": "^(?:0|[1-9][0-9]{0,5})(?:\\.[0-9]{1,4})?$",
     "art": {
-      "re": "^https://s4\\.anilist\\.co/[^\\s\\\\]{1,2026}$|^https://artworks\\.thetvdb\\.com/[^\\s\\\\]{1,2019}$",
+      "re": "^https://s4\\.anilist\\.co/[^\\s\\\\]{1,2026}$|^https://artworks\\.thetvdb\\.com/[^\\s\\\\]{1,2019}$|^https://media\\.kitsu\\.app/[^\\s\\\\]{1,2026}$|^https://media\\.kitsu\\.io/[^\\s\\\\]{1,2026}$",
       "flags": "i"
     },
     "absolute": "^https://",
@@ -96,7 +101,7 @@
             },
             "page[limit]": "20"
           },
-          "headers": "play",
+          "headers": "kitsu",
           "expect": "json"
         },
         {

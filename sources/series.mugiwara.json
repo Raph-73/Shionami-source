@@ -2,7 +2,7 @@
   "schema": "shionami/source-1",
   "id": "series.mugiwara",
   "name": "Mugiwara",
-  "version": "2.1.4",
+  "version": "2.1.5",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -90,7 +90,8 @@
     "embedUrl": "^https://ansembed\\.net/embed-[a-z0-9]{1,32}\\.html$",
     "embedAny": "https://ansembed\\.net/embed-",
     "hlsFile": "sources:\\s*\\[\\{\\s*file:\\s*'([^']{10,1500})'",
-    "streamHost": "\\.vmp(?:tp|x)\\.online$"
+    "streamHost": "\\.vmp(?:tp|x)\\.online$",
+    "blank": "^\\s*$"
   },
   "messages": {
     "noUnits": "{name} n'a pas renvoye de liste d'episodes.",
@@ -103,37 +104,61 @@
       },
       "steps": [
         {
-          "do": "request",
-          "as": "data",
-          "origin": "site",
-          "path": "/api/search",
-          "query": {
-            "q": "{query}"
-          },
-          "headers": "api",
-          "expect": "json",
-          "when": "$query"
+          "do": "set",
+          "as": "asked",
+          "value": {
+            "first": [
+              {
+                "pipe": [
+                  "$query",
+                  "control-strip",
+                  "trim",
+                  [
+                    "slice",
+                    0,
+                    120
+                  ],
+                  "trim",
+                  [
+                    "drop-if",
+                    "blank"
+                  ]
+                ]
+              },
+              " "
+            ]
+          }
         },
         {
           "do": "request",
-          "as": "data",
+          "as": "found",
+          "origin": "site",
+          "path": "/api/search",
+          "query": {
+            "q": "{asked}"
+          },
+          "headers": "api",
+          "expect": "json"
+        },
+        {
+          "do": "request",
+          "as": "recent",
           "origin": "site",
           "path": "/api/recently-added",
           "headers": "api",
-          "expect": "json",
-          "unless": "$query"
+          "expect": "json"
         },
         {
           "do": "select",
           "as": "items",
-          "from": "$data",
+          "from": "$found",
           "rows": "/results",
           "when": "$query"
         },
         {
           "do": "select",
           "as": "items",
-          "from": "$data",
+          "from": "$recent",
           "rows": "/items",
           "unless": "$query"
         },

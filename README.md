@@ -33,6 +33,7 @@ Le fichier `registry/importable.json` fait la même chose, avec des chemins rela
 
 - **Mugiwara** : la fiche lit la saison indiquée par le résultat choisi (base + saison). La lecture passe par le lecteur `ansembed` du site, qui donne un flux HLS (`*.vmptp.online`, `*.vmpx.online`). Les autres lecteurs (`uqload`, `caseyseemavoid`) demandent du JavaScript et ne sont pas utilisés. Quelques vieux épisodes ont un lien `ansembed` mort côté site (par exemple One Piece VOSTFR épisodes 1 et 2) : l'app affiche alors « La lecture video n'est pas disponible ».
 - **Franime** : la lecture vidéo demande un déchiffrement JavaScript (`watch2`) que le format Shionami n'accepte pas. Aucun flux n'est renvoyé.
+- **Lancer un épisode depuis une fiche AniList** : l'app cherche le titre sur chaque source d'anime. Franime cherche sur Kitsu (en-tête `Accept: application/vnd.api+json` obligatoire) puis ouvre la fiche via `api.franime.fr` (protégé par Cloudflare). Mugiwara cherche sur `/api/search` (en-têtes `Origin` et `Referer` obligatoires).
 - **Contrôle de l'app** : une opération (`details` par exemple) ne doit pas dépasser 24 étapes. Au-delà, l'app affiche « Failed a safety check ».
 
 ## Structure
