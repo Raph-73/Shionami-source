@@ -26,9 +26,9 @@
       "hosts": [
         "static.mugiwara-no-streaming.com",
         "*.mugiwara-no-streaming.com",
+        "ansembed.net",
         "*.vmptp.online",
-        "*.vmpx.online",
-        "ansembed.net"
+        "*.vmpx.online"
       ],
       "version": "1.0.0"
     },
@@ -77,11 +77,11 @@
       "name": "Mugiwara",
       "kind": "anime",
       "format": "Series & films",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "channel": "stable",
       "file": "./sources/series.mugiwara.json",
-      "sha256": "19a3ac1cd03c74fa309b1bbd1564c2e166205941893d5077f4d1b1cf811382a4",
-      "size": 19125
+      "sha256": "9a65bfae62bb18ad195b908e9817b479cf880e4bb89a86ca09440aed31765557",
+      "size": 19455
     },
     {
       "id": "series.franime",

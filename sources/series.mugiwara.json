@@ -2,16 +2,17 @@
   "schema": "shionami/source-1",
   "id": "series.mugiwara",
   "name": "Mugiwara",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
     "site": "https://www.mugiwara-no-streaming.com",
-    "embed": "https://ansembed.net"
+    "player": "https://ansembed.net"
   },
   "mediaHosts": [
     "static.mugiwara-no-streaming.com",
     "*.mugiwara-no-streaming.com",
+    "ansembed.net",
     "*.vmptp.online",
     "*.vmpx.online"
   ],
@@ -87,6 +88,7 @@
     "vfArr": "\"vf[0-9]?\":(\\[\\[[\\s\\S]*?\\]\\])",
     "embedPath": "^/embed-[a-z0-9]{1,32}\\.html$",
     "embedUrl": "^https://ansembed\\.net/embed-[a-z0-9]{1,32}\\.html$",
+    "embedAny": "https://ansembed\\.net/embed-",
     "hlsFile": "sources:\\s*\\[\\{\\s*file:\\s*'([^']{10,1500})'",
     "streamHost": "\\.vmp(?:tp|x)\\.online$"
   },
@@ -683,7 +685,7 @@
           "value": "$row",
           "where": [
             {
-              "contains": [
+              "matches": [
                 {
                   "pipe": [
                     "$row",
@@ -693,7 +695,7 @@
                     ]
                   ]
                 },
-                "https://ansembed.net/embed-"
+                "embedAny"
               ]
             }
           ],
@@ -747,7 +749,7 @@
           "do": "request",
           "as": "embed",
           "follow": "$epUrl",
-          "under": "embed",
+          "under": "player",
           "pathPattern": "embedPath",
           "headers": "api",
           "expect": "html",
@@ -788,15 +790,28 @@
           "from": "$epUrls",
           "as": "urls",
           "value": "$stream"
+        },
+        {
+          "do": "rows",
+          "from": "$epUrls",
+          "as": "subs",
+          "value": "$row",
+          "where": [
+            {
+              "equals": [
+                "$row",
+                "$epUrl"
+              ],
+              "not": true
+            }
+          ]
         }
       ],
       "emit": {
         "urls": "$urls",
         "hls": true,
         "headers": "play",
-        "subtitles": {
-          "list": []
-        },
+        "subtitles": "$subs",
         "always": [
           "subtitles"
         ]
