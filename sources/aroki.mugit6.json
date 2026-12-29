@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "aroki.mugiF",
+  "id": "aroki.mugit6",
   "name": "Mugiwara F",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -84,8 +84,8 @@
     },
     "relative": "^/?(.*)$",
     "seasonKey": "^[0-9]{1,3}$",
-    "vostfrArr": "\"vostfr\":(\\[\\[[\\s\\S]*?\\]\\])",
-    "vfArr": "\"vf[0-9]?\":(\\[\\[[\\s\\S]*?\\]\\])",
+    "vostfrArr": "\\\\\"vostfr\\\\\":(\\[\\[[\\s\\S]*?\\]\\])",
+    "vfArr": "\\\\\"vf[0-9]?\\\\\":(\\[\\[[\\s\\S]*?\\]\\])",
     "embedPath": "^/embed-[a-z0-9]{1,32}\\.html$",
     "embedUrl": "^https://ansembed\\.net/embed-[a-z0-9]{1,32}\\.html$",
     "embedAny": "https://ansembed\\.net/embed-",
@@ -580,334 +580,47 @@
     "resolve": {
       "steps": [
         {
-          "do": "request",
-          "as": "data",
-          "origin": "site",
-          "path": "/api/media/anime/{title.locator}/episodes/{loc.n}/sources",
-          "query": {
-            "provider": "koto",
-            "lang": "{loc.audio}",
-            "refresh": {
-              "value": "1",
-              "when": "$refresh"
-            },
-            "server": {
-              "value": "{server}",
-              "when": "$server"
-            }
-          },
-          "headers": "api",
-          "expect": "json"
+          "do": "select",
+          "as": "base",
+          "from": "$title.locator",
+          "match": "locatorParts",
+          "group": 1
         },
         {
           "do": "select",
-          "as": "sources",
-          "from": "$data",
-          "rows": "/sources",
-          "limit": 12
-        },
-        {
-          "do": "rows",
-          "from": "$sources",
-          "as": "urls",
-          "value": {
-            "first": [
-              {
-                "pipe": [
-                  "$row.url",
-                  [
-                    "keep-if",
-                    "absolute"
-                  ]
-                ]
-              },
-              {
-                "pipe": [
-                  "$row.url",
-                  [
-                    "drop-if",
-                    "schemeLike"
-                  ],
-                  [
-                    "group",
-                    "relative",
-                    1
-                  ],
-                  [
-                    "prefix",
-                    "https://og.bakayaro.live/"
-                  ]
-                ]
-              }
-            ]
-          },
-          "where": [
-            {
-              "equals": [
-                "$row.isM3U8",
-                false
-              ],
-              "not": true
-            },
-            {
-              "type": [
-                "$row.url",
-                "string"
-              ]
-            },
-            {
-              "contains": [
-                "$row.url",
-                "#"
-              ],
-              "not": true
-            }
-          ]
-        },
-        {
-          "do": "select",
-          "as": "tracks",
-          "from": "$data",
-          "rows": "/subtitles",
-          "limit": 16
-        },
-        {
-          "do": "rows",
-          "from": "$tracks",
-          "as": "subs",
-          "fields": {
-            "url": {
-              "first": [
-                {
-                  "pipe": [
-                    "$row.file",
-                    [
-                      "keep-if",
-                      "absolute"
-                    ]
-                  ]
-                },
-                {
-                  "pipe": [
-                    "$row.file",
-                    [
-                      "drop-if",
-                      "schemeLike"
-                    ],
-                    [
-                      "group",
-                      "relative",
-                      1
-                    ],
-                    [
-                      "prefix",
-                      "https://og.bakayaro.live/"
-                    ]
-                  ]
-                }
-              ]
-            },
-            "language": {
-              "first": [
-                {
-                  "pipe": [
-                    {
-                      "pipe": [
-                        "$row.label",
-                        [
-                          "slice",
-                          0,
-                          192
-                        ],
-                        "strip-tags",
-                        [
-                          "html-unescape",
-                          "amp"
-                        ],
-                        [
-                          "replace",
-                          "&#39;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#x27;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#X27;",
-                          "'"
-                        ]
-                      ]
-                    },
-                    [
-                      "html-unescape",
-                      "quot",
-                      "nbsp"
-                    ],
-                    "control-strip",
-                    "collapse-space",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      64
-                    ]
-                  ]
-                },
-                {
-                  "pipe": [
-                    {
-                      "pipe": [
-                        "$row.srclang",
-                        [
-                          "slice",
-                          0,
-                          90
-                        ],
-                        "strip-tags",
-                        [
-                          "html-unescape",
-                          "amp"
-                        ],
-                        [
-                          "replace",
-                          "&#39;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#x27;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#X27;",
-                          "'"
-                        ]
-                      ]
-                    },
-                    [
-                      "html-unescape",
-                      "quot",
-                      "nbsp"
-                    ],
-                    "control-strip",
-                    "collapse-space",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      30
-                    ]
-                  ]
-                },
-                {
-                  "pipe": [
-                    {
-                      "pipe": [
-                        "$row.language",
-                        [
-                          "slice",
-                          0,
-                          90
-                        ],
-                        "strip-tags",
-                        [
-                          "html-unescape",
-                          "amp"
-                        ],
-                        [
-                          "replace",
-                          "&#39;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#x27;",
-                          "'"
-                        ],
-                        [
-                          "replace",
-                          "&#X27;",
-                          "'"
-                        ]
-                      ]
-                    },
-                    [
-                      "html-unescape",
-                      "quot",
-                      "nbsp"
-                    ],
-                    "control-strip",
-                    "collapse-space",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      30
-                    ]
-                  ]
-                }
-              ]
-            }
-          },
-          "where": [
-            {
-              "any": [
-                {
-                  "type": [
-                    "$row.kind",
-                    "missing"
-                  ]
-                },
-                {
-                  "type": [
-                    "$row.kind",
-                    "null"
-                  ]
-                },
-                {
-                  "in": [
-                    "$row.kind",
-                    [
-                      false,
-                      0,
-                      ""
-                    ]
-                  ]
-                },
-                {
-                  "in": [
-                    "$row.kind",
-                    [
-                      "captions",
-                      "subtitles"
-                    ]
-                  ]
-                }
-              ]
-            },
-            {
-              "type": [
-                "$row.file",
-                "string"
-              ]
-            },
-            {
-              "contains": [
-                "$row.file",
-                "#"
-              ],
-              "not": true
-            }
-          ]
+          "as": "season",
+          "from": "$title.locator",
+          "match": "locatorParts",
+          "group": 2
         },
         {
           "do": "set",
+          "as": "isSub",
+          "value": {
+            "pipe": [
+              "$loc.audio",
+              [
+                "lookup",
+                "subOnly"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "request",
           "as": "seasonPage",
-          "value": "$title.locator"
+          "origin": "site",
+          "path": "/catalogue/{base}/episodes/saison{season}",
+          "headers": "api",
+          "expect": "html",
+          "mime": [
+            "text/html"
+          ],
+          "maxBytes": 8388608,
+          "check": {
+            "base": "baseKey",
+            "season": "seasonKey"
+          }
         },
         {
           "do": "set",
@@ -928,6 +641,74 @@
                 "\\\"",
                 "\""
               ]
+            ]
+          }
+        },
+        {
+          "do": "set",
+          "as": "seasonPage",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "isSub",
+          "value": {
+            "pipe": [
+              "$loc.audio",
+              [
+                "replace",
+                "dub",
+                ""
+              ],
+              [
+                "replace",
+                "sub",
+                "yes"
+              ]
+            ]
+          }
+        },
+        {
+          "do": "set",
+          "as": "langArr",
+          "when": "$isSub",
+          "value": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$seasonPage",
+                  "match": "vostfrArr",
+                  "group": 1
+                }
+              },
+              [
+                "replace",
+                "\\\"",
+                "\""
+              ],
+              "json-parse"
+            ]
+          }
+        },
+        {
+          "do": "set",
+          "as": "langArr",
+          "unless": "$isSub",
+          "value": {
+            "pipe": [
+              {
+                "select": {
+                  "from": "$seasonPage",
+                  "match": "vfArr",
+                  "group": 1
+                }
+              },
+              [
+                "replace",
+                "\\\"",
+                "\""
+              ],
+              "json-parse"
             ]
           }
         }
