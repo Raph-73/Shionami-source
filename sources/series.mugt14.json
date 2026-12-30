@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "series.mugt4",
-  "name": "Mugiwara 4",
-  "version": "2.2.1",
+  "id": "series.mugt",
+  "name": "Mugiwara",
+  "version": "2.2.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -281,14 +281,6 @@
             }
           ],
           "unique": "locator"
-        },
-        {
-          "do": "select",
-          "as": "cat",
-          "from": "$found",
-          "match": "anilistId",
-          "group": 1,
-          "when": "$query"
         }
       ],
       "emit": {
@@ -551,6 +543,21 @@
           "from": "$body",
           "match": "synopsisEsc",
           "group": 1
+        },
+        {
+          "do": "set",
+          "as": "padD1",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "padD2",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "padD3",
+          "value": "$title.locator"
         }
       ],
       "emit": {

@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "series.mugt8",
-  "name": "Mugiwara 8",
-  "version": "2.2.1",
+  "id": "series.mugt",
+  "name": "Mugiwara",
+  "version": "2.2.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -119,10 +119,14 @@
                     0,
                     120
                   ],
-                  "trim"
+                  "trim",
+                  [
+                    "drop-if",
+                    "blank"
+                  ]
                 ]
               },
-              "zzzzzzzz"
+              " "
             ]
           }
         },
@@ -138,16 +142,31 @@
           "expect": "json"
         },
         {
+          "do": "request",
+          "as": "recent",
+          "origin": "site",
+          "path": "/api/recently-added",
+          "headers": "api",
+          "expect": "json"
+        },
+        {
           "do": "select",
           "as": "items",
           "from": "$found",
           "rows": "/results",
-          "limit": 1
+          "when": "$query"
+        },
+        {
+          "do": "select",
+          "as": "items",
+          "from": "$recent",
+          "rows": "/items",
+          "unless": "$query"
         },
         {
           "do": "rows",
           "from": "$items",
-          "as": "picks",
+          "as": "titles",
           "fields": {
             "base": {
               "first": [
@@ -181,17 +200,6 @@
             },
             "title": {
               "first": [
-                {
-                  "pipe": [
-                    "$row.matched",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      200
-                    ]
-                  ]
-                },
                 {
                   "pipe": [
                     "$row.animeName",
@@ -276,88 +284,12 @@
         },
         {
           "do": "set",
-          "as": "base",
-          "value": {
-            "first": [
-              "$picks.0.base",
-              ""
-            ]
-          }
-        },
-        {
-          "do": "request",
-          "as": "page",
-          "origin": "site",
-          "path": "/catalogue/{base}",
-          "headers": "api",
-          "expect": "html",
-          "mime": [
-            "text/html"
-          ],
-          "maxBytes": 8388608,
-          "check": {
-            "base": "baseKey"
-          },
-          "when": "$base"
-        },
-        {
-          "do": "select",
-          "as": "catalogueId",
-          "from": "$page",
-          "match": "anilistId",
-          "group": 1,
-          "when": "$base"
-        },
-        {
-          "do": "rows",
-          "from": "$picks",
-          "as": "cards",
-          "fields": {
-            "locator": "$row.locator",
-            "list": "",
-            "season": "$row.season",
-            "title": "$row.title",
-            "poster": "$row.poster",
-            "description": "$row.description",
-            "catalogueId": {
-              "first": [
-                {
-                  "pipe": [
-                    "$catalogueId",
-                    "number"
-                  ]
-                },
-                ""
-              ]
-            }
-          },
-          "where": [
-            {
-              "nonEmpty": "$out.locator"
-            },
-            {
-              "matches": [
-                "$out.locator",
-                "slug"
-              ]
-            },
-            {
-              "nonEmpty": "$out.title"
-            },
-            {
-              "matches": [
-                "$out.poster",
-                "art"
-              ]
-            },
-            {
-              "nonEmpty": "$out.season"
-            }
-          ]
+          "as": "padS1",
+          "value": "$query"
         }
       ],
       "emit": {
-        "cards": "$cards"
+        "cards": "$titles"
       }
     },
     "details": {

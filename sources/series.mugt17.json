@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "series.mugt3",
-  "name": "Mugiwara 3",
-  "version": "2.2.1",
+  "id": "series.mugt",
+  "name": "Mugiwara",
+  "version": "2.2.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -154,8 +154,7 @@
           "as": "items",
           "from": "$found",
           "rows": "/results",
-          "when": "$query",
-          "limit": 1
+          "when": "$query"
         },
         {
           "do": "select",
@@ -282,6 +281,11 @@
             }
           ],
           "unique": "locator"
+        },
+        {
+          "do": "set",
+          "as": "padS1",
+          "value": "$query"
         }
       ],
       "emit": {
@@ -544,6 +548,11 @@
           "from": "$body",
           "match": "synopsisEsc",
           "group": 1
+        },
+        {
+          "do": "set",
+          "as": "padD1",
+          "value": "$title.locator"
         }
       ],
       "emit": {
@@ -832,6 +841,11 @@
               "not": true
             }
           ]
+        },
+        {
+          "do": "set",
+          "as": "padR1",
+          "value": "$title.locator"
         }
       ],
       "emit": {

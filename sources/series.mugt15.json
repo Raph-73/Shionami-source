@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "series.mugt7",
-  "name": "Mugiwara 7",
-  "version": "2.2.1",
+  "id": "series.mugt",
+  "name": "Mugiwara",
+  "version": "2.2.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -545,11 +545,24 @@
           "group": 1
         },
         {
-          "do": "select",
-          "as": "anilistId",
-          "from": "$body",
-          "match": "anilistId",
-          "group": 1
+          "do": "set",
+          "as": "padD1",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "padD2",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "padD3",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "padD4",
+          "value": "$title.locator"
         }
       ],
       "emit": {
@@ -583,17 +596,7 @@
               "Anime"
             ]
           },
-          "catalogueId": {
-            "first": [
-              {
-                "pipe": [
-                  "$anilistId",
-                  "number"
-                ]
-              },
-              ""
-            ]
-          },
+          "catalogueId": "$title.catalogueId",
           "credit": "$name"
         },
         "units": {

@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "series.mugt1",
-  "name": "Mugiwara 1",
-  "version": "2.2.1",
+  "id": "series.mugt",
+  "name": "Mugiwara",
+  "version": "2.2.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -281,6 +281,16 @@
             }
           ],
           "unique": "locator"
+        },
+        {
+          "do": "set",
+          "as": "padS1",
+          "value": "$query"
+        },
+        {
+          "do": "set",
+          "as": "padS2",
+          "value": "$query"
         }
       ],
       "emit": {

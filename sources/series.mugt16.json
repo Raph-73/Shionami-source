@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "series.mugt5",
-  "name": "Mugiwara 5",
-  "version": "2.2.1",
+  "id": "series.mugt",
+  "name": "Mugiwara",
+  "version": "2.2.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -281,16 +281,6 @@
             }
           ],
           "unique": "locator"
-        },
-        {
-          "do": "set",
-          "as": "base",
-          "value": {
-            "first": [
-              "$query",
-              ""
-            ]
-          }
         }
       ],
       "emit": {
@@ -841,6 +831,21 @@
               "not": true
             }
           ]
+        },
+        {
+          "do": "set",
+          "as": "padR1",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "padR2",
+          "value": "$title.locator"
+        },
+        {
+          "do": "set",
+          "as": "padR3",
+          "value": "$title.locator"
         }
       ],
       "emit": {

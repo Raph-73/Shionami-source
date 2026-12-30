@@ -1,8 +1,8 @@
 {
   "schema": "shionami/source-1",
-  "id": "series.mugt2",
-  "name": "Mugiwara 2",
-  "version": "2.2.1",
+  "id": "series.mugt",
+  "name": "Mugiwara",
+  "version": "2.2.2",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -202,17 +202,6 @@
               "first": [
                 {
                   "pipe": [
-                    "$row.matched",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      200
-                    ]
-                  ]
-                },
-                {
-                  "pipe": [
                     "$row.animeName",
                     "trim",
                     [
@@ -266,7 +255,8 @@
                 },
                 "Anime"
               ]
-            }
+            },
+            "catalogueId": "$query"
           },
           "where": [
             {
