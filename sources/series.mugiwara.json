@@ -2,7 +2,7 @@
   "schema": "shionami/source-1",
   "id": "series.mugiwara",
   "name": "Mugiwara",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -91,6 +91,7 @@
     "embedAny": "https://ansembed\\.net/embed-",
     "hlsFile": "sources:\\s*\\[\\{\\s*file:\\s*'([^']{10,1500})'",
     "streamHost": "\\.vmp(?:tp|x)\\.online$",
+    "blank": "^\\s*$",
     "anilistId": "anilist\\.co/anime/([0-9]{1,9})"
   },
   "messages": {
@@ -118,10 +119,14 @@
                     0,
                     120
                   ],
-                  "trim"
+                  "trim",
+                  [
+                    "drop-if",
+                    "blank"
+                  ]
                 ]
               },
-              "zzzzzzzz"
+              " "
             ]
           }
         },
@@ -137,11 +142,26 @@
           "expect": "json"
         },
         {
+          "do": "request",
+          "as": "recent",
+          "origin": "site",
+          "path": "/api/recently-added",
+          "headers": "api",
+          "expect": "json"
+        },
+        {
           "do": "select",
           "as": "items",
           "from": "$found",
           "rows": "/results",
-          "limit": 1
+          "when": "$query"
+        },
+        {
+          "do": "select",
+          "as": "items",
+          "from": "$recent",
+          "rows": "/items",
+          "unless": "$query"
         },
         {
           "do": "rows",
@@ -180,17 +200,6 @@
             },
             "title": {
               "first": [
-                {
-                  "pipe": [
-                    "$row.matched",
-                    "trim",
-                    [
-                      "slice",
-                      0,
-                      200
-                    ]
-                  ]
-                },
                 {
                   "pipe": [
                     "$row.animeName",
@@ -271,17 +280,13 @@
               "nonEmpty": "$out.season"
             }
           ],
-          "unique": "locator"
+          "unique": "locator",
+          "limit": 1
         },
         {
           "do": "set",
           "as": "base",
-          "value": {
-            "first": [
-              "$picks.0.base",
-              ""
-            ]
-          }
+          "value": "$picks.0.base"
         },
         {
           "do": "request",
@@ -308,27 +313,27 @@
           "when": "$base"
         },
         {
+          "do": "set",
+          "as": "cid",
+          "value": {
+            "pipe": [
+              "$catalogueId",
+              "number"
+            ]
+          },
+          "when": "$catalogueId"
+        },
+        {
           "do": "rows",
           "from": "$picks",
           "as": "cards",
           "fields": {
             "locator": "$row.locator",
-            "list": "",
             "season": "$row.season",
             "title": "$row.title",
             "poster": "$row.poster",
             "description": "$row.description",
-            "catalogueId": {
-              "first": [
-                {
-                  "pipe": [
-                    "$catalogueId",
-                    "number"
-                  ]
-                },
-                ""
-              ]
-            }
+            "catalogueId": "$cid"
           },
           "where": [
             {
@@ -622,6 +627,17 @@
           "from": "$body",
           "match": "anilistId",
           "group": 1
+        },
+        {
+          "do": "set",
+          "as": "cid",
+          "value": {
+            "pipe": [
+              "$anilistId",
+              "number"
+            ]
+          },
+          "when": "$anilistId"
         }
       ],
       "emit": {
@@ -655,17 +671,7 @@
               "Anime"
             ]
           },
-          "catalogueId": {
-            "first": [
-              {
-                "pipe": [
-                  "$anilistId",
-                  "number"
-                ]
-              },
-              ""
-            ]
-          },
+          "catalogueId": "$cid",
           "credit": "$name"
         },
         "units": {

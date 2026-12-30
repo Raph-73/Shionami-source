@@ -47,6 +47,126 @@
         "*.vmpx.online"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "series.mugt1",
+      "engine": "series",
+      "name": "Mugiwara 1",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "*.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.vmptp.online",
+        "*.vmpx.online"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "series.mugt2",
+      "engine": "series",
+      "name": "Mugiwara 2",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "*.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.vmptp.online",
+        "*.vmpx.online"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "series.mugt3",
+      "engine": "series",
+      "name": "Mugiwara 3",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "*.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.vmptp.online",
+        "*.vmpx.online"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "series.mugt4",
+      "engine": "series",
+      "name": "Mugiwara 4",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "*.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.vmptp.online",
+        "*.vmpx.online"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "series.mugt5",
+      "engine": "series",
+      "name": "Mugiwara 5",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "*.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.vmptp.online",
+        "*.vmpx.online"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "series.mugt6",
+      "engine": "series",
+      "name": "Mugiwara 6",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "*.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.vmptp.online",
+        "*.vmpx.online"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "series.mugt7",
+      "engine": "series",
+      "name": "Mugiwara 7",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "*.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.vmptp.online",
+        "*.vmpx.online"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "series.mugt8",
+      "engine": "series",
+      "name": "Mugiwara 8",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "*.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.vmptp.online",
+        "*.vmpx.online"
+      ],
+      "version": "1.0.0"
     }
   ],
   "sources": [
@@ -88,11 +208,99 @@
       "name": "Mugiwara",
       "kind": "anime",
       "format": "Series & films",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "channel": "stable",
       "file": "./sources/series.mugiwara.json",
-      "sha256": "b974807d5fd04b2832c6adbff173cb5900413efb679b9cbdb7abbd0fb8ee8794",
-      "size": 22029
+      "sha256": "fd35f72f357f84f46c87074b8a0c6a2a9e8e814e156ef99a3225b9da0866f0c4",
+      "size": 22173
+    },
+    {
+      "id": "series.mugt1",
+      "name": "Mugiwara 1",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.2.1",
+      "channel": "stable",
+      "file": "./sources/series.mugt1.json",
+      "sha256": "7fbcf31a3c4fabac87c8532d72e9822f4aa43bfa1caccd76981cdef2c2e04af1",
+      "size": 20054
+    },
+    {
+      "id": "series.mugt2",
+      "name": "Mugiwara 2",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.2.1",
+      "channel": "stable",
+      "file": "./sources/series.mugt2.json",
+      "sha256": "bf83faaea7fa7af34b7318970d3fb0eba046497314640d322563c0709cb0655d",
+      "size": 20329
+    },
+    {
+      "id": "series.mugt3",
+      "name": "Mugiwara 3",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.2.1",
+      "channel": "stable",
+      "file": "./sources/series.mugt3.json",
+      "sha256": "e42680d70429fafce12b93c553201e9572d6b414aa6c16784945ef00910e28ba",
+      "size": 20076
+    },
+    {
+      "id": "series.mugt4",
+      "name": "Mugiwara 4",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.2.1",
+      "channel": "stable",
+      "file": "./sources/series.mugt4.json",
+      "sha256": "eb1053bbb6858763f9fd543e94a160ec39880fe7610320f09f66c41d499e203f",
+      "size": 20233
+    },
+    {
+      "id": "series.mugt5",
+      "name": "Mugiwara 5",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.2.1",
+      "channel": "stable",
+      "file": "./sources/series.mugt5.json",
+      "sha256": "74ddf4ac93b6a57ef0ffbf6866cd2edd6a8f8f1712c6291c7d6ca343e0118f2a",
+      "size": 20233
+    },
+    {
+      "id": "series.mugt6",
+      "name": "Mugiwara 6",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.2.1",
+      "channel": "stable",
+      "file": "./sources/series.mugt6.json",
+      "sha256": "095babd93ed4aef2e2130c508cfb7bf43831f792866924b1086ed25cd1117dd8",
+      "size": 20081
+    },
+    {
+      "id": "series.mugt7",
+      "name": "Mugiwara 7",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.2.1",
+      "channel": "stable",
+      "file": "./sources/series.mugt7.json",
+      "sha256": "c263f0c0d6f97f6226bdac0d8724b8b6cfd9203820f84a5fc2bbc80dcded77f9",
+      "size": 20393
+    },
+    {
+      "id": "series.mugt8",
+      "name": "Mugiwara 8",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.2.1",
+      "channel": "stable",
+      "file": "./sources/series.mugt8.json",
+      "sha256": "68d619938cef5cf63b2d7b0331610ff687cc7031c40743dff05c3ef1d6381ce3",
+      "size": 21712
     }
   ],
   "preferences": {
