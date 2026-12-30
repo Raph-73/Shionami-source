@@ -20,6 +20,8 @@ Tu peux aussi coller le lien du dépôt : https://github.com/Raph-73/Shionami-so
 
 Le fichier `registry/importable.json` fait la même chose, avec des chemins relatifs (`../sources/...`).
 
+Le bouton « Check for updates » de l'app lit un flux de mise à jour séparé : `updates.json` (à la racine), `registry/updates.json` et `registry/updates-62.json`. Ils reprennent l'index avec le format de chaque source sur les connexions, comme le dépôt kas021.
+
 ## Sources incluses
 
 | Source | Site | Moteur | État |
@@ -41,6 +43,9 @@ Le fichier `registry/importable.json` fait la même chose, avec des chemins rela
 ```
 index.json               index natif Shionami (à coller dans Avancé)
 registry/importable.json même index, chemins relatifs
+updates.json             flux de mise à jour (même index + format des sources)
+registry/updates.json    même flux, chemins relatifs
+registry/updates-62.json même flux pour les builds 62 et plus
 sources/                 sources natives
 preferences.json         préférences
 repository.json          ancien index (format Synthetiq Player, refusé par Shionami)

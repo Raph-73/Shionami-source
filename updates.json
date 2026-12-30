@@ -1,0 +1,106 @@
+{
+  "schema": "shionami/connections-1",
+  "connections": [
+    {
+      "id": "books.poseidon-scans",
+      "engine": "pages",
+      "name": "Poseidon Scans",
+      "kind": "manga",
+      "source": "https://poseidon-scans.net",
+      "version": "1.0.0",
+      "format": "Manga chapters"
+    },
+    {
+      "id": "books.sushiscan",
+      "engine": "pages",
+      "name": "Sushi Scan",
+      "kind": "manga",
+      "source": "https://sushiscan.net",
+      "version": "1.0.0",
+      "format": "Manga chapters"
+    },
+    {
+      "id": "series.franime",
+      "engine": "series",
+      "name": "Franime",
+      "kind": "anime",
+      "source": "https://kitsu.io",
+      "hosts": [
+        "api.franime.fr",
+        "*.franime.fr",
+        "*.kitsu.io",
+        "*.kitsu.app",
+        "kitsu.io",
+        "media.kitsu.io"
+      ],
+      "version": "1.0.0",
+      "format": "Series & films"
+    },
+    {
+      "id": "series.mugiwara",
+      "engine": "series",
+      "name": "Mugiwara",
+      "kind": "anime",
+      "source": "https://www.mugiwara-no-streaming.com",
+      "hosts": [
+        "static.mugiwara-no-streaming.com",
+        "*.mugiwara-no-streaming.com",
+        "ansembed.net",
+        "*.vmptp.online",
+        "*.vmpx.online"
+      ],
+      "version": "1.0.0",
+      "format": "Series & films"
+    }
+  ],
+  "sources": [
+    {
+      "id": "books.poseidon-scans",
+      "name": "Poseidon Scans",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/books.poseidon-scans.json",
+      "sha256": "086b25819a6eff2c31d17d38bd83b7411274ee018a796f1301412469d5d294db",
+      "size": 10887
+    },
+    {
+      "id": "books.sushiscan",
+      "name": "Sushi Scan",
+      "kind": "manga",
+      "format": "Manga chapters",
+      "version": "2.0.0",
+      "channel": "stable",
+      "file": "./sources/books.sushiscan.json",
+      "sha256": "aa56cbec1b60ae70216d21bd86124cfdb8dc511c01afb7022d7ab9d400b5bc05",
+      "size": 14148
+    },
+    {
+      "id": "series.franime",
+      "name": "Franime",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.0.1",
+      "channel": "stable",
+      "file": "./sources/series.franime.json",
+      "sha256": "2c85a39dfe8db23075a71dc774475c4a31f07f499030cf34038e03dcbd09734d",
+      "size": 19382
+    },
+    {
+      "id": "series.mugiwara",
+      "name": "Mugiwara",
+      "kind": "anime",
+      "format": "Series & films",
+      "version": "2.2.0",
+      "channel": "stable",
+      "file": "./sources/series.mugiwara.json",
+      "sha256": "b974807d5fd04b2832c6adbff173cb5900413efb679b9cbdb7abbd0fb8ee8794",
+      "size": 22029
+    }
+  ],
+  "preferences": {
+    "file": "./preferences.json",
+    "sha256": "8ca0ac0c8b3d02f68872b94212b58d4827f850da2e144414010458bbc67a6642"
+  }
+}
