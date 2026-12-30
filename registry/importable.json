@@ -88,15 +88,15 @@
       "name": "Mugiwara",
       "kind": "anime",
       "format": "Series & films",
-      "version": "2.1.7",
+      "version": "2.2.0",
       "channel": "stable",
       "file": "../sources/series.mugiwara.json",
-      "sha256": "5a26eada615da8d0b17626f0d5d3edc47629d6f293ce1319b55bc8ce5b543a91",
-      "size": 19894
+      "sha256": "b974807d5fd04b2832c6adbff173cb5900413efb679b9cbdb7abbd0fb8ee8794",
+      "size": 22029
     }
   ],
   "preferences": {
     "file": "../preferences.json",
-    "sha256": "6a0bd5e975d1ab1fdaf8251a79c725ba1216e83e2bb05bea741f27cc807d6a41"
+    "sha256": "8ca0ac0c8b3d02f68872b94212b58d4827f850da2e144414010458bbc67a6642"
   }
 }
