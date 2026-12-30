@@ -2,7 +2,7 @@
   "schema": "shionami/source-1",
   "id": "series.mugiwara",
   "name": "Mugiwara",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "kind": "anime",
   "format": "Series & films",
   "origins": {
@@ -24,13 +24,12 @@
   "headers": {
     "api": {
       "Accept": "application/json",
-      "Origin": "https://www.mugiwara-no-streaming.com",
-      "Referer": "https://www.mugiwara-no-streaming.com/",
-      "Sec-Fetch-Site": "same-origin"
+      "Origin": "{origin.site}",
+      "Referer": "{origin.site}/"
     },
     "play": {
-      "Origin": "https://www.mugiwara-no-streaming.com",
-      "Referer": "https://www.mugiwara-no-streaming.com/"
+      "Origin": "{origin.site}",
+      "Referer": "{origin.site}/"
     }
   },
   "lists": [
