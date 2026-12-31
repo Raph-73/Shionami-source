@@ -228,91 +228,91 @@
     },
     {
       "id": "series.mugt11",
-      "name": "Mugiwara",
+      "name": "Mugiwara 11",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.2.2",
       "channel": "stable",
       "file": "../sources/series.mugt11.json",
-      "sha256": "581664abbcd54142a640655c29823a8f2df22090b96ae44170d8156dad0cfe3f",
-      "size": 20148
+      "sha256": "eef76d029cddcc5fa2b52c8e03c5f7ec2b3ce61e537bf5a14a790e1c7cb068f7",
+      "size": 20153
     },
     {
       "id": "series.mugt12",
-      "name": "Mugiwara",
+      "name": "Mugiwara 12",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.2.2",
       "channel": "stable",
       "file": "../sources/series.mugt12.json",
-      "sha256": "02bdb12227d8e4d1ab8061b5e60ed99c280977051e3427ae085a84880430b02a",
-      "size": 20245
+      "sha256": "5798e52240f407d099850f0d4e20e2de9be7b326907ca40bf894e9526159e3cc",
+      "size": 20250
     },
     {
       "id": "series.mugt13",
-      "name": "Mugiwara",
+      "name": "Mugiwara 13",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.2.2",
       "channel": "stable",
       "file": "../sources/series.mugt13.json",
-      "sha256": "e72daa487e449627076312e1522662ce6f6883537072111421ef497483b06f47",
-      "size": 20439
+      "sha256": "fa052910f58d466bf6ad5883c3ab8c533db5050ec6ebdc116df13de8e2e4f80e",
+      "size": 20444
     },
     {
       "id": "series.mugt14",
-      "name": "Mugiwara",
+      "name": "Mugiwara 14",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.2.2",
       "channel": "stable",
       "file": "../sources/series.mugt14.json",
-      "sha256": "83f3b2fcd42304ac6e4fe4961d53f5b4c83b5a4963c609f120a8edc29e647c2c",
-      "size": 20366
+      "sha256": "8fb70f96945a0ca4e1d8573fafadef496e518a59780a0cf09ca763abbff0f2a6",
+      "size": 20371
     },
     {
       "id": "series.mugt15",
-      "name": "Mugiwara",
+      "name": "Mugiwara 15",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.2.2",
       "channel": "stable",
       "file": "../sources/series.mugt15.json",
-      "sha256": "2459c275a9ad8a33d57e34837b3995749fd0bce68b6dd97252fde7cc8c537aaa",
-      "size": 20471
+      "sha256": "b9a98de770dd1c68f12b45fdbc1760beb07c14b5e891c0958c558c66d55e6e62",
+      "size": 20476
     },
     {
       "id": "series.mugt16",
-      "name": "Mugiwara",
+      "name": "Mugiwara 16",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.2.2",
       "channel": "stable",
       "file": "../sources/series.mugt16.json",
-      "sha256": "89c2138de2cbab016d5adb57f5fd21fd8095bef79b2c9421f696e9f5e2ac46e6",
-      "size": 20366
+      "sha256": "b3a2d9b8d6f2948584e92a02defdccdc0d6a27d4ec78f8455c61e465238cec99",
+      "size": 20371
     },
     {
       "id": "series.mugt17",
-      "name": "Mugiwara",
+      "name": "Mugiwara 17",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.2.2",
       "channel": "stable",
       "file": "../sources/series.mugt17.json",
-      "sha256": "218b7eb17537788093951a03fc31d169b5543a3c233c684628fd34cdfa4c3254",
-      "size": 20358
+      "sha256": "f7d5e2a66c1d7a400c538c98fc2ccaa50de978e38954a25b3c1e36d9b87dfc8b",
+      "size": 20363
     },
     {
       "id": "series.mugt18",
-      "name": "Mugiwara",
+      "name": "Mugiwara 18",
       "kind": "anime",
       "format": "Series & films",
       "version": "2.2.2",
       "channel": "stable",
       "file": "../sources/series.mugt18.json",
-      "sha256": "e3f76576ff35bf6b8cbd2bcb924273cbc63fe99bdc6eb6e37e085bb47fde028c",
-      "size": 20088
+      "sha256": "a9ecbec131e3a52c41c05237cb59fa38a11fbef453054e70f58dbe9ad8d20258",
+      "size": 20093
     }
   ],
   "preferences": {
